@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ma Boussole Autonomie — Prototype Interactif</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              DEFAULT: '#0F2C59',
+              dark: '#091D3E',
+              light: '#1B427E',
+            },
+            tealb: {
+              DEFAULT: '#0D7377',
+              light: '#149196',
+              soft: '#E6F4F4',
+            },
+            surface: '#F8FAFC',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #E2E8F0;
+    }
+    /* Animation douce pour les transitions de vues */
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Barre de progression pour l'appui long d'urgence */
+    .hold-progress {
+      transition: width 0.05s linear;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-start py-0 sm:py-6 px-0 sm:px-4 text-slate-800">
+
+  <!-- BANDEAU DE DÉMONSTRATION INSTITUTIONNELLE (CPTS / SPDA) -->
+  <div class="w-full max-w-md bg-slate-900 text-white px-4 py-2.5 sm:rounded-t-2xl flex flex-wrap items-center justify-between gap-2 text-xs shadow-md z-20">
+    <div class="flex items-center gap-2">
+      <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      <span class="font-semibold tracking-wide uppercase text-slate-300">Démo CPTS / SPDA</span>
+    </div>
+    <div class="flex items-center gap-1.5 bg-slate-800 p-1 rounded-lg">
+      <button onclick="setProfile('adulte', true)" id="demo-btn-adulte" class="px-2.5 py-1 rounded-md font-semibold transition cursor-pointer">
+        Adulte / Aidant
+      </button>
+      <button onclick="setProfile('enfant', true)" id="demo-btn-enfant" class="px-2.5 py-1 rounded-md font-semibold transition cursor-pointer">
+        Enfant, Étudiant
+      </button>
+    </div>
+  </div>
+
+  <!-- CONTENEUR PRINCIPAL MOBILE-FIRST -->
+  <main class="w-full max-w-md bg-surface min-h-screen sm:min-h-[820px] sm:rounded-b-3xl shadow-2xl overflow-hidden flex flex-col border border-slate-200 relative">
+
+    <!-- EN-TÊTE IDENTITAIRE UNIFIÉ -->
+    <header class="bg-navy text-white px-5 pt-5 pb-6 border-b-4 border-tealb relative">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <!-- Logo Boussole SVG -->
+          <div class="w-11 h-11 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0 shadow-inner">
+            <svg class="w-7 h-7 text-teal-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9" />
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor" fill-opacity="0.25" />
+              <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-lg font-extrabold tracking-tight leading-tight">Ma Boussole Autonomie</h1>
+            <p class="text-[11px] text-teal-200 font-medium leading-snug mt-0.5">
+              Zéro donnée médicale, système de bienveillance - Coordination de proximité
+            </p>
+          </div>
+        </div>
+        <button onclick="navigateTo('accueil')" title="Retour à l'accueil" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition cursor-pointer">
+          <i class="fa-solid fa-house text-sm"></i>
+        </button>
+      </div>
+
+      <!-- INDICATEUR DU PROFIL ACTIF & CONSIGNE -->
+      <div class="mt-4 bg-navy-dark/70 border border-white/10 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span id="header-profile-icon" class="w-7 h-7 rounded-lg bg-tealb text-white flex items-center justify-center text-xs shrink-0">
+            <i class="fa-solid fa-user"></i>
+          </span>
+          <div>
+            <span class="block text-[10px] uppercase tracking-wider text-slate-300 font-semibold">Profil configuré sur ce support</span>
+            <span id="header-profile-label" class="text-xs font-bold text-white">Adulte / Aidant (Domicile)</span>
+          </div>
+        </div>
+        <button onclick="navigateTo('usager')" class="text-[11px] font-semibold text-teal-300 hover:text-white underline underline-offset-2 shrink-0 cursor-pointer">
+          Modifier
+        </button>
+      </div>
+    </header>
+
+    <!-- ZONE DE NOTIFICATION / MESSAGE BOX (Remplace alert()) -->
+    <div id="toast-box" class="hidden mx-4 mt-3 p-3 rounded-xl bg-tealb text-white text-xs font-medium shadow-lg flex items-center justify-between gap-2 fade-in">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-sm"></i>
+        <span id="toast-message">Action enregistrée.</span>
+      </div>
+      <button onclick="hideToast()" class="text-white/80 hover:text-white cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <!-- CONTENU DYNAMIQUE DES VUES -->
+    <div id="app-content" class="flex-1 px-4 py-5 space-y-5 overflow-y-auto pb-28">
+
+      <!-- ========================================================= -->
+      <!-- VUE 1 : ÉCRAN D'ACCUEIL UNIFIÉ                            -->
+      <!-- ========================================================= -->
+      <section id="view-accueil" class="space-y-5 fade-in">
+
+        <!-- Consigne unifiée -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-tealb-soft text-tealb flex items-center justify-center shrink-0 mt-0.5">
+            <i class="fa-solid fa-qrcode text-base"></i>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed font-medium">
+            <strong class="text-navy">Consigne :</strong> Scannez le QR code pour accéder aux espaces sécurisés ou appelez directement les secours en cas d'urgence.
+          </p>
+        </div>
+
+        <!-- BOUTON ROUGE APPEL D'URGENCE DIRECT (Toujours accessible) -->
+        <div class="bg-red-50 border-2 border-red-200 rounded-2xl p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-red-700 flex items-center gap-1.5">
+              <i class="fa-solid fa-truck-medical"></i> Secours immédiats
+            </span>
+            <span class="text-[11px] font-bold text-red-600 bg-red-100 px-2 py-0.5 rounded-full">15 • 18 • 112</span>
+          </div>
+          <button onclick="navigateTo('urgence')" class="w-full py-3.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-red-600/20 flex items-center justify-center gap-2.5 transition cursor-pointer">
+            <i class="fa-solid fa-phone-volume animate-pulse"></i>
+            <span>Appeler les secours ou ouvrir l'Espace Urgence</span>
+          </button>
+        </div>
+
+        <!-- ÉTAPE PRIMAIRE : CHOIX DU PROFIL DE L'USAGER -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold text-navy flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-navy text-white text-[11px] flex items-center justify-center">1</span>
+              Définir le profil de départ
+            </h2>
+            <span class="text-[11px] text-slate-400 font-medium">Choix primaire</span>
+          </div>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            Sélectionnez la situation pour adapter automatiquement la fiche de coordination et les repères de proximité :
+          </p>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <!-- Carte Option A : Adulte / Aidant -->
+            <button onclick="setProfile('adulte', true)" id="card-profile-adulte" class="text-left p-3.5 rounded-xl border-2 transition flex flex-col justify-between gap-2 cursor-pointer">
+              <div class="flex items-center justify-between w-full">
+                <span class="w-9 h-9 rounded-xl bg-navy/10 text-navy flex items-center justify-center text-base">
+                  <i class="fa-solid fa-person-cane"></i>
+                </span>
+                <i id="check-adulte" class="fa-solid fa-circle-check text-tealb text-base"></i>
+              </div>
+              <div>
+                <div class="font-bold text-xs text-navy leading-snug">Adulte / Aidant</div>
+                <div class="text-[11px] text-slate-500 mt-0.5 leading-tight">Domicile, senior, handicap adulte</div>
+              </div>
+            </button>
+
+            <!-- Carte Option B : Enfant, Étudiant / Aidant -->
+            <button onclick="setProfile('enfant', true)" id="card-profile-enfant" class="text-left p-3.5 rounded-xl border-2 transition flex flex-col justify-between gap-2 cursor-pointer">
+              <div class="flex items-center justify-between w-full">
+                <span class="w-9 h-9 rounded-xl bg-tealb/10 text-tealb flex items-center justify-center text-base">
+                  <i class="fa-solid fa-child-reaching"></i>
+                </span>
+                <i id="check-enfant" class="fa-solid fa-circle-check text-tealb text-base hidden"></i>
+              </div>
+              <div>
+                <div class="font-bold text-xs text-navy leading-snug">Enfant, Étudiant / Aidant</div>
+                <div class="text-[11px] text-slate-500 mt-0.5 leading-tight">École, périscolaire, campus, polyhandicap</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 2 : ACCÈS AUX 3 ESPACES SÉCURISÉS -->
+        <div class="space-y-3">
+          <h2 class="text-sm font-extrabold text-navy flex items-center gap-2 px-1">
+            <span class="w-5 h-5 rounded-full bg-tealb text-white text-[11px] flex items-center justify-center">2</span>
+            Accéder aux espaces sécurisés
+          </h2>
+
+          <!-- Bouton Espace Pro (Dynamique selon profil) -->
+          <button onclick="navigateTo('pro')" class="w-full bg-white hover:bg-tealb-soft/40 border-2 border-tealb/40 rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3 text-left transition group cursor-pointer">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-tealb text-white flex items-center justify-center text-xl shrink-0 shadow-sm">
+                <i id="home-pro-icon" class="fa-solid fa-user-nurse"></i>
+              </div>
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-extrabold text-sm text-navy">Espace Pro &amp; Encadrants</span>
+                  <span id="home-pro-badge" class="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full bg-tealb-soft text-tealb">
+                    Domicile
+                  </span>
+                </div>
+                <p id="home-pro-desc" class="text-xs text-slate-600 mt-1 leading-snug">
+                  Fiche de coordination à domicile, passages et repères pratiques.
+                </p>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right text-slate-400 group-hover:text-tealb transition"></i>
+          </button>
+
+          <!-- Bouton Espace Usager / Aidant -->
+          <button onclick="navigateTo('usager')" class="w-full bg-white hover:bg-slate-50 border border-slate-200 rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3 text-left transition group cursor-pointer">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-navy text-white flex items-center justify-center text-xl shrink-0 shadow-sm">
+                <i class="fa-solid fa-sliders"></i>
+              </div>
+              <div>
+                <span class="font-extrabold text-sm text-navy block">Espace Usager / Aidant</span>
+                <p class="text-xs text-slate-600 mt-1 leading-snug">
+                  Paramétrer le profil, les repères de bienveillance et les supports (magnet / carte).
+                </p>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right text-slate-400 group-hover:text-navy transition"></i>
+          </button>
+
+          <!-- Bouton Espace Urgence -->
+          <button onclick="navigateTo('urgence')" class="w-full bg-white hover:bg-red-50/40 border border-slate-200 rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3 text-left transition group cursor-pointer">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-kit-medical"></i>
+              </div>
+              <div>
+                <span class="font-extrabold text-sm text-navy block">Espace Urgence &amp; Proches</span>
+                <p class="text-xs text-slate-600 mt-1 leading-snug">
+                  Numéros 15/18/112, personnes de confiance et gestes d'apaisement.
+                </p>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right text-slate-400 group-hover:text-red-600 transition"></i>
+          </button>
+        </div>
+
+        <!-- BADGES ÉTHIQUES RASSURANTS -->
+        <div class="flex flex-wrap items-center justify-center gap-2 pt-2">
+          <span class="text-[11px] font-semibold bg-slate-200/70 text-slate-700 px-2.5 py-1 rounded-full">
+            <i class="fa-solid fa-shield-heart text-tealb mr-1"></i> Zéro donnée médicale
+          </span>
+          <span class="text-[11px] font-semibold bg-slate-200/70 text-slate-700 px-2.5 py-1 rounded-full">
+            <i class="fa-solid fa-ban text-navy mr-1"></i> Pas de pointage / Pas de flicage
+          </span>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VUE 2 : ESPACE URGENCE                                    -->
+      <!-- ========================================================= -->
+      <section id="view-urgence" class="hidden space-y-5 fade-in">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-red-600">Assistance &amp; Proximité</span>
+            <h2 class="text-xl font-extrabold text-navy">Espace Urgence</h2>
+          </div>
+          <button onclick="navigateTo('accueil')" class="text-xs font-semibold text-slate-600 bg-white border border-slate-200 px-3 py-1.5 rounded-xl hover:bg-slate-50 cursor-pointer">
+            <i class="fa-solid fa-arrow-left mr-1"></i> Retour
+          </button>
+        </div>
+
+        <!-- Appels directs 15 / 18 / 112 -->
+        <div class="bg-red-600 text-white rounded-2xl p-4 shadow-md space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold flex items-center gap-2">
+              <i class="fa-solid fa-phone-flip"></i> Appeler les secours publics
+            </h3>
+            <span class="text-[10px] bg-white/20 px-2 py-0.5 rounded-full font-semibold">Gratuit 24h/24</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2.5">
+            <a href="tel:15" onclick="triggerCallSimulation('15 — SAMU')" class="bg-white text-red-700 hover:bg-red-50 rounded-xl p-3 text-center shadow-sm transition block">
+              <div class="text-xl font-black">15</div>
+              <div class="text-[11px] font-bold">SAMU</div>
+            </a>
+            <a href="tel:18" onclick="triggerCallSimulation('18 — Sapeurs-Pompiers')" class="bg-white text-red-700 hover:bg-red-50 rounded-xl p-3 text-center shadow-sm transition block">
+              <div class="text-xl font-black">18</div>
+              <div class="text-[11px] font-bold">Pompiers</div>
+            </a>
+            <a href="tel:112" onclick="triggerCallSimulation('112 — Urgence Européenne')" class="bg-white text-red-700 hover:bg-red-50 rounded-xl p-3 text-center shadow-sm transition block">
+              <div class="text-xl font-black">112</div>
+              <div class="text-[11px] font-bold">Urgence UE</div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Contacts de proximité à prévenir selon le profil -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+          <h3 class="text-sm font-extrabold text-navy flex items-center gap-2">
+            <i class="fa-solid fa-address-book text-tealb"></i>
+            <span id="urg-contacts-title">Contacts de proximité à prévenir</span>
+          </h3>
+          <div id="urg-contacts-list" class="space-y-2.5">
+            <!-- Rempli dynamiquement en JS -->
+          </div>
+        </div>
+
+        <!-- Repères essentiels non médicaux en cas de stress / imprévu -->
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 space-y-2.5">
+          <h3 class="text-sm font-extrabold text-amber-900 flex items-center gap-2">
+            <i class="fa-solid fa-heart-pulse text-amber-600"></i> Repères d'apaisement (Zéro donnée médicale)
+          </h3>
+          <ul id="urg-reperes-list" class="space-y-2 text-xs text-amber-950">
+            <!-- Rempli dynamiquement en JS -->
+          </ul>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VUE 3 : ESPACE PRO (ADAPTÉ SELON CHOIX PRIMAIRE)          -->
+      <!-- ========================================================= -->
+      <section id="view-pro" class="hidden space-y-5 fade-in">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span id="pro-subtitle" class="text-[11px] font-bold uppercase tracking-wider text-tealb">Coordination de proximité</span>
+            <h2 id="pro-title" class="text-xl font-extrabold text-navy leading-tight">Espace Pro</h2>
+          </div>
+          <button onclick="navigateTo('accueil')" class="text-xs font-semibold text-slate-600 bg-white border border-slate-200 px-3 py-1.5 rounded-xl hover:bg-slate-50 shrink-0 cursor-pointer">
+            <i class="fa-solid fa-arrow-left mr-1"></i> Retour
+          </button>
+        </div>
+
+        <!-- Bandeau contextuel non stigmatisant -->
+        <div id="pro-context-banner" class="rounded-2xl p-3.5 border flex items-start gap-3">
+          <i id="pro-context-icon" class="fa-solid fa-circle-info text-base mt-0.5"></i>
+          <p id="pro-context-text" class="text-xs leading-relaxed font-medium"></p>
+        </div>
+
+        <!-- Contenu dynamique spécifique au profil (Adulte Domicile vs Enfant/Étudiant École-Périscolaire) -->
+        <div id="pro-dynamic-body" class="space-y-4">
+          <!-- Injecté par renderProView() -->
+        </div>
+
+        <!-- Module interactif d'ajout d'une note de liaison bienveillante -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+          <h3 class="text-sm font-extrabold text-navy flex items-center gap-2">
+            <i class="fa-solid fa-pen-to-square text-tealb"></i>
+            <span id="pro-note-title">Ajouter une transmission bienveillante</span>
+          </h3>
+          <div class="flex flex-wrap gap-1.5" id="pro-quick-tags">
+            <!-- Tags rapides adaptés au profil -->
+          </div>
+          <div class="flex gap-2">
+            <input type="text" id="pro-note-input" placeholder="Ex: Bonne matinée, repères respectés..." class="flex-1 text-xs border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-none focus:border-tealb" />
+            <button onclick="addTransmissionNote()" class="bg-tealb hover:bg-tealb-light text-white font-bold text-xs px-4 py-2.5 rounded-xl transition shrink-0 cursor-pointer">
+              Publier
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-400">
+            <i class="fa-solid fa-lock mr-1"></i> Aucun horodatage de contrôle ni donnée médicale enregistrée.
+          </p>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VUE 4 : ESPACE USAGER / AIDANT (CONFIGURATION)            -->
+      <!-- ========================================================= -->
+      <section id="view-usager" class="hidden space-y-5 fade-in">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-navy">Paramétrage &amp; Supports</span>
+            <h2 class="text-xl font-extrabold text-navy">Espace Usager / Aidant</h2>
+          </div>
+          <button onclick="navigateTo('accueil')" class="text-xs font-semibold text-slate-600 bg-white border border-slate-200 px-3 py-1.5 rounded-xl hover:bg-slate-50 cursor-pointer">
+            <i class="fa-solid fa-arrow-left mr-1"></i> Retour
+          </button>
+        </div>
+
+        <!-- Sélecteur de profil primaire -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+          <h3 class="text-sm font-extrabold text-navy">1. Choix du profil de la boussole</h3>
+          <p class="text-xs text-slate-500">
+            Ce choix détermine l'affichage de l'<strong>Espace Pro</strong> lorsqu'un intervenant ou un encadrant scanne le QR code.
+          </p>
+          <div class="space-y-2">
+            <label onclick="setProfile('adulte', true)" class="flex items-center gap-3 p-3 rounded-xl border-2 cursor-pointer transition" id="usager-radio-adulte">
+              <input type="radio" name="profileChoice" id="radio-adulte" class="accent-tealb w-4 h-4" />
+              <div>
+                <div class="text-xs font-extrabold text-navy">Adulte / Aidant (Maintien à domicile)</div>
+                <div class="text-[11px] text-slate-500">Coordination des intervenants à domicile et entourage proche.</div>
+              </div>
+            </label>
+            <label onclick="setProfile('enfant', true)" class="flex items-center gap-3 p-3 rounded-xl border-2 cursor-pointer transition" id="usager-radio-enfant">
+              <input type="radio" name="profileChoice" id="radio-enfant" class="accent-tealb w-4 h-4" />
+              <div>
+                <div class="text-xs font-extrabold text-navy">Enfant, Étudiant / Aidant (École &amp; Périscolaire)</div>
+                <div class="text-[11px] text-slate-500">Facilitation pour les adultes encadrants (école, AESH, périscolaire, transport) sans stigmatisation.</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Édition rapide des repères de bienveillance -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+          <h3 class="text-sm font-extrabold text-navy">2. Repères partagés (Non médicaux)</h3>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Prénom d'usage affiché</label>
+            <input type="text" id="usager-name-input" class="w-full text-xs border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-tealb" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Ce qui rassure / Facilite la relation</label>
+            <textarea id="usager-reperes-input" rows="2" class="w-full text-xs border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-tealb"></textarea>
+          </div>
+          <button onclick="saveUsagerSettings()" class="w-full bg-navy hover:bg-navy-light text-white font-bold text-xs py-2.5 rounded-xl transition cursor-pointer">
+            Enregistrer les préférences
+          </button>
+        </div>
+
+        <!-- Aperçu des supports physiques associés -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+          <h3 class="text-sm font-extrabold text-navy">3. Supports physiques associés au QR code</h3>
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-extrabold text-navy flex items-center gap-1.5 mb-1">
+                <i class="fa-solid fa-magnet text-tealb"></i> Magnet 7×7 cm
+              </div>
+              <p class="text-[11px] text-slate-600 leading-snug">Avec rabat protecteur pour le domicile (réfrigérateur).</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-extrabold text-navy flex items-center gap-1.5 mb-1">
+                <i class="fa-solid fa-id-card text-tealb"></i> Carte plastifiée
+              </div>
+              <p class="text-[11px] text-slate-600 leading-snug">Format portefeuille (recto urgences 15/18/112, verso déplacement/école).</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- BARRE DE NAVIGATION INFÉRIEURE FIXE -->
+    <nav class="bg-white border-t border-slate-200 px-2 py-2 grid grid-cols-4 gap-1 sticky bottom-0 z-10">
+      <button onclick="navigateTo('accueil')" id="nav-accueil" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-navy font-bold text-[11px] transition cursor-pointer">
+        <i class="fa-solid fa-compass text-base mb-0.5"></i>
+        <span>Accueil</span>
+      </button>
+      <button onclick="navigateTo('pro')" id="nav-pro" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-semibold text-[11px] transition cursor-pointer">
+        <i class="fa-solid fa-user-check text-base mb-0.5"></i>
+        <span>Espace Pro</span>
+      </button>
+      <button onclick="navigateTo('usager')" id="nav-usager" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-semibold text-[11px] transition cursor-pointer">
+        <i class="fa-solid fa-sliders text-base mb-0.5"></i>
+        <span>Aidant</span>
+      </button>
+      <button onclick="navigateTo('urgence')" id="nav-urgence" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-red-600 font-bold text-[11px] transition cursor-pointer">
+        <i class="fa-solid fa-kit-medical text-base mb-0.5"></i>
+        <span>Urgence</span>
+      </button>
+    </nav>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // DONNÉES DE DÉMONSTRATION PRÉ-REMPLIES POUR LES DEUX PROFILS
+    // =========================================================================
+    const state = {
+      currentProfile: 'adulte', // 'adulte' ou 'enfant'
+      currentView: 'accueil',
+      profiles: {
+        adulte: {
+          label: 'Adulte / Aidant (Domicile)',
+          shortBadge: 'Domicile',
+          icon: 'fa-person-cane',
+          proIcon: 'fa-user-nurse',
+          proTitle: 'Espace Pro — Domicile',
+          proSubtitle: 'Coordination des intervenants à domicile',
+          proDesc: 'Fiche de coordination à domicile, passages et repères pratiques.',
+          contextBanner: {
+            bg: 'bg-tealb-soft border-tealb/30 text-navy',
+            icon: 'fa-house-chimney-user text-tealb',
+            text: 'Coordination bienveillante au domicile : repères d’organisation quotidienne partagés entre proches et intervenants, sans donnée médicale ni pointage horaire.'
+          },
+          prenom: 'Mme Henriette L.',
+          reperesApaisement: 'Se présenter calmement en entrant. Laisser le temps de répondre. Aime écouter la radio locale le matin.',
+          contacts: [
+            { role: 'Aidant familial référent (Fils)', name: 'Marc L.', phone: '06 12 34 56 78', priority: true },
+            { role: 'Voisin de confiance (Clés)', name: 'M. Bernard D.', phone: '05 62 00 11 22', priority: false },
+            { role: 'Référent coordination proximité', name: 'Antenne Locale Gers', phone: '05 62 99 88 77', priority: false }
+          ],
+          sectionsPro: [
+            {
+              title: 'Repères de vie quotidienne à domicile',
+              icon: 'fa-sun',
+              items: [
+                { label: 'Rythme & habitudes', value: 'Matinée calme jusqu’à 9h30. Préfère prendre son petit-déjeuner avant la toilette.' },
+                { label: 'Accès & sécurité', value: 'Boîte à clés sécurisée près de l’entrée (code transmis aux intervenants autorisés).' },
+                { label: 'Communication', value: 'Parler distinctement de face, sans hausser la voix.' }
+              ]
+            },
+            {
+              title: 'Intervenants habituels (Qui fait quoi)',
+              icon: 'fa-people-arrows',
+              items: [
+                { label: 'Aide à domicile (SAAD)', value: 'Aide aux courses, préparation des repas et entretien léger (Lundi, Mercredi, Vendredi).' },
+                { label: 'Portage de repas', value: 'Passage en matinée — dépose directement dans le réfrigérateur.' },
+                { label: 'Passages infirmiers', value: 'Passage quotidien le matin (coordination directe avec la famille).' }
+              ]
+            }
+          ],
+          quickTags: ['Repas bien pris', 'Bonne forme aujourd’hui', 'Courses effectuées', 'Besoin de répit aidant'],
+          transmissions: [
+            { author: 'Aide à domicile', text: 'Bonne matinée, repas du midi préparé et installé. Moral serein.', context: 'Passage matin' },
+            { author: 'Marc (Fils / Aidant)', text: 'J’ai déposé de l’eau et des fruits frais hier soir.', context: 'Famille' }
+          ]
+        },
+
+        enfant: {
+          label: 'Enfant, Étudiant / Aidant (École & Périscolaire)',
+          shortBadge: 'École / Périscolaire',
+          icon: 'fa-child-reaching',
+          proIcon: 'fa-school',
+          proTitle: 'Espace Pro — École & Périscolaire',
+          proSubtitle: 'Facilitation pour les adultes encadrants',
+          proDesc: 'Repères de communication, aménagements et liaison école / périscolaire / famille.',
+          contextBanner: {
+            bg: 'bg-indigo-50 border-indigo-200 text-navy',
+            icon: 'fa-hands-holding-child text-indigo-600',
+            text: 'Approche inclusive et non stigmatisante : l’enfant n’a rien à porter ni à gérer. Cette fiche aide uniquement les adultes encadrants (enseignant, AESH, périscolaire, transport) à ajuster leur accompagnement.'
+          },
+          prenom: 'Léo M. (8 ans — CE2)',
+          reperesApaisement: 'Sensible aux bruits soudains (sonnerie, cantine). Prévenir verbalement avant tout changement d’activité ou contact physique.',
+          contacts: [
+            { role: 'Parent / Aidant principal (Mère)', name: 'Claire M.', phone: '06 45 78 12 90', priority: true },
+            { role: 'Parent / Aidant (Père)', name: 'Julien M.', phone: '06 89 23 45 67', priority: true },
+            { role: 'Référent Périscolaire / ALAE', name: 'Équipe ALAE École', phone: '05 62 44 55 66', priority: false }
+          ],
+          sectionsPro: [
+            {
+              title: 'Repères de communication & d’apaisement',
+              icon: 'fa-comments',
+              items: [
+                { label: 'Comment communiquer', value: 'Phrases courtes, consignes une par une. Utilise volontiers des repères visuels pour se situer dans la journée.' },
+                { label: 'Ce qui rassure', value: 'Savoir à l’avance qui l’accompagne à la cantine ou au bus. Disposer d’un coin calme en cas de fatigue.' },
+                { label: 'Signaux d’inconfort', value: 'Se bouche les oreilles ou s’isole en retrait : proposer une pause calme de 5 minutes sans insister.' }
+              ]
+            },
+            {
+              title: 'Aménagements & gestes facilitateurs au quotidien',
+              icon: 'fa-universal-access',
+              items: [
+                { label: 'Installation & posture', value: 'Placé à l’avant de la classe, côté fenêtre (moins de stimuli sonores). Repose-pieds stable.' },
+                { label: 'Temps du repas (Cantine)', value: 'Installation en début de service sur table calme. Couverts ergonomiques dans son sac.' },
+                { label: 'Transitions & transport', value: 'Annoncer le départ 5 minutes avant. Accompagnement visuel jusqu’au chauffeur habituel.' }
+              ]
+            },
+            {
+              title: 'Ressources & relais d’appui (Territoire)',
+              icon: 'fa-life-ring',
+              items: [
+                { label: 'Accompagnement éducatif', value: 'AESH mutualisée sur temps scolaire — liaison directe avec l’enseignante référente.' },
+                { label: 'Appui & répit famille', value: 'Lien SESSAD / Pôle Ressources Handicap & MDPH du Gers pour les temps périscolaires.' }
+              ]
+            }
+          ],
+          quickTags: ['Matinée sereine en classe', 'Cantine calme OK', 'Transition bus fluide', 'Fatigue en fin de journée'],
+          transmissions: [
+            { author: 'Équipe Périscolaire (ALAE)', text: 'Temps du midi très apaisé, a bien participé à l’atelier calme avant de retourner en classe.', context: 'Pause méridienne' },
+            { author: 'Claire (Maman)', text: 'Nuit un peu courte, prévoir un temps calme après le repas si besoin. Merci à vous !', context: 'Liaison famille' }
+          ]
+        }
+      }
+    };
+
+    // =========================================================================
+    // FONCTIONS DE NAVIGATION ET MISE À JOUR DE L'INTERFACE
+    // =========================================================================
+    function setProfile(profileKey, showNotification = false) {
+      state.currentProfile = profileKey;
+      const data = state.profiles[profileKey];
+
+      // Mise à jour du bandeau démo
+      const btnAdulte = document.getElementById('demo-btn-adulte');
+      const btnEnfant = document.getElementById('demo-btn-enfant');
+      if (profileKey === 'adulte') {
+        btnAdulte.className = 'px-2.5 py-1 rounded-md font-bold bg-tealb text-white shadow-sm cursor-pointer';
+        btnEnfant.className = 'px-2.5 py-1 rounded-md font-medium text-slate-300 hover:text-white cursor-pointer';
+      } else {
+        btnEnfant.className = 'px-2.5 py-1 rounded-md font-bold bg-tealb text-white shadow-sm cursor-pointer';
+        btnAdulte.className = 'px-2.5 py-1 rounded-md font-medium text-slate-300 hover:text-white cursor-pointer';
+      }
+
+      // Mise à jour de l'en-tête
+      document.getElementById('header-profile-label').textContent = data.label;
+      document.getElementById('header-profile-icon').innerHTML = `<i class="fa-solid ${data.icon}"></i>`;
+
+      // Mise à jour des cartes de choix primaire sur l'accueil
+      const cardAdulte = document.getElementById('card-profile-adulte');
+      const cardEnfant = document.getElementById('card-profile-enfant');
+      const checkAdulte = document.getElementById('check-adulte');
+      const checkEnfant = document.getElementById('check-enfant');
+
+      if (profileKey === 'adulte') {
+        cardAdulte.className = 'text-left p-3.5 rounded-xl border-2 border-tealb bg-tealb-soft/40 transition flex flex-col justify-between gap-2 cursor-pointer shadow-sm';
+        cardEnfant.className = 'text-left p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 transition flex flex-col justify-between gap-2 cursor-pointer';
+        checkAdulte.classList.remove('hidden');
+        checkEnfant.classList.add('hidden');
+      } else {
+        cardEnfant.className = 'text-left p-3.5 rounded-xl border-2 border-tealb bg-tealb-soft/40 transition flex flex-col justify-between gap-2 cursor-pointer shadow-sm';
+        cardAdulte.className = 'text-left p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 transition flex flex-col justify-between gap-2 cursor-pointer';
+        checkEnfant.classList.remove('hidden');
+        checkAdulte.classList.add('hidden');
+      }
+
+      // Mise à jour du bouton Espace Pro sur l'accueil
+      document.getElementById('home-pro-icon').className = `fa-solid ${data.proIcon}`;
+      document.getElementById('home-pro-badge').textContent = data.shortBadge;
+      document.getElementById('home-pro-desc').textContent = data.proDesc;
+
+      // Synchronisation Espace Usager
+      document.getElementById('radio-adulte').checked = (profileKey === 'adulte');
+      document.getElementById('radio-enfant').checked = (profileKey === 'enfant');
+      document.getElementById('usager-radio-adulte').className = profileKey === 'adulte'
+        ? 'flex items-center gap-3 p-3 rounded-xl border-2 border-tealb bg-tealb-soft/30 cursor-pointer transition'
+        : 'flex items-center gap-3 p-3 rounded-xl border-2 border-slate-200 cursor-pointer transition';
+      document.getElementById('usager-radio-enfant').className = profileKey === 'enfant'
+        ? 'flex items-center gap-3 p-3 rounded-xl border-2 border-tealb bg-tealb-soft/30 cursor-pointer transition'
+        : 'flex items-center gap-3 p-3 rounded-xl border-2 border-slate-200 cursor-pointer transition';
+
+      document.getElementById('usager-name-input').value = data.prenom;
+      document.getElementById('usager-reperes-input').value = data.reperesApaisement;
+
+      // Re-rendu des vues dynamiques
+      renderProView();
+      renderUrgenceView();
+
+      if (showNotification) {
+        showToast(`Profil activé : ${data.label}`);
+      }
+    }
+
+    function navigateTo(viewName) {
+      state.currentView = viewName;
+      const views = ['accueil', 'urgence', 'pro', 'usager'];
+      views.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        const navBtn = document.getElementById(`nav-${v}`);
+        if (v === viewName) {
+          el.classList.remove('hidden');
+          if (v !== 'urgence') {
+            navBtn.className = 'flex flex-col items-center justify-center py-1.5 rounded-xl bg-tealb-soft text-tealb font-extrabold text-[11px] transition cursor-pointer';
+          } else {
+            navBtn.className = 'flex flex-col items-center justify-center py-1.5 rounded-xl bg-red-100 text-red-700 font-extrabold text-[11px] transition cursor-pointer';
+          }
+        } else {
+          el.classList.add('hidden');
+          if (v !== 'urgence') {
+            navBtn.className = 'flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 hover:text-navy font-semibold text-[11px] transition cursor-pointer';
+          } else {
+            navBtn.className = 'flex flex-col items-center justify-center py-1.5 rounded-xl text-red-600 hover:bg-red-50 font-bold text-[11px] transition cursor-pointer';
+          }
+        }
+      });
+      document.getElementById('app-content').scrollTop = 0;
+    }
+
+    // =========================================================================
+    // RENDU DYNAMIQUE DE L'ESPACE PRO (DOMICILE VS ÉCOLE / PÉRISCOLAIRE)
+    // =========================================================================
+    function renderProView() {
+      const data = state.profiles[state.currentProfile];
+
+      document.getElementById('pro-subtitle').textContent = data.proSubtitle;
+      document.getElementById('pro-title').textContent = data.proTitle;
+
+      const banner = document.getElementById('pro-context-banner');
+      banner.className = `rounded-2xl p-3.5 border flex items-start gap-3 ${data.contextBanner.bg}`;
+      document.getElementById('pro-context-icon').className = `fa-solid ${data.contextBanner.icon} text-base mt-0.5 shrink-0`;
+      document.getElementById('pro-context-text').textContent = data.contextBanner.text;
+
+      const body = document.getElementById('pro-dynamic-body');
+      let html = '';
+
+      // Carte identité bienveillante (Prénom d'usage + repère clé)
+      html += `
+        <div class="bg-navy text-white rounded-2xl p-4 shadow-sm space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] uppercase tracking-wider text-teal-300 font-bold">Repère d'accompagnement</span>
+            <span class="text-[11px] bg-white/15 px-2.5 py-0.5 rounded-full font-semibold">${data.shortBadge}</span>
+          </div>
+          <div class="text-lg font-extrabold">${escapeHtml(data.prenom)}</div>
+          <p class="text-xs text-slate-200 leading-relaxed bg-white/10 rounded-xl p-2.5">
+            <i class="fa-solid fa-sparkles text-teal-300 mr-1.5"></i>${escapeHtml(data.reperesApaisement)}
+          </p>
+        </div>
+      `;
+
+      // Rubriques adaptées au profil
+      data.sectionsPro.forEach(sec => {
+        html += `
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+            <h3 class="text-sm font-extrabold text-navy flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-tealb-soft text-tealb flex items-center justify-center text-xs">
+                <i class="fa-solid ${sec.icon}"></i>
+              </span>
+              <span>${escapeHtml(sec.title)}</span>
+            </h3>
+            <div class="space-y-2.5 divide-y divide-slate-100">
+              ${sec.items.map((item, idx) => `
+                <div class="${idx > 0 ? 'pt-2.5' : ''}">
+                  <div class="text-[11px] font-bold uppercase tracking-wide text-tealb">${escapeHtml(item.label)}</div>
+                  <p class="text-xs text-slate-700 mt-0.5 leading-relaxed">${escapeHtml(item.value)}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      // Cahier de liaison bienveillant (Famille <-> Intervenants / École / Périscolaire)
+      html += `
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-navy flex items-center gap-2">
+              <i class="fa-solid fa-comments-dollar text-tealb"></i>
+              <span>${state.currentProfile === 'enfant' ? 'Liaison École / Périscolaire / Famille' : 'Cahier de proximité partagé'}</span>
+            </h3>
+            <span class="text-[10px] font-bold text-slate-400 uppercase">Bienveillance</span>
+          </div>
+          <div class="space-y-2.5">
+            ${data.transmissions.map(tr => `
+              <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-xs font-bold text-navy">${escapeHtml(tr.author)}</span>
+                  <span class="text-[10px] font-semibold bg-tealb-soft text-tealb px-2 py-0.5 rounded-full">${escapeHtml(tr.context)}</span>
+                </div>
+                <p class="text-xs text-slate-700 leading-relaxed">${escapeHtml(tr.text)}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      body.innerHTML = html;
+
+      // Tags rapides de transmission
+      const tagsContainer = document.getElementById('pro-quick-tags');
+      tagsContainer.innerHTML = data.quickTags.map(tag => `
+        <button onclick="fillQuickTag('${tag.replace(/'/g, "\\'")}')" class="text-[11px] font-semibold bg-slate-100 hover:bg-tealb-soft text-slate-700 hover:text-tealb px-2.5 py-1 rounded-lg border border-slate-200 transition cursor-pointer">
+          + ${escapeHtml(tag)}
+        </button>
+      `).join('');
+    }
+
+    // =========================================================================
+    // RENDU DYNAMIQUE DE L'ESPACE URGENCE
+    // =========================================================================
+    function renderUrgenceView() {
+      const data = state.profiles[state.currentProfile];
+
+      document.getElementById('urg-contacts-title').textContent =
+        state.currentProfile === 'enfant'
+          ? 'Parents & Référents École / Périscolaire'
+          : 'Aidant familial & Contacts de proximité';
+
+      const contactsList = document.getElementById('urg-contacts-list');
+      contactsList.innerHTML = data.contacts.map(c => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl border ${c.priority ? 'bg-tealb-soft/30 border-tealb/30' : 'bg-slate-50 border-slate-200'}">
+          <div>
+            <div class="text-[11px] font-bold text-tealb">${escapeHtml(c.role)}</div>
+            <div class="text-xs font-extrabold text-navy">${escapeHtml(c.name)}</div>
+            <div class="text-xs text-slate-600 font-medium">${escapeHtml(c.phone)}</div>
+          </div>
+          <a href="tel:${c.phone.replace(/\s+/g, '')}" onclick="triggerCallSimulation('${escapeHtml(c.name)} (${escapeHtml(c.phone)})')" class="w-10 h-10 rounded-xl bg-navy hover:bg-tealb text-white flex items-center justify-center shadow-sm transition shrink-0">
+            <i class="fa-solid fa-phone text-sm"></i>
+          </a>
+        </div>
+      `).join('');
+
+      const reperesList = document.getElementById('urg-reperes-list');
+      reperesList.innerHTML = `
+        <li class="flex items-start gap-2">
+          <i class="fa-solid fa-check text-amber-600 mt-0.5"></i>
+          <span><strong>Personne concernée :</strong> ${escapeHtml(data.prenom)}</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <i class="fa-solid fa-check text-amber-600 mt-0.5"></i>
+          <span><strong>Attitude recommandée :</strong> ${escapeHtml(data.reperesApaisement)}</span>
+        </li>
+      `;
+    }
+
+    // =========================================================================
+    // INTERACTIONS & UTILITAIRES
+    // =========================================================================
+    function fillQuickTag(text) {
+      const input = document.getElementById('pro-note-input');
+      input.value = text;
+      input.focus();
+    }
+
+    function addTransmissionNote() {
+      const input = document.getElementById('pro-note-input');
+      const val = input.value.trim();
+      if (!val) {
+        showToast('Veuillez saisir un court message de liaison.');
+        return;
+      }
+      const data = state.profiles[state.currentProfile];
+      const authorLabel = state.currentProfile === 'enfant'
+        ? 'Encadrant École / Périscolaire'
+        : 'Intervenant de proximité';
+      const contextLabel = state.currentProfile === 'enfant' ? 'Nouveau relais' : 'Nouveau passage';
+
+      data.transmissions.unshift({
+        author: authorLabel,
+        text: val,
+        context: contextLabel
+      });
+      input.value = '';
+      renderProView();
+      showToast('Note de liaison ajoutée (sans pointage horaire).');
+    }
+
+    function saveUsagerSettings() {
+      const data = state.profiles[state.currentProfile];
+      const newName = document.getElementById('usager-name-input').value.trim();
+      const newReperes = document.getElementById('usager-reperes-input').value.trim();
+
+      if (newName) data.prenom = newName;
+      if (newReperes) data.reperesApaisement = newReperes;
+
+      renderProView();
+      renderUrgenceView();
+      showToast('Préférences enregistrées et synchronisées.');
+    }
+
+    function triggerCallSimulation(target) {
+      showToast(`Lancement de l'appel vers : ${target}`);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-message').textContent = msg;
+      box.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3500);
+    }
+
+    function hideToast() {
+      document.getElementById('toast-box').classList.add('hidden');
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // Initialisation au chargement
+    window.addEventListener('DOMContentLoaded', () => {
+      setProfile('adulte', false);
+      navigateTo('accueil');
+    });
+  </script>
+</body>
+</html>
