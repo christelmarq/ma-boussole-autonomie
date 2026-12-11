@@ -3,15 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Duo Boussole — Prototype CPTS Gers</title>
+  <title>Ma boussole Autonomie — Prototype CPTS Gers</title>
   <style>
     :root {
       --navy: #123456;
-      --navy-light: #1e4d7b;
       --teal: #0d7377;
       --teal-light: #e6f4f4;
       --coral: #d94336;
-      --coral-dark: #b32d22;
       --coral-light: #fef2f2;
       --amber: #b45309;
       --amber-bg: #fef3c7;
@@ -52,21 +50,8 @@
       border-bottom: 4px solid var(--teal);
     }
 
-    header h1 {
-      margin: 0;
-      font-size: 1.3rem;
-      letter-spacing: 0.5px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    header p {
-      margin: 4px 0 0;
-      font-size: 0.78rem;
-      opacity: 0.9;
-    }
+    header h1 { margin: 0; font-size: 1.25rem; letter-spacing: 0.4px; }
+    header p { margin: 4px 0 0; font-size: 0.78rem; opacity: 0.9; }
 
     .net-bar {
       display: flex;
@@ -175,18 +160,10 @@
       padding: 14px;
       margin-bottom: 12px;
       cursor: pointer;
-      transition: transform 0.12s, box-shadow 0.12s;
       box-shadow: 0 2px 8px rgba(0,0,0,0.04);
     }
 
-    .entry-card:active { transform: scale(0.99); }
-
-    .entry-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 6px;
-    }
+    .entry-header { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
 
     .entry-icon {
       width: 40px;
@@ -386,7 +363,7 @@
 
 <div class="phone-frame">
   <header>
-    <h1>🧭 DUO BOUSSOLE</h1>
+    <h1>🧭 Ma boussole Autonomie</h1>
     <p>Coordination de proximité • Zéro donnée médicale</p>
   </header>
 
@@ -396,7 +373,7 @@
   </div>
 
   <main>
-    <!-- ÉCRAN 1 : ACCUEIL AU SCAN DU QR CODE -->
+    <!-- ÉCRAN 1 : ACCUEIL -->
     <div id="screen-home" class="screen active">
       <div class="notice-privacy">
         <strong>Accès sécurisé :</strong> Aucune donnée médicale ni pointage horaire. Les espaces sont protégés par code d'accès.
@@ -406,7 +383,6 @@
         <strong>Zone blanche / Réseau faible :</strong> L'appel vocal direct reste prioritaire. Numéros d'urgence : <a href="tel:15">15</a> • <a href="tel:18">18</a> • <a href="tel:112">112</a>.
       </div>
 
-      <!-- Bouton SOS Appui long 3s -->
       <div class="sos-container">
         <button id="sosButton" class="sos-btn" type="button">
           <div id="sosProgress" class="sos-progress"></div>
@@ -420,7 +396,6 @@
         </button>
       </div>
 
-      <!-- Entrée Tiers de proximité (Voisin, Maire, Pompier) -->
       <div class="entry-card" onclick="showScreen('screen-tiers')">
         <div class="entry-header">
           <div class="entry-icon bg-amber">🏘️</div>
@@ -429,152 +404,130 @@
             <span style="font-size:0.74rem; color:var(--amber); font-weight:700;">Signalement simple sans code</span>
           </div>
         </div>
-        <p>Chute sans hospitalisation, porte fermée, inquiétude : prévenir le cercle de coordination en quelques secondes.</p>
+        <p>Chute sans hospitalisation, porte fermée, inquiétude : prévenir le cercle de coordination.</p>
       </div>
 
-      <!-- Entrée Acteur Pro -->
       <div class="entry-card" onclick="openPin('pro')">
         <div class="entry-header">
           <div class="entry-icon bg-navy">🪪</div>
           <div>
             <h2>Compte Acteur Pro & Secours</h2>
-            <span style="font-size:0.74rem; color:var(--teal); font-weight:700;">🔒 Accès par code court (démo : 1234)</span>
+            <span style="font-size:0.74rem; color:var(--teal); font-weight:700;">🔒 Code démo : 1234</span>
           </div>
         </div>
-        <p>Créer un usager ou un pro, rattacher un pro à un usager, voir « Qui est autour de moi ? » et le mémo signaux.</p>
+        <p>Rattacher un professionnel à un usager, consulter « Qui est autour de moi ? » et le mémo signaux.</p>
       </div>
 
-      <!-- Entrée Usager / Aidant -->
       <div class="entry-card" onclick="openPin('usager')">
         <div class="entry-header">
           <div class="entry-icon bg-teal">🏡</div>
           <div>
             <h2>Compte Usager & Aidant</h2>
-            <span style="font-size:0.74rem; color:var(--teal); font-weight:700;">🔒 Accès par code foyer (démo : 0000)</span>
+            <span style="font-size:0.74rem; color:var(--teal); font-weight:700;">🔒 Code démo : 0000</span>
           </div>
         </div>
-        <p>Mon repère aidant, mémo repérage des fragilités, annuaire local et accès directs vers <strong>ICOPE</strong> et <strong>ViaTrajectoire</strong>.</p>
+        <p>Repère aidant, fragilités à la maison, annuaire local et liens <strong>ICOPE</strong> / <strong>ViaTrajectoire</strong>.</p>
       </div>
     </div>
 
-    <!-- ÉCRAN 2 : ALERTE SECOURS 1 CLIC (APRÈS APPUI LONG 3S) -->
+    <!-- ÉCRAN 2 : ALERTE SECOURS -->
     <div id="screen-sos" class="screen">
       <div class="section-card" style="border-color: var(--coral);">
         <h3 style="color: var(--coral);">🚨 Alerte Secours 1 Clic activée</h3>
-        <p style="font-size:0.84rem; line-height:1.45;">
-          En cas d'urgence vitale, privilégiez l'appel vocal direct. Vous pouvez aussi enregistrer un signalement d'incident visible dans le journal de coordination.
-        </p>
-        <a href="tel:112" class="btn btn-coral" style="margin-bottom:8px;">📞 Appeler le 112 (Urgences européennes)</a>
+        <a href="tel:112" class="btn btn-coral" style="margin-bottom:8px;">📞 Appeler le 112</a>
         <a href="tel:15" class="btn btn-navy" style="margin-bottom:8px;">🩺 Appeler le 15 (SAMU)</a>
-        <select id="incidentKind" style="margin-top:6px;">
-          <option value="Chute signalée lors d'un passage (secours / intervenant)">Chute signalée lors d'un passage</option>
-          <option value="Porte close / absence de réponse au domicile">Porte close / absence de réponse</option>
-          <option value="Incident au domicile nécessitant vigilance du cercle">Incident au domicile (vigilance cercle)</option>
+        <select id="incidentKind">
+          <option value="Chute signalée lors d'un passage">Chute signalée lors d'un passage</option>
+          <option value="Porte close / absence de réponse">Porte close / absence de réponse</option>
+          <option value="Incident au domicile (vigilance cercle)">Incident au domicile (vigilance cercle)</option>
         </select>
-        <button class="btn btn-outline" onclick="triggerAlertSignal()">🔔 Enregistrer ce signalement d'incident</button>
-        <div id="alertToast" class="toast">✅ Signalement ajouté au journal de coordination (sans donnée médicale).</div>
+        <button class="btn btn-outline" onclick="triggerAlertSignal()">🔔 Enregistrer ce signalement</button>
+        <div id="alertToast" class="toast">✅ Signalement ajouté au journal.</div>
       </div>
       <button class="btn btn-outline" onclick="goHome()">← Retour à l'accueil</button>
     </div>
 
-    <!-- ÉCRAN 2B : SIGNALEMENT TIERS DE PROXIMITÉ -->
+    <!-- ÉCRAN 2B : TIERS -->
     <div id="screen-tiers" class="screen">
       <div class="section-card">
         <h3>🏘️ Signalement Tiers de proximité</h3>
-        <p style="font-size:0.82rem; color:var(--muted); margin-top:0;">
-          Vous n'êtes ni proche ni professionnel : signalez un fait observable pour alerter le cercle de coordination (zéro donnée médicale).
-        </p>
-
-        <label for="tiersRole">Votre rôle sur le terrain</label>
+        <label for="tiersRole">Votre rôle</label>
         <select id="tiersRole">
           <option value="Voisin">Voisin</option>
           <option value="Maire / Élu">Maire / Élu</option>
           <option value="Pompier">Pompier</option>
-          <option value="Autre tiers">Autre tiers de proximité</option>
         </select>
-
-        <label for="tiersMotif">Situation constatée</label>
+        <label for="tiersMotif">Motif</label>
         <select id="tiersMotif">
           <option value="Chute sans hospitalisation">Chute sans hospitalisation</option>
           <option value="Porte fermée / impossible d'entrer">Porte fermée / impossible d'entrer</option>
           <option value="Inquiétude / absence de réponse">Inquiétude / absence de réponse</option>
         </select>
-
-        <label for="tiersDetail">Observation factuelle courte</label>
-        <textarea id="tiersDetail" rows="2" placeholder="Ex : Porte close ce matin, aide demandée pour prévenir le proche référent..."></textarea>
-
-        <button class="btn btn-coral" onclick="submitTiersSignal()">Envoyer l'alerte au cercle de coordination</button>
-        <div id="tiersToast" class="toast">✅ Signalement de proximité enregistré pour le cercle de coordination.</div>
+        <label for="tiersDetail">Observation factuelle</label>
+        <textarea id="tiersDetail" rows="2" placeholder="Ex : Porte close ce matin..."></textarea>
+        <button class="btn btn-coral" onclick="submitTiersSignal()">Envoyer l'alerte au cercle</button>
+        <div id="tiersToast" class="toast">✅ Signalement enregistré.</div>
       </div>
       <button class="btn btn-outline" onclick="goHome()">← Retour à l'accueil</button>
     </div>
 
-    <!-- ÉCRAN 3 : SAISIE CODE PIN -->
+    <!-- ÉCRAN 3 : PIN -->
     <div id="screen-pin" class="screen">
       <div class="pin-box">
         <div style="font-size:2rem;">🔒</div>
         <h2 id="pinTitle" style="margin:8px 0 4px; font-size:1.1rem;">Accès protégé</h2>
-        <p id="pinHint" style="font-size:0.82rem; color:var(--muted); margin:0;">Saisissez votre code d'accès</p>
+        <p id="pinHint" style="font-size:0.82rem; color:var(--muted); margin:0;">Saisissez votre code</p>
         <input id="pinInput" class="pin-input" type="password" maxlength="4" inputmode="numeric" placeholder="••••" />
         <p id="pinError" style="color:var(--coral); font-size:0.82rem; display:none; margin:0 0 10px;">Code incorrect.</p>
-        <button class="btn btn-navy" onclick="validatePin()">Valider l'accès</button>
+        <button class="btn btn-navy" onclick="validatePin()">Valider</button>
         <button class="btn btn-outline" onclick="goHome()">Annuler</button>
       </div>
     </div>
 
-    <!-- ÉCRAN 4 : ESPACE ACTEUR PRO, RATTACHEMENT & MÉMO -->
+    <!-- ÉCRAN 4 : PRO -->
     <div id="screen-pro" class="screen">
-      <!-- Rattachement Usager <-> Professionnel fonctionnel -->
       <div class="section-card">
         <h3>🔗 Rattacher un professionnel à un usager</h3>
-
         <label for="selectTargetUser">Usager cible</label>
         <select id="selectTargetUser" onchange="changeActiveUser(this.value)"></select>
-
-        <label for="selectTargetPro">Professionnel à rattacher</label>
+        <label for="selectTargetPro">Professionnel</label>
         <select id="selectTargetPro"></select>
-
-        <label for="selectAttachStatus">Statut de coordination</label>
+        <label for="selectAttachStatus">Statut</label>
         <select id="selectAttachStatus">
           <option value="Actif">Actif</option>
           <option value="En pause">En pause</option>
           <option value="Arrêté">Arrêté</option>
         </select>
-
-        <button class="btn btn-navy" onclick="attachProToUser()">Rattacher ce professionnel à l'usager</button>
-        <div id="attachToast" class="toast">✅ Professionnel rattaché à l'usager.</div>
+        <button class="btn btn-navy" onclick="attachProToUser()">Rattacher à l'usager</button>
+        <div id="attachToast" class="toast">✅ Rattachement enregistré.</div>
 
         <details style="margin-top:10px;">
-          <summary style="font-size:0.82rem; font-weight:700; color:var(--teal); cursor:pointer;">+ Créer un usager ou un professionnel</summary>
+          <summary style="font-size:0.82rem; font-weight:700; color:var(--teal); cursor:pointer;">+ Créer un usager ou un pro</summary>
           <div style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--border);">
-            <label for="newUserName">Nouvel usager (repère)</label>
-            <input id="newUserName" type="text" placeholder="Ex : Mme Martin" />
+            <label for="newUserName">Nouvel usager</label>
+            <input id="newUserName" type="text" placeholder="Ex : M. Dupont" />
             <label for="newUserAidant">Aidant référent</label>
-            <input id="newUserAidant" type="text" placeholder="Ex : Jean Martin (fils) — 06..." />
+            <input id="newUserAidant" type="text" placeholder="Ex : Marie Dupont" />
             <button class="btn btn-outline btn-small" onclick="createUser()">Créer l'usager</button>
-
             <hr style="border:none;border-top:1px dashed var(--border);margin:10px 0;" />
-
             <label for="newProName">Nouveau professionnel</label>
-            <input id="newProName" type="text" placeholder="Ex : Cabinet IDEL Gers" />
-            <label for="newProRole">Rôle / Dispositif</label>
-            <input id="newProRole" type="text" placeholder="Ex : IDEL, SAD, Portage repas, CCAS, DAC 32" />
-            <button class="btn btn-outline btn-small" onclick="createPro()">Ajouter le professionnel</button>
+            <input id="newProName" type="text" placeholder="Ex : Cabinet IDEL" />
+            <label for="newProRole">Rôle</label>
+            <input id="newProRole" type="text" placeholder="Ex : IDEL, SAD, CCAS, DAC 32" />
+            <button class="btn btn-outline btn-small" onclick="createPro()">Ajouter le pro</button>
           </div>
         </details>
       </div>
 
-      <!-- Qui est autour de moi ? -->
       <div class="section-card">
         <h3>📋 « Qui est autour de moi ? » (<span id="activeUserLabel"></span>)</h3>
         <div id="aroundMeContainer"></div>
       </div>
 
-      <!-- Visuel Aidant & Mémo signaux -->
       <div class="section-card">
-        <h3>⚠️ Mémo signaux d'alerte (Non médical)</h3>
+        <h3>⚠️ Mémo signaux d'alerte</h3>
         <div class="aidant-banner">
-          <svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-hidden="true" style="flex-shrink:0;">
+          <svg width="42" height="42" viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <circle cx="32" cy="32" r="30" fill="#e6f4f4" stroke="#0d7377" stroke-width="2"/>
             <circle cx="24" cy="25" r="7" fill="#123456"/>
             <path d="M12 47c0-6.5 5.4-11 12-11s12 4.5 12 11" fill="#123456"/>
@@ -583,44 +536,42 @@
           </svg>
           <div>
             <strong style="font-size:0.84rem; color:var(--navy);" id="proAidantText">Aidant référent</strong>
-            <div style="font-size:0.78rem; color:var(--muted);">Vigilance partagée avec l'aidant (épuisement, découragement).</div>
+            <div style="font-size:0.76rem; color:var(--muted);">Vigilance : épuisement ou découragement.</div>
           </div>
         </div>
         <ul class="memo-list">
-          <li><strong>Au domicile :</strong> volets fermés tard, courrier non relevé, frigo vide ou produits périmés.</li>
-          <li><strong>Chez la personne :</strong> fatigue inhabituelle, chute ou peur de tomber, confusion récente, repli sur soi.</li>
-          <li><strong>Chez l'aidant :</strong> épuisement visible du conjoint ou de l'enfant aidant, discours de découragement.</li>
+          <li><strong>Domicile :</strong> volets fermés tard, courrier non relevé, frigo vide.</li>
+          <li><strong>Personne :</strong> fatigue inhabituelle, chute, confusion, repli.</li>
+          <li><strong>Aidant :</strong> fatigue marquée, découragement.</li>
         </ul>
       </div>
 
-      <!-- Saisie différée & Journal -->
       <div class="section-card">
-        <h3>✍️ Saisie différée & Journal des signalements</h3>
+        <h3>✍️ Saisie différée</h3>
         <select id="memoType">
-          <option>Signal faible observé (alimentation / fatigue)</option>
-          <option>Changement d'organisation (passage / absence)</option>
-          <option>Demande de lien avec l'aidant ou le DAC 32</option>
+          <option>Signal faible observé</option>
+          <option>Changement d'organisation</option>
+          <option>Lien aidant / DAC 32</option>
         </select>
-        <textarea id="memoText" rows="2" placeholder="Note factuelle courte (zéro donnée médicale, zéro pointage)..."></textarea>
-        <button class="btn btn-teal" onclick="saveDiffNote()">Enregistrer la note (Saisie différée)</button>
-        <div id="noteToast" class="toast">✅ Note sauvegardée localement sur l'appareil.</div>
-
+        <textarea id="memoText" rows="2" placeholder="Note factuelle courte..."></textarea>
+        <button class="btn btn-teal" onclick="saveDiffNote()">Enregistrer la note</button>
+        <div id="noteToast" class="toast">✅ Note sauvegardée.</div>
         <div class="feed-header">
-          <strong style="font-size:0.82rem; color:var(--navy);">Signalements & notes enregistrés</strong>
-          <button type="button" class="btn btn-outline btn-small" style="margin-top:0;" onclick="clearNotes()">Vider la démo</button>
+          <strong style="font-size:0.82rem; color:var(--navy);">Journal</strong>
+          <button type="button" class="btn btn-outline btn-small" style="margin-top:0;" onclick="clearNotes()">Vider</button>
         </div>
         <div id="savedNotesList"></div>
       </div>
 
-      <button class="btn btn-outline" onclick="goHome()">🔒 Verrouiller et quitter</button>
+      <button class="btn btn-outline" onclick="goHome()">🔒 Verrouiller</button>
     </div>
 
-    <!-- ÉCRAN 5 : ESPACE USAGER & AIDANT -->
+    <!-- ÉCRAN 5 : USAGER -->
     <div id="screen-usager" class="screen">
       <div class="section-card">
-        <h3>🏡 Repère Aidant & Fragilités à la maison</h3>
+        <h3>🏡 Repère Aidant & Fragilités</h3>
         <div class="aidant-banner">
-          <svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-hidden="true" style="flex-shrink:0;">
+          <svg width="42" height="42" viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <circle cx="32" cy="32" r="30" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
             <circle cx="24" cy="25" r="7" fill="#123456"/>
             <path d="M12 47c0-6.5 5.4-11 12-11s12 4.5 12 11" fill="#123456"/>
@@ -629,41 +580,27 @@
           </svg>
           <div>
             <strong style="font-size:0.84rem; color:var(--navy);" id="usagerAidantText">Aidant référent</strong>
-            <div style="font-size:0.78rem; color:var(--muted);">Soutien du proche aidant & cercle de proximité.</div>
+            <div style="font-size:0.76rem; color:var(--muted);">Soutien du proche aidant.</div>
           </div>
         </div>
         <ul class="memo-list">
-          <li><strong>Mobilité & énergie :</strong> fatigue inhabituelle, petits déséquilibres, difficulté à se lever d'un fauteuil.</li>
-          <li><strong>Alimentation :</strong> baisse d'appétit, repas sautés, manque d'hydratation.</li>
-          <li><strong>Moral & aidant :</strong> baisse d'envie, isolement, surcharge du proche aidant.</li>
+          <li><strong>Mobilité :</strong> fatigue, déséquilibres, lever difficile.</li>
+          <li><strong>Alimentation :</strong> baisse d'appétit, hydratation insuffisante.</li>
+          <li><strong>Moral :</strong> repli, surcharge de l'aidant.</li>
         </ul>
       </div>
 
       <div class="section-card">
-        <h3>🌐 Passerelles Prévention & Répit (Nécessite internet)</h3>
-        <a href="https://icope.fr" target="_blank" rel="noopener" class="btn btn-teal" style="margin-bottom:8px;">📲 Programme ICOPE (Auto-évaluation fragilités)</a>
-        <a href="https://trajectoire.sante-ra.fr" target="_blank" rel="noopener" class="btn btn-navy">🏥 ViaTrajectoire (Répit aidants & Rééducation)</a>
+        <h3>🌐 Passerelles</h3>
+        <a href="https://icope.fr" target="_blank" rel="noopener" class="btn btn-teal" style="margin-bottom:8px;">📲 Programme ICOPE</a>
+        <a href="https://trajectoire.sante-ra.fr" target="_blank" rel="noopener" class="btn btn-navy">🏥 ViaTrajectoire</a>
       </div>
 
-      <div class="section-card">
-        <h3>📞 Annuaire des ressources locales (Gers 32)</h3>
-        <div class="actor-row">
-          <div><strong>CLIC / Point Info Seniors</strong><br><span style="color:var(--muted);font-size:0.78rem;">Orientation aides & maintien à domicile</span></div>
-          <a href="tel:0562674040" class="badge-status" style="text-decoration:none;">Appeler</a>
-        </div>
-        <div class="actor-row">
-          <div><strong>DAC 32 (Dispositif d'Appui)</strong><br><span style="color:var(--muted);font-size:0.78rem;">Coordination parcours complexes</span></div>
-          <a href="tel:0562050505" class="badge-status" style="text-decoration:none;">Appeler</a>
-        </div>
-      </div>
-
-      <button class="btn btn-outline" onclick="goHome()">🔒 Fermer l'espace foyer</button>
+      <button class="btn btn-outline" onclick="goHome()">🔒 Fermer</button>
     </div>
   </main>
 
-  <footer>
-    Prototype Duo Boussole • Expérimentation CPTS / SPDA Gers (32)
-  </footer>
+  <footer>Ma boussole Autonomie • Gers (32)</footer>
 </div>
 
 <script>
@@ -672,23 +609,18 @@
 
   const DEFAULT_CIRCLE = {
     activeUserId: 'U-1',
-    users: [
-      {
-        id: 'U-1',
-        name: 'Foyer Gers — Mme D.',
-        aidant: 'Aidant : Paul D. (conjoint)',
-        actors: [
-          { name: 'Cabinet Infirmier (IDEL)', role: 'Coordination matin', status: 'Actif' },
-          { name: 'Service d\'Aide à Domicile (SAD)', role: 'Aide quotidienne', status: 'Actif' },
-          { name: 'Portage de repas communal', role: 'Jours ouvrés', status: 'Actif' },
-          { name: 'DAC 32', role: 'Appui coordination', status: 'En pause' }
-        ]
-      }
-    ],
+    users: [{
+      id: 'U-1',
+      name: 'Foyer Gers — Mme D.',
+      aidant: 'Aidant : Paul D.',
+      actors: [
+        { name: 'Cabinet Infirmier (IDEL)', role: 'Coordination matin', status: 'Actif' },
+        { name: 'DAC 32', role: 'Appui coordination', status: 'En pause' }
+      ]
+    }],
     pros: [
       { name: 'Cabinet Infirmier (IDEL)', role: 'Coordination matin' },
-      { name: 'Service d\'Aide à Domicile (SAD)', role: 'Aide quotidienne' },
-      { name: 'Portage de repas communal', role: 'Jours ouvrés' },
+      { name: 'Service d\'Aide à Domicile', role: 'Aide quotidienne' },
       { name: 'DAC 32', role: 'Appui coordination' }
     ]
   };
@@ -702,59 +634,34 @@
   function loadCircle() {
     try {
       const raw = localStorage.getItem(STATE_KEY);
-      if (!raw) return structuredClone(DEFAULT_CIRCLE);
-      const parsed = JSON.parse(raw);
-      return parsed.users && parsed.users.length ? parsed : structuredClone(DEFAULT_CIRCLE);
-    } catch (_) {
-      return structuredClone(DEFAULT_CIRCLE);
-    }
+      return raw ? JSON.parse(raw) : structuredClone(DEFAULT_CIRCLE);
+    } catch (_) { return structuredClone(DEFAULT_CIRCLE); }
   }
 
-  function saveCircle() {
-    localStorage.setItem(STATE_KEY, JSON.stringify(circle));
-  }
-
-  function getActiveUser() {
-    return circle.users.find(u => u.id === circle.activeUserId) || circle.users[0];
-  }
-
-  function changeActiveUser(userId) {
-    circle.activeUserId = userId;
-    saveCircle();
-    renderCircleUI();
-  }
+  function saveCircle() { localStorage.setItem(STATE_KEY, JSON.stringify(circle)); }
+  function getActiveUser() { return circle.users.find(u => u.id === circle.activeUserId) || circle.users[0]; }
+  function changeActiveUser(id) { circle.activeUserId = id; saveCircle(); renderCircleUI(); }
 
   function createUser() {
-    const nameInput = document.getElementById('newUserName');
-    const aidantInput = document.getElementById('newUserAidant');
-    const name = nameInput.value.trim();
+    const name = document.getElementById('newUserName').value.trim();
     if (!name) return;
-    const aidant = aidantInput.value.trim() || 'Aidant référent non précisé';
-    const newUser = {
-      id: 'U-' + Date.now(),
-      name,
-      aidant,
-      actors: []
-    };
-    circle.users.push(newUser);
-    circle.activeUserId = newUser.id;
-    nameInput.value = '';
-    aidantInput.value = '';
-    saveCircle();
-    renderCircleUI();
+    const aidant = document.getElementById('newUserAidant').value.trim() || 'Aidant non précisé';
+    const u = { id: 'U-' + Date.now(), name, aidant, actors: [] };
+    circle.users.push(u);
+    circle.activeUserId = u.id;
+    document.getElementById('newUserName').value = '';
+    document.getElementById('newUserAidant').value = '';
+    saveCircle(); renderCircleUI();
   }
 
   function createPro() {
-    const nameInput = document.getElementById('newProName');
-    const roleInput = document.getElementById('newProRole');
-    const name = nameInput.value.trim();
-    const role = roleInput.value.trim() || 'Intervenant de proximité';
+    const name = document.getElementById('newProName').value.trim();
+    const role = document.getElementById('newProRole').value.trim() || 'Intervenant';
     if (!name) return;
     circle.pros.push({ name, role });
-    nameInput.value = '';
-    roleInput.value = '';
-    saveCircle();
-    renderCircleUI();
+    document.getElementById('newProName').value = '';
+    document.getElementById('newProRole').value = '';
+    saveCircle(); renderCircleUI();
     document.getElementById('selectTargetPro').value = name;
   }
 
@@ -764,105 +671,55 @@
     const status = document.getElementById('selectAttachStatus').value;
     const proObj = circle.pros.find(p => p.name === proName);
     if (!user || !proObj) return;
-
     const idx = user.actors.findIndex(a => a.name === proObj.name);
     const item = { name: proObj.name, role: proObj.role, status };
-    if (idx >= 0) user.actors[idx] = item;
-    else user.actors.push(item);
-
-    saveCircle();
-    renderCircleUI();
-
-    const toast = document.getElementById('attachToast');
-    toast.textContent = `✅ ${proObj.name} rattaché à ${user.name} (${status}).`;
-    toast.style.display = 'block';
-    setTimeout(() => { toast.style.display = 'none'; }, 2500);
+    if (idx >= 0) user.actors[idx] = item; else user.actors.push(item);
+    saveCircle(); renderCircleUI();
+    const t = document.getElementById('attachToast');
+    t.style.display = 'block';
+    setTimeout(() => t.style.display = 'none', 2000);
   }
 
   function renderCircleUI() {
     const user = getActiveUser();
-    const userSel = document.getElementById('selectTargetUser');
-    if (userSel) {
-      userSel.innerHTML = circle.users.map(u => `<option value="${u.id}" ${u.id === user.id ? 'selected' : ''}>${escapeHtml(u.name)}</option>`).join('');
-    }
-    const proSel = document.getElementById('selectTargetPro');
-    if (proSel) {
-      const prev = proSel.value;
-      proSel.innerHTML = circle.pros.map(p => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)} (${escapeHtml(p.role)})</option>`).join('');
-      if (prev && circle.pros.some(p => p.name === prev)) proSel.value = prev;
-    }
-
-    const activeLabel = document.getElementById('activeUserLabel');
-    if (activeLabel) activeLabel.textContent = user.name;
-
-    const proAidant = document.getElementById('proAidantText');
-    if (proAidant) proAidant.textContent = user.aidant;
-
-    const usagerAidant = document.getElementById('usagerAidantText');
-    if (usagerAidant) usagerAidant.textContent = user.aidant;
-
-    const aroundEl = document.getElementById('aroundMeContainer');
-    if (aroundEl) {
-      if (!user.actors.length) {
-        aroundEl.innerHTML = '<p style="font-size:0.82rem; color:var(--muted); margin:0;">Aucun intervenant rattaché pour cet usager.</p>';
-      } else {
-        aroundEl.innerHTML = user.actors.map(a => `
-          <div class="actor-row">
-            <div><strong>${escapeHtml(a.name)}</strong><br><span style="color:var(--muted);font-size:0.78rem;">${escapeHtml(a.role)}</span></div>
-            <span class="badge-status">${escapeHtml(a.status)}</span>
-          </div>
-        `).join('');
-      }
-    }
+    document.getElementById('selectTargetUser').innerHTML = circle.users.map(u => `<option value="${u.id}" ${u.id === user.id ? 'selected' : ''}>${escapeHtml(u.name)}</option>`).join('');
+    document.getElementById('selectTargetPro').innerHTML = circle.pros.map(p => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)} (${escapeHtml(p.role)})</option>`).join('');
+    document.getElementById('activeUserLabel').textContent = user.name;
+    document.getElementById('proAidantText').textContent = user.aidant;
+    document.getElementById('usagerAidantText').textContent = user.aidant;
+    document.getElementById('aroundMeContainer').innerHTML = user.actors.length
+      ? user.actors.map(a => `<div class="actor-row"><div><strong>${escapeHtml(a.name)}</strong><br><span style="color:var(--muted);font-size:0.78rem;">${escapeHtml(a.role)}</span></div><span class="badge-status">${escapeHtml(a.status)}</span></div>`).join('')
+      : '<p style="font-size:0.82rem; color:var(--muted); margin:0;">Aucun intervenant rattaché.</p>';
   }
 
   function updateNetworkIndicator() {
     const bar = document.getElementById('netBar');
     const text = document.getElementById('netStatusText');
-    if (navigator.onLine) {
-      bar.className = 'net-bar net-online';
-      text.textContent = '● Réseau détecté';
-    } else {
-      bar.className = 'net-bar net-offline';
-      text.textContent = '⚠ Hors ligne / Zone blanche (mode local)';
-    }
+    if (navigator.onLine) { bar.className = 'net-bar net-online'; text.textContent = '● Réseau détecté'; }
+    else { bar.className = 'net-bar net-offline'; text.textContent = '⚠ Hors ligne / Zone blanche'; }
   }
-
   window.addEventListener('online', updateNetworkIndicator);
   window.addEventListener('offline', updateNetworkIndicator);
   updateNetworkIndicator();
 
   const sosBtn = document.getElementById('sosButton');
-  const sosProgress = document.getElementById('sosProgress');
-  const sosTimer = document.getElementById('sosTimer');
-  const sosLabel = document.getElementById('sosLabel');
-
   function startHold(e) {
     e.preventDefault();
     holdStart = Date.now();
-    sosLabel.textContent = "Maintenez appuyé...";
+    document.getElementById('sosLabel').textContent = "Maintenez appuyé...";
     progressInterval = setInterval(() => {
       const elapsed = Date.now() - holdStart;
-      const pct = Math.min(100, (elapsed / HOLD_DURATION) * 100);
-      const remaining = Math.max(0, Math.ceil((HOLD_DURATION - elapsed) / 1000));
-      sosProgress.style.width = pct + '%';
-      sosTimer.textContent = remaining + 's';
-
-      if (elapsed >= HOLD_DURATION) {
-        cancelHold();
-        document.getElementById('alertToast').style.display = 'none';
-        showScreen('screen-sos');
-      }
+      document.getElementById('sosProgress').style.width = Math.min(100, (elapsed / HOLD_DURATION) * 100) + '%';
+      document.getElementById('sosTimer').textContent = Math.max(0, Math.ceil((HOLD_DURATION - elapsed) / 1000)) + 's';
+      if (elapsed >= HOLD_DURATION) { cancelHold(); showScreen('screen-sos'); }
     }, 40);
   }
-
   function cancelHold() {
     clearInterval(progressInterval);
-    sosProgress.style.width = '0%';
-    sosTimer.textContent = '3s';
-    sosLabel.textContent = "Maintenir appuyé 3 secondes → Alerte Secours 1 clic";
+    document.getElementById('sosProgress').style.width = '0%';
+    document.getElementById('sosTimer').textContent = '3s';
+    document.getElementById('sosLabel').textContent = "Maintenir appuyé 3 secondes → Alerte Secours 1 clic";
   }
-
   sosBtn.addEventListener('mousedown', startHold);
   sosBtn.addEventListener('touchstart', startHold, { passive: false });
   sosBtn.addEventListener('mouseup', cancelHold);
@@ -874,142 +731,61 @@
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     document.getElementById(id).classList.add('active');
     renderCircleUI();
-    if (id === 'screen-pro') {
-      renderSavedNotes();
-    }
+    if (id === 'screen-pro') renderSavedNotes();
   }
-
-  function goHome() {
-    document.getElementById('pinInput').value = '';
-    document.getElementById('pinError').style.display = 'none';
-    showScreen('screen-home');
-  }
-
+  function goHome() { document.getElementById('pinInput').value = ''; document.getElementById('pinError').style.display = 'none'; showScreen('screen-home'); }
   function openPin(target) {
     currentTarget = target;
     document.getElementById('pinInput').value = '';
     document.getElementById('pinError').style.display = 'none';
-    if (target === 'pro') {
-      document.getElementById('pinTitle').textContent = '🪪 Espace Acteur Pro & Secours';
-      document.getElementById('pinHint').textContent = 'Code démo : 1234';
-    } else {
-      document.getElementById('pinTitle').textContent = '🏡 Espace Usager & Aidant';
-      document.getElementById('pinHint').textContent = 'Code démo foyer : 0000';
-    }
+    document.getElementById('pinTitle').textContent = target === 'pro' ? '🪪 Espace Acteur Pro' : '🏡 Espace Usager & Aidant';
+    document.getElementById('pinHint').textContent = target === 'pro' ? 'Code démo : 1234' : 'Code démo : 0000';
     showScreen('screen-pin');
-    setTimeout(() => document.getElementById('pinInput').focus(), 100);
   }
-
   function validatePin() {
     const val = document.getElementById('pinInput').value.trim();
-    if (currentTarget === 'pro' && val === '1234') {
-      showScreen('screen-pro');
-    } else if (currentTarget === 'usager' && val === '0000') {
-      showScreen('screen-usager');
-    } else {
-      document.getElementById('pinError').style.display = 'block';
-    }
+    if ((currentTarget === 'pro' && val === '1234') || (currentTarget === 'usager' && val === '0000')) showScreen('screen-' + currentTarget);
+    else document.getElementById('pinError').style.display = 'block';
   }
 
-  function getNotes() {
-    try {
-      return JSON.parse(localStorage.getItem(NOTES_KEY) || '[]');
-    } catch (_) {
-      return [];
-    }
-  }
-
-  function appendEntry(entry) {
-    const notes = getNotes();
-    notes.unshift(entry);
-    localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
-  }
+  function getNotes() { try { return JSON.parse(localStorage.getItem(NOTES_KEY) || '[]'); } catch (_) { return []; } }
+  function appendEntry(entry) { const n = getNotes(); n.unshift(entry); localStorage.setItem(NOTES_KEY, JSON.stringify(n)); }
 
   function triggerAlertSignal() {
-    const kind = document.getElementById('incidentKind').value;
-    appendEntry({
-      isAlert: true,
-      type: '🚨 Signalement d\'incident / Secours',
-      text: kind,
-      date: new Date().toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }),
-      mode: navigator.onLine ? 'Réseau dispo' : 'Enregistré hors ligne'
-    });
-
-    const toast = document.getElementById('alertToast');
-    toast.textContent = navigator.onLine
-      ? '✅ Signalement ajouté au journal de l\'espace Acteur Pro (sans donnée médicale).'
-      : '⚠ Hors ligne : signalement mémorisé pour l\'espace Acteur Pro.';
-    toast.style.display = 'block';
-    renderSavedNotes();
+    appendEntry({ isAlert: true, type: '🚨 Alerte Secours', text: document.getElementById('incidentKind').value, date: new Date().toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }), mode: 'Local' });
+    document.getElementById('alertToast').style.display = 'block';
   }
 
   function submitTiersSignal() {
     const role = document.getElementById('tiersRole').value;
     const motif = document.getElementById('tiersMotif').value;
-    const detail = document.getElementById('tiersDetail').value.trim();
-    appendEntry({
-      isAlert: true,
-      type: `🏘️ Tiers (${role}) — ${motif}`,
-      text: detail || 'Signalement de proximité transmis au cercle de coordination.',
-      date: new Date().toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }),
-      mode: navigator.onLine ? 'Réseau dispo' : 'Enregistré hors ligne'
-    });
+    const detail = document.getElementById('tiersDetail').value.trim() || 'Signalement de proximité';
+    appendEntry({ isAlert: true, type: `🏘️ ${role} — ${motif}`, text: detail, date: new Date().toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }), mode: 'Local' });
     document.getElementById('tiersDetail').value = '';
-    const toast = document.getElementById('tiersToast');
-    toast.style.display = 'block';
-    setTimeout(() => { toast.style.display = 'none'; }, 3000);
+    document.getElementById('tiersToast').style.display = 'block';
   }
 
   function saveDiffNote() {
-    const type = document.getElementById('memoType').value;
     const txt = document.getElementById('memoText').value.trim();
     if (!txt) return;
-
-    appendEntry({
-      isAlert: false,
-      type,
-      text: txt,
-      date: new Date().toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }),
-      mode: navigator.onLine ? 'Réseau dispo' : 'Saisie différée hors ligne'
-    });
+    appendEntry({ isAlert: false, type: document.getElementById('memoType').value, text: txt, date: new Date().toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }), mode: 'Local' });
     document.getElementById('memoText').value = '';
-
-    const toast = document.getElementById('noteToast');
-    toast.style.display = 'block';
-    setTimeout(() => { toast.style.display = 'none'; }, 3000);
+    document.getElementById('noteToast').style.display = 'block';
+    setTimeout(() => document.getElementById('noteToast').style.display = 'none', 2500);
     renderSavedNotes();
   }
 
-  function clearNotes() {
-    localStorage.removeItem(NOTES_KEY);
-    renderSavedNotes();
-  }
-
-  function escapeHtml(str) {
-    return str
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
+  function clearNotes() { localStorage.removeItem(NOTES_KEY); renderSavedNotes(); }
+  function escapeHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
   function renderSavedNotes() {
-    const container = document.getElementById('savedNotesList');
     const notes = getNotes();
-    if (!notes.length) {
-      container.innerHTML = '<p style="font-size:0.78rem; color:var(--muted); margin:6px 0 0;">Aucun signalement ou note enregistré pour l\'instant.</p>';
-      return;
-    }
-    container.innerHTML = notes.map(n => `
-      <div class="saved-note ${n.isAlert ? 'alert-item' : ''}">
-        <div class="saved-note-meta">${escapeHtml(n.date)} • <strong>${escapeHtml(n.type)}</strong> (${escapeHtml(n.mode)})</div>
-        <div>${escapeHtml(n.text)}</div>
-      </div>
-    `).join('');
+    document.getElementById('savedNotesList').innerHTML = notes.length
+      ? notes.map(n => `<div class="saved-note ${n.isAlert ? 'alert-item' : ''}"><div class="saved-note-meta">${escapeHtml(n.date)} • <strong>${escapeHtml(n.type)}</strong></div><div>${escapeHtml(n.text)}</div></div>`).join('')
+      : '<p style="font-size:0.78rem; color:var(--muted); margin:6px 0 0;">Aucune note.</p>';
   }
 
   renderCircleUI();
 </script>
-
 </body>
 </html>
