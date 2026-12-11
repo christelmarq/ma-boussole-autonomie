@@ -2,907 +2,1014 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ma Boussole Autonomie — 3 Piliers & Coordination</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Duo Boussole — Prototype CPTS Gers</title>
   <style>
     :root {
-      --navy: #0F2C59;
-      --teal: #0D7377;
-      --teal-light: #E6F4F1;
-      --bg: #F4F7FA;
-      --card: #FFFFFF;
-      --border: #CBD5E1;
-      --text: #1E293B;
-      --muted: #64748B;
-      --danger: #B91C1C;
-      --danger-dark: #7F1D1D;
-      --danger-bg: #FEF2F2;
-      --warn: #B45309;
-      --warn-bg: #FFFBEB;
-      --ok: #047857;
-      --ok-bg: #ECFDF5;
+      --navy: #123456;
+      --navy-light: #1e4d7b;
+      --teal: #0d7377;
+      --teal-light: #e6f4f4;
+      --coral: #d94336;
+      --coral-dark: #b32d22;
+      --coral-light: #fef2f2;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --bg: #f4f7f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #dce3ea;
     }
 
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #e5ebf0;
       color: var(--text);
-      line-height: 1.48;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 430px;
+      background: var(--bg);
+      min-height: 100vh;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      display: flex;
+      flex-direction: column;
     }
 
     header {
       background: var(--navy);
-      color: #FFFFFF;
-      padding: 12px 18px;
+      color: white;
+      padding: 16px 18px;
+      text-align: center;
+      border-bottom: 4px solid var(--teal);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.3rem;
+      letter-spacing: 0.5px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    header p {
+      margin: 4px 0 0;
+      font-size: 0.78rem;
+      opacity: 0.9;
+    }
+
+    .net-bar {
+      display: flex;
       justify-content: space-between;
-      gap: 10px;
-      position: sticky;
-      top: 0;
-      z-index: 40;
-    }
-
-    .brand {
-      display: flex;
       align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.02rem;
-      cursor: pointer;
-    }
-
-    .top-nav { display: flex; flex-wrap: wrap; gap: 8px; }
-
-    .btn {
-      border: 1px solid transparent;
-      border-radius: 9px;
-      padding: 8px 13px;
-      font-size: 0.85rem;
+      padding: 7px 14px;
+      font-size: 0.76rem;
       font-weight: 700;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .net-online { background: #dcfce7; color: #166534; }
+    .net-offline { background: var(--amber-bg); color: var(--amber); }
+
+    main { padding: 16px; flex: 1; }
+
+    .screen { display: none; animation: fadeIn 0.2s ease; }
+    .screen.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .notice-privacy {
+      background: #eef3f8;
+      border-left: 4px solid var(--navy);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      color: #2c3e50;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .direct-calls {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 0.8rem;
+      line-height: 1.45;
+    }
+
+    .direct-calls strong { color: #9a3412; }
+
+    .sos-container { margin-bottom: 16px; }
+
+    .sos-btn {
+      position: relative;
+      width: 100%;
+      background: var(--coral);
+      color: white;
+      border: none;
+      border-radius: 14px;
+      padding: 18px 16px;
+      text-align: left;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(217, 67, 54, 0.32);
       user-select: none;
     }
 
-    .btn-primary { background: var(--navy); color: #FFFFFF; }
-    .btn-primary:hover { background: #163C78; }
-    .btn-teal { background: var(--teal); color: #FFFFFF; }
-    .btn-teal:hover { background: #0A5A5D; }
-    .btn-outline { background: var(--card); color: var(--navy); border-color: var(--border); }
-    .btn-outline:hover { border-color: var(--navy); background: #F8FAFC; }
-
-    .btn-top {
-      background: rgba(255, 255, 255, 0.14);
-      color: #FFFFFF;
-      border-color: rgba(255, 255, 255, 0.35);
-      padding: 6px 11px;
-      font-size: 0.8rem;
-    }
-    .btn-top.active { background: #FFFFFF; color: var(--navy); }
-
-    .container {
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 20px 16px 48px;
+    .sos-progress {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 0%;
+      background: rgba(0, 0, 0, 0.28);
+      z-index: 1;
+      transition: width 0.05s linear;
     }
 
-    .pillars-banner {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .pillar-tag {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--teal);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.84rem;
-    }
-
-    .pillar-tag strong { color: var(--navy); display: block; margin-bottom: 2px; }
-
-    .emergency-box {
-      background: var(--danger-bg);
-      border: 1px solid #FECACA;
-      border-left: 6px solid var(--danger);
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 18px;
-    }
-
-    .emergency-top {
+    .sos-content {
+      position: relative;
+      z-index: 2;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
     }
 
-    .emergency-left { display: flex; align-items: center; gap: 12px; }
+    .sos-title { font-weight: 800; font-size: 1.05rem; display: block; }
+    .sos-sub { font-size: 0.8rem; opacity: 0.95; display: block; margin-top: 3px; }
 
-    .badge-3s {
-      display: inline-flex;
+    .sos-badge {
+      background: rgba(255,255,255,0.22);
+      border: 2px solid white;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      display: flex;
       align-items: center;
       justify-content: center;
-      min-width: 50px;
-      height: 50px;
-      padding: 0 10px;
-      border-radius: 12px;
-      background: var(--danger);
-      color: #FFFFFF;
-      font-weight: 900;
-      font-size: 1.12rem;
-    }
-
-    .longpress-wrap {
-      margin-top: 12px;
-      background: #FFFFFF;
-      border: 1px solid #FCA5A5;
-      border-radius: 12px;
-      padding: 12px;
-    }
-
-    .longpress-btn {
-      position: relative;
-      overflow: hidden;
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 10px;
-      border: 2px solid var(--danger);
-      background: #FFF5F5;
-      color: var(--danger);
       font-weight: 800;
-      font-size: 0.9rem;
-      cursor: pointer;
-      touch-action: none;
-      text-align: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
     }
 
-    .longpress-fill {
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 0%;
-      background: rgba(185, 28, 28, 0.22);
-      pointer-events: none;
-    }
-
-    .longpress-label { position: relative; z-index: 2; }
-
-    .secours-panel {
-      margin-top: 10px;
-      padding: 12px;
-      border-radius: 10px;
-      background: #FFFFFF;
-      border: 2px solid var(--danger);
-    }
-
-    .emergency-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-
-    .tel-pill {
-      background: var(--danger);
-      color: #FFFFFF;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 0.88rem;
-      padding: 8px 13px;
-      border-radius: 10px;
-    }
-
-    .tel-pill.secondary { background: var(--danger-dark); }
-
-    .card {
+    .entry-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 18px;
-      box-shadow: 0 1px 3px rgba(15, 44, 89, 0.05);
+      padding: 14px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.12s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
     }
 
-    .card-header {
+    .entry-card:active { transform: scale(0.99); }
+
+    .entry-header {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .entry-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .bg-navy { background: var(--navy); }
+    .bg-teal { background: var(--teal); }
+    .bg-amber { background: var(--amber); }
+
+    .entry-card h2 { margin: 0; font-size: 0.98rem; color: var(--navy); }
+    .entry-card p { margin: 0; font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
+
+    .aidant-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
       margin-bottom: 12px;
     }
 
-    .card-title { margin: 0; font-size: 1.08rem; color: var(--navy); }
-    .muted { color: var(--muted); font-size: 0.86rem; }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 16px;
+    .pin-box {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 22px 18px;
+      text-align: center;
+      border: 1px solid var(--border);
     }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
+    .pin-input {
+      width: 160px;
+      font-size: 1.6rem;
+      letter-spacing: 8px;
+      text-align: center;
+      padding: 10px;
+      border: 2px solid var(--navy);
+      border-radius: 10px;
+      margin: 14px 0;
+      font-weight: bold;
     }
+
+    .btn {
+      display: inline-block;
+      width: 100%;
+      padding: 11px 15px;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .btn-navy { background: var(--navy); color: white; }
+    .btn-teal { background: var(--teal); color: white; }
+    .btn-coral { background: var(--coral); color: white; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      margin-top: 8px;
+    }
+    .btn-small {
+      width: auto;
+      padding: 5px 10px;
+      font-size: 0.75rem;
+      border-radius: 7px;
+    }
+
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .section-card h3 {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+      color: var(--navy);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    .actor-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px dashed #e5e7eb;
+      font-size: 0.84rem;
+      gap: 8px;
+    }
+    .actor-row:last-child { border-bottom: none; }
+
+    .badge-status {
+      background: var(--teal-light);
+      color: var(--teal);
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 20px;
+      font-size: 0.74rem;
+      white-space: nowrap;
+    }
+
+    .memo-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.83rem;
+      line-height: 1.48;
+    }
+    .memo-list li { margin-bottom: 5px; }
 
     label {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--navy);
       margin-bottom: 4px;
     }
 
-    input, select, textarea {
+    input, textarea, select {
       width: 100%;
-      padding: 8px 10px;
-      border: 1px solid #94A3B8;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 0.88rem;
       font-family: inherit;
-      background: #FFFFFF;
-      margin-bottom: 11px;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+      background: white;
     }
 
-    textarea { min-height: 64px; resize: vertical; }
-
-    .aidant-card {
-      display: flex;
-      gap: 14px;
-      align-items: center;
-      background: #F8FAFC;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 14px;
-    }
-
-    .memo-box {
-      background: #F8FAFC;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-    }
-
-    .memo-box h4 {
-      margin: 0 0 8px;
-      font-size: 0.95rem;
-      color: var(--navy);
-    }
-
-    .memo-box ul {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 0.86rem;
-    }
-
-    .reflex-box {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: var(--teal-light);
+    .saved-note {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
       border-left: 4px solid var(--teal);
-      color: var(--navy);
-      font-size: 0.88rem;
-      font-weight: 600;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-top: 8px;
+      font-size: 0.8rem;
     }
 
-    .pill {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
+    .saved-note.alert-item {
+      background: var(--coral-light);
+      border-color: #fecaca;
+      border-left: 4px solid var(--coral);
     }
 
-    .pill-info { background: var(--teal-light); color: var(--teal); }
-    .pill-ok { background: var(--ok-bg); color: var(--ok); }
-    .pill-warn { background: var(--warn-bg); color: var(--warn); }
-    .pill-danger { background: var(--danger-bg); color: var(--danger); }
+    .saved-note-meta {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
 
-    .hidden { display: none !important; }
+    .feed-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      margin-bottom: 4px;
+    }
+
+    .toast {
+      display: none;
+      background: #14532d;
+      color: white;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      margin-top: 10px;
+      text-align: center;
+    }
 
     footer {
       text-align: center;
+      padding: 11px;
+      font-size: 0.74rem;
       color: var(--muted);
-      font-size: 0.82rem;
-      padding: 18px 12px 32px;
+      border-top: 1px solid var(--border);
+      background: white;
     }
   </style>
 </head>
 <body>
 
+<div class="phone-frame">
   <header>
-    <div class="brand" onclick="goView('accueil')">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <circle cx="12" cy="12" r="10" stroke="#FFFFFF" stroke-width="2"/>
-        <polygon points="12,5 15,12 12,19 9,12" fill="#5EEAD4"/>
-      </svg>
-      <span>Ma Boussole Autonomie</span>
-    </div>
-
-    <nav class="top-nav">
-      <button type="button" class="btn btn-top active" id="nav-accueil" onclick="goView('accueil')">Accueil & 3 Piliers</button>
-      <button type="button" class="btn btn-top" id="nav-usager" onclick="goView('usager')">Usager & Aidant</button>
-      <button type="button" class="btn btn-top" id="nav-pro" onclick="goView('pro')">Pro & Rattachement</button>
-      <button type="button" class="btn btn-top" id="nav-memo" onclick="goView('memo')">Mémo Signaux</button>
-    </nav>
+    <h1>🧭 DUO BOUSSOLE</h1>
+    <p>Coordination de proximité • Zéro donnée médicale</p>
   </header>
 
-  <main class="container">
-    <!-- Les 3 piliers éthiques -->
-    <div class="pillars-banner">
-      <div class="pillar-tag">
-        <strong>Pilier 1 — Éthique</strong>
-        <span>Bienveillance, respect du choix et de l'accord de la personne, zéro flicage.</span>
-      </div>
-      <div class="pillar-tag">
-        <strong>Pilier 2 — Non-médicale</strong>
-        <span>Aucun diagnostic, aucun traitement, aucun acte médical ni donnée de santé sensible.</span>
-      </div>
-      <div class="pillar-tag">
-        <strong>Pilier 3 — Non-intrusive</strong>
-        <span>Aucun horodatage de pointage des passages : uniquement la coordination utile.</span>
-      </div>
-    </div>
+  <div id="netBar" class="net-bar net-online">
+    <span id="netStatusText">● Réseau détecté</span>
+    <span>Saisie différée locale active</span>
+  </div>
 
-    <!-- Pilier 2 : Alerte Secours & Proximité (Passerelle Urgence) -->
-    <div class="emergency-box">
-      <div class="emergency-top">
-        <div class="emergency-left">
-          <span class="badge-3s">3's</span>
-          <div>
-            <strong style="color:#991B1B;font-size:1rem;display:block;">2. Alerte Secours & Proximité (Passerelle Urgence)</strong>
-            <span style="color:#7F1D1D;font-size:0.84rem;">Appui long de 3 secondes pour l'Alerte Secours ou signalement simple (chute sans transport, téléalarme non portée, porte close).</span>
+  <main>
+    <!-- ÉCRAN 1 : ACCUEIL AU SCAN DU QR CODE -->
+    <div id="screen-home" class="screen active">
+      <div class="notice-privacy">
+        <strong>Accès sécurisé :</strong> Aucune donnée médicale ni pointage horaire. Les espaces sont protégés par code d'accès.
+      </div>
+
+      <div class="direct-calls">
+        <strong>Zone blanche / Réseau faible :</strong> L'appel vocal direct reste prioritaire. Numéros d'urgence : <a href="tel:15">15</a> • <a href="tel:18">18</a> • <a href="tel:112">112</a>.
+      </div>
+
+      <!-- Bouton SOS Appui long 3s -->
+      <div class="sos-container">
+        <button id="sosButton" class="sos-btn" type="button">
+          <div id="sosProgress" class="sos-progress"></div>
+          <div class="sos-content">
+            <div>
+              <span class="sos-title">🚨 APPEL D'URGENCE</span>
+              <span class="sos-sub" id="sosLabel">Maintenir appuyé 3 secondes → Alerte Secours 1 clic</span>
+            </div>
+            <div class="sos-badge" id="sosTimer">3s</div>
           </div>
-        </div>
-      </div>
-
-      <div class="longpress-wrap">
-        <button
-          type="button"
-          class="longpress-btn"
-          id="btn-longpress-3s"
-          onpointerdown="startLongPress()"
-          onpointerup="cancelLongPress()"
-          onpointerleave="cancelLongPress()"
-          onpointercancel="cancelLongPress()"
-        >
-          <span class="longpress-fill" id="longpress-fill"></span>
-          <span class="longpress-label" id="longpress-label">Maintenir 3 secondes pour déclencher l'Alerte Secours (0%)</span>
         </button>
+      </div>
 
-        <div class="secours-panel hidden" id="secours-panel">
-          <strong style="color:var(--danger);">Alerte Secours déclenchée — Cercle de coordination prévenu</strong>
-          <p id="secours-msg" style="margin:6px 0 8px;font-size:0.85rem;"></p>
-          <div class="emergency-links">
-            <a class="tel-pill" href="tel:15">15 SAMU</a>
-            <a class="tel-pill" href="tel:18">18 Pompiers</a>
-            <a class="tel-pill secondary" href="tel:112">112 Urgences</a>
+      <!-- Entrée Tiers de proximité (Voisin, Maire, Pompier) -->
+      <div class="entry-card" onclick="showScreen('screen-tiers')">
+        <div class="entry-header">
+          <div class="entry-icon bg-amber">🏘️</div>
+          <div>
+            <h2>Tiers de proximité (Voisin, Maire, Pompier)</h2>
+            <span style="font-size:0.74rem; color:var(--amber); font-weight:700;">Signalement simple sans code</span>
           </div>
         </div>
+        <p>Chute sans hospitalisation, porte fermée, inquiétude : prévenir le cercle de coordination en quelques secondes.</p>
+      </div>
+
+      <!-- Entrée Acteur Pro -->
+      <div class="entry-card" onclick="openPin('pro')">
+        <div class="entry-header">
+          <div class="entry-icon bg-navy">🪪</div>
+          <div>
+            <h2>Compte Acteur Pro & Secours</h2>
+            <span style="font-size:0.74rem; color:var(--teal); font-weight:700;">🔒 Accès par code court (démo : 1234)</span>
+          </div>
+        </div>
+        <p>Créer un usager ou un pro, rattacher un pro à un usager, voir « Qui est autour de moi ? » et le mémo signaux.</p>
+      </div>
+
+      <!-- Entrée Usager / Aidant -->
+      <div class="entry-card" onclick="openPin('usager')">
+        <div class="entry-header">
+          <div class="entry-icon bg-teal">🏡</div>
+          <div>
+            <h2>Compte Usager & Aidant</h2>
+            <span style="font-size:0.74rem; color:var(--teal); font-weight:700;">🔒 Accès par code foyer (démo : 0000)</span>
+          </div>
+        </div>
+        <p>Mon repère aidant, mémo repérage des fragilités, annuaire local et accès directs vers <strong>ICOPE</strong> et <strong>ViaTrajectoire</strong>.</p>
       </div>
     </div>
 
-    <!-- VUE 1 : ACCUEIL + PILIER 1 ("QUI EST AUTOUR DE MOI ?") -->
-    <section id="view-accueil">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">1. « Qui est autour de moi ? » — Coordination pure</h2>
-            <p class="muted" style="margin:3px 0 0;">Uniquement qui appeler pour se coordonner et le statut (Actif, En pause, Arrêté). Aucun diagnostic, aucun traitement, aucun horodatage de pointage.</p>
-          </div>
-          <div>
-            <label for="select-active-user-home" style="display:inline;margin-right:6px;">Usager :</label>
-            <select id="select-active-user-home" style="width:auto;display:inline-block;margin:0;" onchange="changeActiveUser(this.value)"></select>
-          </div>
-        </div>
+    <!-- ÉCRAN 2 : ALERTE SECOURS 1 CLIC (APRÈS APPUI LONG 3S) -->
+    <div id="screen-sos" class="screen">
+      <div class="section-card" style="border-color: var(--coral);">
+        <h3 style="color: var(--coral);">🚨 Alerte Secours 1 Clic activée</h3>
+        <p style="font-size:0.84rem; line-height:1.45;">
+          En cas d'urgence vitale, privilégiez l'appel vocal direct. Vous pouvez aussi enregistrer un signalement d'incident visible dans le journal de coordination.
+        </p>
+        <a href="tel:112" class="btn btn-coral" style="margin-bottom:8px;">📞 Appeler le 112 (Urgences européennes)</a>
+        <a href="tel:15" class="btn btn-navy" style="margin-bottom:8px;">🩺 Appeler le 15 (SAMU)</a>
+        <select id="incidentKind" style="margin-top:6px;">
+          <option value="Chute signalée lors d'un passage (secours / intervenant)">Chute signalée lors d'un passage</option>
+          <option value="Porte close / absence de réponse au domicile">Porte close / absence de réponse</option>
+          <option value="Incident au domicile nécessitant vigilance du cercle">Incident au domicile (vigilance cercle)</option>
+        </select>
+        <button class="btn btn-outline" onclick="triggerAlertSignal()">🔔 Enregistrer ce signalement d'incident</button>
+        <div id="alertToast" class="toast">✅ Signalement ajouté au journal de coordination (sans donnée médicale).</div>
+      </div>
+      <button class="btn btn-outline" onclick="goHome()">← Retour à l'accueil</button>
+    </div>
 
-        <!-- Visuel de l'aidant & du binôme -->
-        <div class="aidant-card">
-          <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true" style="flex-shrink:0;">
-            <circle cx="32" cy="32" r="30" fill="#E6F4F1" stroke="#0D7377" stroke-width="2"/>
-            <circle cx="24" cy="24" r="7" fill="#0F2C59"/>
-            <path d="M12 46c0-6.5 5.4-11 12-11s12 4.5 12 11" fill="#0F2C59"/>
-            <circle cx="42" cy="26" r="6" fill="#0D7377"/>
-            <path d="M33 46c0-5.5 4.2-9.5 9-9.5s9 4 9 9.5" fill="#0D7377"/>
+    <!-- ÉCRAN 2B : SIGNALEMENT TIERS DE PROXIMITÉ -->
+    <div id="screen-tiers" class="screen">
+      <div class="section-card">
+        <h3>🏘️ Signalement Tiers de proximité</h3>
+        <p style="font-size:0.82rem; color:var(--muted); margin-top:0;">
+          Vous n'êtes ni proche ni professionnel : signalez un fait observable pour alerter le cercle de coordination (zéro donnée médicale).
+        </p>
+
+        <label for="tiersRole">Votre rôle sur le terrain</label>
+        <select id="tiersRole">
+          <option value="Voisin">Voisin</option>
+          <option value="Maire / Élu">Maire / Élu</option>
+          <option value="Pompier">Pompier</option>
+          <option value="Autre tiers">Autre tiers de proximité</option>
+        </select>
+
+        <label for="tiersMotif">Situation constatée</label>
+        <select id="tiersMotif">
+          <option value="Chute sans hospitalisation">Chute sans hospitalisation</option>
+          <option value="Porte fermée / impossible d'entrer">Porte fermée / impossible d'entrer</option>
+          <option value="Inquiétude / absence de réponse">Inquiétude / absence de réponse</option>
+        </select>
+
+        <label for="tiersDetail">Observation factuelle courte</label>
+        <textarea id="tiersDetail" rows="2" placeholder="Ex : Porte close ce matin, aide demandée pour prévenir le proche référent..."></textarea>
+
+        <button class="btn btn-coral" onclick="submitTiersSignal()">Envoyer l'alerte au cercle de coordination</button>
+        <div id="tiersToast" class="toast">✅ Signalement de proximité enregistré pour le cercle de coordination.</div>
+      </div>
+      <button class="btn btn-outline" onclick="goHome()">← Retour à l'accueil</button>
+    </div>
+
+    <!-- ÉCRAN 3 : SAISIE CODE PIN -->
+    <div id="screen-pin" class="screen">
+      <div class="pin-box">
+        <div style="font-size:2rem;">🔒</div>
+        <h2 id="pinTitle" style="margin:8px 0 4px; font-size:1.1rem;">Accès protégé</h2>
+        <p id="pinHint" style="font-size:0.82rem; color:var(--muted); margin:0;">Saisissez votre code d'accès</p>
+        <input id="pinInput" class="pin-input" type="password" maxlength="4" inputmode="numeric" placeholder="••••" />
+        <p id="pinError" style="color:var(--coral); font-size:0.82rem; display:none; margin:0 0 10px;">Code incorrect.</p>
+        <button class="btn btn-navy" onclick="validatePin()">Valider l'accès</button>
+        <button class="btn btn-outline" onclick="goHome()">Annuler</button>
+      </div>
+    </div>
+
+    <!-- ÉCRAN 4 : ESPACE ACTEUR PRO, RATTACHEMENT & MÉMO -->
+    <div id="screen-pro" class="screen">
+      <!-- Rattachement Usager <-> Professionnel fonctionnel -->
+      <div class="section-card">
+        <h3>🔗 Rattacher un professionnel à un usager</h3>
+
+        <label for="selectTargetUser">Usager cible</label>
+        <select id="selectTargetUser" onchange="changeActiveUser(this.value)"></select>
+
+        <label for="selectTargetPro">Professionnel à rattacher</label>
+        <select id="selectTargetPro"></select>
+
+        <label for="selectAttachStatus">Statut de coordination</label>
+        <select id="selectAttachStatus">
+          <option value="Actif">Actif</option>
+          <option value="En pause">En pause</option>
+          <option value="Arrêté">Arrêté</option>
+        </select>
+
+        <button class="btn btn-navy" onclick="attachProToUser()">Rattacher ce professionnel à l'usager</button>
+        <div id="attachToast" class="toast">✅ Professionnel rattaché à l'usager.</div>
+
+        <details style="margin-top:10px;">
+          <summary style="font-size:0.82rem; font-weight:700; color:var(--teal); cursor:pointer;">+ Créer un usager ou un professionnel</summary>
+          <div style="margin-top:10px; padding-top:8px; border-top:1px dashed var(--border);">
+            <label for="newUserName">Nouvel usager (repère)</label>
+            <input id="newUserName" type="text" placeholder="Ex : Mme Martin" />
+            <label for="newUserAidant">Aidant référent</label>
+            <input id="newUserAidant" type="text" placeholder="Ex : Jean Martin (fils) — 06..." />
+            <button class="btn btn-outline btn-small" onclick="createUser()">Créer l'usager</button>
+
+            <hr style="border:none;border-top:1px dashed var(--border);margin:10px 0;" />
+
+            <label for="newProName">Nouveau professionnel</label>
+            <input id="newProName" type="text" placeholder="Ex : Cabinet IDEL Gers" />
+            <label for="newProRole">Rôle / Dispositif</label>
+            <input id="newProRole" type="text" placeholder="Ex : IDEL, SAD, Portage repas, CCAS, DAC 32" />
+            <button class="btn btn-outline btn-small" onclick="createPro()">Ajouter le professionnel</button>
+          </div>
+        </details>
+      </div>
+
+      <!-- Qui est autour de moi ? -->
+      <div class="section-card">
+        <h3>📋 « Qui est autour de moi ? » (<span id="activeUserLabel"></span>)</h3>
+        <div id="aroundMeContainer"></div>
+      </div>
+
+      <!-- Visuel Aidant & Mémo signaux -->
+      <div class="section-card">
+        <h3>⚠️ Mémo signaux d'alerte (Non médical)</h3>
+        <div class="aidant-banner">
+          <svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-hidden="true" style="flex-shrink:0;">
+            <circle cx="32" cy="32" r="30" fill="#e6f4f4" stroke="#0d7377" stroke-width="2"/>
+            <circle cx="24" cy="25" r="7" fill="#123456"/>
+            <path d="M12 47c0-6.5 5.4-11 12-11s12 4.5 12 11" fill="#123456"/>
+            <circle cx="42" cy="25" r="7" fill="#0d7377"/>
+            <path d="M32 47c0-6 4.5-10.5 10-10.5s10 4.5 10 10.5" fill="#0d7377"/>
           </svg>
           <div>
-            <strong style="color:var(--navy);font-size:0.95rem;" id="aidant-visual-title">Repère Aidant & Cercle de proximité</strong>
-            <div class="muted" id="aidant-visual-desc">Soutien du conjoint, de l'enfant aidant ou du proche référent — sans pointage ni intrusion.</div>
+            <strong style="font-size:0.84rem; color:var(--navy);" id="proAidantText">Aidant référent</strong>
+            <div style="font-size:0.78rem; color:var(--muted);">Vigilance partagée avec l'aidant (épuisement, découragement).</div>
           </div>
         </div>
-
-        <div id="around-me-list"></div>
+        <ul class="memo-list">
+          <li><strong>Au domicile :</strong> volets fermés tard, courrier non relevé, frigo vide ou produits périmés.</li>
+          <li><strong>Chez la personne :</strong> fatigue inhabituelle, chute ou peur de tomber, confusion récente, repli sur soi.</li>
+          <li><strong>Chez l'aidant :</strong> épuisement visible du conjoint ou de l'enfant aidant, discours de découragement.</li>
+        </ul>
       </div>
 
-      <!-- Signalement de proximité (pompier, maire, voisin...) -->
-      <div class="card">
-        <h2 class="card-title" style="margin-bottom:8px;">Signalement de proximité (chute sans transport, téléalarme non portée, porte close)</h2>
-        <p class="muted" style="margin:0 0 12px;">Pour un intervenant exceptionnel (pompiers, gendarmerie, mairie, voisin) afin de prévenir le cercle de coordination.</p>
-        <form id="form-prox-alert" onsubmit="handleProxAlert(event)">
-          <div class="grid-2">
-            <div>
-              <label for="prox-motif">Motif exceptionnel *</label>
-              <select id="prox-motif">
-                <option value="Chute sans transport">Chute sans transport</option>
-                <option value="Téléalarme non portée">Téléalarme non portée</option>
-                <option value="Porte close">Porte close</option>
-                <option value="Autre signal de proximité">Autre signal de proximité</option>
-              </select>
+      <!-- Saisie différée & Journal -->
+      <div class="section-card">
+        <h3>✍️ Saisie différée & Journal des signalements</h3>
+        <select id="memoType">
+          <option>Signal faible observé (alimentation / fatigue)</option>
+          <option>Changement d'organisation (passage / absence)</option>
+          <option>Demande de lien avec l'aidant ou le DAC 32</option>
+        </select>
+        <textarea id="memoText" rows="2" placeholder="Note factuelle courte (zéro donnée médicale, zéro pointage)..."></textarea>
+        <button class="btn btn-teal" onclick="saveDiffNote()">Enregistrer la note (Saisie différée)</button>
+        <div id="noteToast" class="toast">✅ Note sauvegardée localement sur l'appareil.</div>
 
-              <label for="prox-auteur">Qui signale (ex. Voisin, Maire, Pompier) *</label>
-              <input id="prox-auteur" type="text" required placeholder="Ex. Maire / Élu de permanence ou Voisin" />
-            </div>
-            <div>
-              <label for="prox-detail">Précision factuelle (zéro donnée médicale) *</label>
-              <textarea id="prox-detail" required placeholder="Ex. Porte close ce matin, pas de réponse à l'appel, cercle de coordination à prévenir."></textarea>
-              <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
-                Prévenir le cercle de coordination
-              </button>
-            </div>
-          </div>
-        </form>
-        <div id="prox-confirmation" class="hidden" style="margin-top:10px;padding:10px;border-radius:8px;background:var(--ok-bg);color:var(--ok);font-weight:700;"></div>
+        <div class="feed-header">
+          <strong style="font-size:0.82rem; color:var(--navy);">Signalements & notes enregistrés</strong>
+          <button type="button" class="btn btn-outline btn-small" style="margin-top:0;" onclick="clearNotes()">Vider la démo</button>
+        </div>
+        <div id="savedNotesList"></div>
       </div>
-    </section>
 
-    <!-- VUE 2 : INSCRIPTION USAGER & AIDANT + QR CODE -->
-    <section id="view-usager" class="hidden">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">Inscription Usager & Aidant</h2>
-            <p class="muted" style="margin:3px 0 0;">Crée un identifiant neutre (<code>MBA-...</code>), renseigne l'aidant/personne de confiance et génère le QR code.</p>
-          </div>
-        </div>
+      <button class="btn btn-outline" onclick="goHome()">🔒 Verrouiller et quitter</button>
+    </div>
 
-        <form id="form-create-user" onsubmit="handleCreateUser(event)">
-          <div class="grid-2">
-            <div>
-              <label for="new-u-repere">Repère de l'usager *</label>
-              <input id="new-u-repere" type="text" required placeholder="Ex. Marcel P." />
-
-              <label for="new-u-aidant">Aidant / Personne de confiance & contact</label>
-              <input id="new-u-aidant" type="text" placeholder="Ex. Claire P. (fille aidante) — 06..." />
-
-              <label for="new-u-lieu">Territoire / Commune</label>
-              <input id="new-u-lieu" type="text" placeholder="Ex. Gers — Aubiet" />
-            </div>
-            <div>
-              <label for="new-u-profil">Profil</label>
-              <select id="new-u-profil">
-                <option value="adulte">Adulte / Aidant (Domicile / Autonomie)</option>
-                <option value="ecole">Enfant, Étudiant / Aidant (École / Périscolaire)</option>
-              </select>
-
-              <label for="new-u-qr-box">QR code de l'usager sélectionné</label>
-              <div id="user-qr-preview" style="display:flex;align-items:center;gap:14px;padding:10px;border:1px dashed var(--teal);border-radius:10px;background:#F8FAFC;margin-bottom:11px;">
-                <div id="qrcode-canvas"></div>
-                <div>
-                  <strong id="qr-preview-id" style="color:var(--teal);">MBA-7K9M2P</strong>
-                  <div class="muted" id="qr-preview-url" style="font-size:0.75rem;word-break:break-all;"></div>
-                </div>
-              </div>
-
-              <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
-                Créer l'usager & générer son QR code
-              </button>
-            </div>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <!-- VUE 3 : CRÉATION PRO + RATTACHEMENT FONCTIONNEL À L'USAGER -->
-    <section id="view-pro" class="hidden">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">Professionnel & Rattachement à l'usager</h2>
-            <p class="muted" style="margin:3px 0 0;">Créez un professionnel ou choisissez-en un, sélectionnez l'usager, puis rattachez-le avec sa mission et son statut.</p>
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <!-- Créer un professionnel -->
-          <form id="form-create-pro" onsubmit="handleCreatePro(event)" style="background:#F8FAFC;border:1px solid var(--border);border-radius:12px;padding:14px;">
-            <h3 class="card-title" style="font-size:0.96rem;margin-bottom:8px;">1. Créer / Ajouter un professionnel</h3>
-            <label for="pro-input-nom">Nom / Repère *</label>
-            <input id="pro-input-nom" type="text" required placeholder="Ex. Julie D." />
-
-            <label for="pro-input-type">Intervenant / Dispositif *</label>
-            <select id="pro-input-type">
-              <option value="IDEL">IDEL (Infirmier(ère))</option>
-              <option value="Aide à domicile">Aide à domicile (SAAD)</option>
-              <option value="Portage de repas">Portage de repas</option>
-              <option value="CCAS">CCAS</option>
-              <option value="DAC 32">DAC 32</option>
-              <option value="Personne de confiance">Personne de confiance / Aidant</option>
-              <option value="Autre intervenant">Autre intervenant</option>
-            </select>
-
-            <label for="pro-input-tel">Téléphone / Contact coordination</label>
-            <input id="pro-input-tel" type="text" placeholder="Ex. 05 62 XX XX XX" />
-
-            <button type="submit" class="btn btn-teal" style="width:100%;justify-content:center;">
-              Ajouter ce professionnel
-            </button>
-          </form>
-
-          <!-- Rattacher le professionnel à l'usager -->
-          <form id="form-attach-pro" onsubmit="handleAttachPro(event)" style="background:#F8FAFC;border:1px solid var(--border);border-radius:12px;padding:14px;">
-            <h3 class="card-title" style="font-size:0.96rem;margin-bottom:8px;">2. Rattacher un professionnel à un usager</h3>
-
-            <label for="attach-user-select">Usager cible *</label>
-            <select id="attach-user-select"></select>
-
-            <label for="attach-pro-select">Professionnel à rattacher *</label>
-            <select id="attach-pro-select"></select>
-
-            <label for="attach-statut">Statut de coordination *</label>
-            <select id="attach-statut">
-              <option value="Actif">Actif</option>
-              <option value="En pause">En pause</option>
-              <option value="Arrêté">Arrêté</option>
-            </select>
-
-            <label for="attach-role-coord">Repère de coordination (qui appeler / rôle)</label>
-            <input id="attach-role-coord" type="text" placeholder="Ex. Coordination passages matin & relais" />
-
-            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
-              Rattacher ce professionnel à cet usager
-            </button>
-            <div id="attach-feedback" class="hidden" style="margin-top:8px;color:var(--ok);font-weight:700;font-size:0.85rem;"></div>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <!-- VUE 4 : PILIER 3 — LISTE MÉMO : "LES SIGNAUX QUI DOIVENT M'INTERPELLER" -->
-    <section id="view-memo" class="hidden">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">3. Liste Mémo : « Les signaux qui doivent m'interpeller » (Aide à la vigilance)</h2>
-            <p class="muted" style="margin:3px 0 0;">Repère visuel intégré pour chaque intervenant de proximité afin de repérer une bascule et agir avec bienveillance.</p>
-          </div>
-        </div>
-
-        <!-- Visuel de l'aidant dans le mémo -->
-        <div class="aidant-card">
-          <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true" style="flex-shrink:0;">
-            <circle cx="32" cy="32" r="30" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
-            <circle cx="24" cy="25" r="7" fill="#0F2C59"/>
-            <path d="M12 47c0-6.5 5.4-11 12-11s12 4.5 12 11" fill="#0F2C59"/>
-            <circle cx="42" cy="25" r="7" fill="#B45309"/>
-            <path d="M32 47c0-6 4.5-10.5 10-10.5s10 4.5 10 10.5" fill="#B45309"/>
+    <!-- ÉCRAN 5 : ESPACE USAGER & AIDANT -->
+    <div id="screen-usager" class="screen">
+      <div class="section-card">
+        <h3>🏡 Repère Aidant & Fragilités à la maison</h3>
+        <div class="aidant-banner">
+          <svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-hidden="true" style="flex-shrink:0;">
+            <circle cx="32" cy="32" r="30" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+            <circle cx="24" cy="25" r="7" fill="#123456"/>
+            <path d="M12 47c0-6.5 5.4-11 12-11s12 4.5 12 11" fill="#123456"/>
+            <circle cx="42" cy="25" r="7" fill="#b45309"/>
+            <path d="M32 47c0-6 4.5-10.5 10-10.5s10 4.5 10 10.5" fill="#b45309"/>
           </svg>
           <div>
-            <strong style="color:var(--navy);font-size:0.95rem;">Attention portée aussi à l'aidant</strong>
-            <div class="muted">L'aidant (conjoint, enfant, proche) peut lui aussi montrer des signes d'épuisement ou de découragement.</div>
+            <strong style="font-size:0.84rem; color:var(--navy);" id="usagerAidantText">Aidant référent</strong>
+            <div style="font-size:0.78rem; color:var(--muted);">Soutien du proche aidant & cercle de proximité.</div>
           </div>
         </div>
+        <ul class="memo-list">
+          <li><strong>Mobilité & énergie :</strong> fatigue inhabituelle, petits déséquilibres, difficulté à se lever d'un fauteuil.</li>
+          <li><strong>Alimentation :</strong> baisse d'appétit, repas sautés, manque d'hydratation.</li>
+          <li><strong>Moral & aidant :</strong> baisse d'envie, isolement, surcharge du proche aidant.</li>
+        </ul>
+      </div>
 
-        <div class="grid-3">
-          <div class="memo-box">
-            <h4>Signaux de vie quotidienne</h4>
-            <ul>
-              <li>Volets fermés tard</li>
-              <li>Courrier qui s'accumule</li>
-              <li>Frigo vide ou aliments périmés</li>
-              <li>Négligence inhabituelle du logement ou de l'hygiène</li>
-            </ul>
-          </div>
+      <div class="section-card">
+        <h3>🌐 Passerelles Prévention & Répit (Nécessite internet)</h3>
+        <a href="https://icope.fr" target="_blank" rel="noopener" class="btn btn-teal" style="margin-bottom:8px;">📲 Programme ICOPE (Auto-évaluation fragilités)</a>
+        <a href="https://trajectoire.sante-ra.fr" target="_blank" rel="noopener" class="btn btn-navy">🏥 ViaTrajectoire (Répit aidants & Rééducation)</a>
+      </div>
 
-          <div class="memo-box">
-            <h4>Signaux physiques et comportementaux</h4>
-            <ul>
-              <li>Fatigue inhabituelle</li>
-              <li>Difficultés à se lever d'un fauteuil</li>
-              <li>Pertes d'équilibre</li>
-              <li>Confusion récente</li>
-              <li>Repli sur soi / tristesse</li>
-            </ul>
-          </div>
-
-          <div class="memo-box">
-            <h4>Signaux autour de l'aidant</h4>
-            <ul>
-              <li>Épuisement visible du conjoint ou de l'enfant aidant</li>
-              <li>Discours de découragement</li>
-            </ul>
-          </div>
+      <div class="section-card">
+        <h3>📞 Annuaire des ressources locales (Gers 32)</h3>
+        <div class="actor-row">
+          <div><strong>CLIC / Point Info Seniors</strong><br><span style="color:var(--muted);font-size:0.78rem;">Orientation aides & maintien à domicile</span></div>
+          <a href="tel:0562674040" class="badge-status" style="text-decoration:none;">Appeler</a>
         </div>
-
-        <div class="reflex-box">
-          Action réflexe : « Une situation vous interpelle ? Ne restez pas seul : contactez le médecin traitant, l'infirmier(ère) référent(e) ou le DAC 32 (avec l'accord de la personne). »
+        <div class="actor-row">
+          <div><strong>DAC 32 (Dispositif d'Appui)</strong><br><span style="color:var(--muted);font-size:0.78rem;">Coordination parcours complexes</span></div>
+          <a href="tel:0562050505" class="badge-status" style="text-decoration:none;">Appeler</a>
         </div>
       </div>
-    </section>
+
+      <button class="btn btn-outline" onclick="goHome()">🔒 Fermer l'espace foyer</button>
+    </div>
   </main>
 
   <footer>
-    Ma Boussole Autonomie — Éthique, Non-médicale & Non-intrusive • Zéro diagnostic, zéro traitement, zéro horodatage de pointage.
+    Prototype Duo Boussole • Expérimentation CPTS / SPDA Gers (32)
   </footer>
+</div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <script>
-    const BASE_URL = "https://christelmarq.github.io/ma-boussole-autonomie/";
-    const CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+<script>
+  const NOTES_KEY = 'duo_boussole_diff_notes_v1';
+  const STATE_KEY = 'duo_boussole_circle_v1';
 
-    const DEFAULT_STATE = {
-      view: "accueil",
-      activeUserId: "MBA-7K9M2P",
-      prosCatalog: [
-        { id: "PRO-1", nom: "Claire M.", type: "IDEL", tel: "05 62 00 01 01" },
-        { id: "PRO-2", nom: "SAAD Gers", type: "Aide à domicile", tel: "05 62 00 02 02" },
-        { id: "PRO-3", nom: "Portage Repas Secteur", type: "Portage de repas", tel: "05 62 00 03 03" },
-        { id: "PRO-4", nom: "CCAS Local", type: "CCAS", tel: "05 62 00 04 04" },
-        { id: "PRO-5", nom: "DAC 32", type: "DAC 32", tel: "05 62 00 05 05" }
-      ],
-      users: [
-        {
-          id: "MBA-7K9M2P",
-          repere: "Jeanne D.",
-          aidant: "Paul D. (conjoint aidant) — 06 00 00 00 01",
-          lieu: "Gers — Aubiet",
-          profil: "adulte",
-          network: [
-            { proId: "PRO-1", nom: "Claire M.", type: "IDEL", tel: "05 62 00 01 01", statut: "Actif", coord: "Infirmière référente" },
-            { proId: "PRO-2", nom: "SAAD Gers", type: "Aide à domicile", tel: "05 62 00 02 02", statut: "Actif", coord: "Accompagnement quotidien" },
-            { proId: "PRO-5", nom: "DAC 32", type: "DAC 32", tel: "05 62 00 05 05", statut: "En pause", coord: "Appui coordination territoire" }
-          ],
-          signals: []
-        }
-      ]
+  const DEFAULT_CIRCLE = {
+    activeUserId: 'U-1',
+    users: [
+      {
+        id: 'U-1',
+        name: 'Foyer Gers — Mme D.',
+        aidant: 'Aidant : Paul D. (conjoint)',
+        actors: [
+          { name: 'Cabinet Infirmier (IDEL)', role: 'Coordination matin', status: 'Actif' },
+          { name: 'Service d\'Aide à Domicile (SAD)', role: 'Aide quotidienne', status: 'Actif' },
+          { name: 'Portage de repas communal', role: 'Jours ouvrés', status: 'Actif' },
+          { name: 'DAC 32', role: 'Appui coordination', status: 'En pause' }
+        ]
+      }
+    ],
+    pros: [
+      { name: 'Cabinet Infirmier (IDEL)', role: 'Coordination matin' },
+      { name: 'Service d\'Aide à Domicile (SAD)', role: 'Aide quotidienne' },
+      { name: 'Portage de repas communal', role: 'Jours ouvrés' },
+      { name: 'DAC 32', role: 'Appui coordination' }
+    ]
+  };
+
+  let circle = loadCircle();
+  let currentTarget = '';
+  let progressInterval = null;
+  let holdStart = 0;
+  const HOLD_DURATION = 3000;
+
+  function loadCircle() {
+    try {
+      const raw = localStorage.getItem(STATE_KEY);
+      if (!raw) return structuredClone(DEFAULT_CIRCLE);
+      const parsed = JSON.parse(raw);
+      return parsed.users && parsed.users.length ? parsed : structuredClone(DEFAULT_CIRCLE);
+    } catch (_) {
+      return structuredClone(DEFAULT_CIRCLE);
+    }
+  }
+
+  function saveCircle() {
+    localStorage.setItem(STATE_KEY, JSON.stringify(circle));
+  }
+
+  function getActiveUser() {
+    return circle.users.find(u => u.id === circle.activeUserId) || circle.users[0];
+  }
+
+  function changeActiveUser(userId) {
+    circle.activeUserId = userId;
+    saveCircle();
+    renderCircleUI();
+  }
+
+  function createUser() {
+    const nameInput = document.getElementById('newUserName');
+    const aidantInput = document.getElementById('newUserAidant');
+    const name = nameInput.value.trim();
+    if (!name) return;
+    const aidant = aidantInput.value.trim() || 'Aidant référent non précisé';
+    const newUser = {
+      id: 'U-' + Date.now(),
+      name,
+      aidant,
+      actors: []
     };
+    circle.users.push(newUser);
+    circle.activeUserId = newUser.id;
+    nameInput.value = '';
+    aidantInput.value = '';
+    saveCircle();
+    renderCircleUI();
+  }
 
-    let state = loadState();
-    let lpTimer = null;
-    let lpStart = 0;
+  function createPro() {
+    const nameInput = document.getElementById('newProName');
+    const roleInput = document.getElementById('newProRole');
+    const name = nameInput.value.trim();
+    const role = roleInput.value.trim() || 'Intervenant de proximité';
+    if (!name) return;
+    circle.pros.push({ name, role });
+    nameInput.value = '';
+    roleInput.value = '';
+    saveCircle();
+    renderCircleUI();
+    document.getElementById('selectTargetPro').value = name;
+  }
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem("mba_3piliers_v1");
-        if (!raw) return structuredClone(DEFAULT_STATE);
-        const parsed = JSON.parse(raw);
-        if (!parsed.users || !parsed.users.length) return structuredClone(DEFAULT_STATE);
-        return parsed;
-      } catch (e) {
-        return structuredClone(DEFAULT_STATE);
-      }
+  function attachProToUser() {
+    const user = getActiveUser();
+    const proName = document.getElementById('selectTargetPro').value;
+    const status = document.getElementById('selectAttachStatus').value;
+    const proObj = circle.pros.find(p => p.name === proName);
+    if (!user || !proObj) return;
+
+    const idx = user.actors.findIndex(a => a.name === proObj.name);
+    const item = { name: proObj.name, role: proObj.role, status };
+    if (idx >= 0) user.actors[idx] = item;
+    else user.actors.push(item);
+
+    saveCircle();
+    renderCircleUI();
+
+    const toast = document.getElementById('attachToast');
+    toast.textContent = `✅ ${proObj.name} rattaché à ${user.name} (${status}).`;
+    toast.style.display = 'block';
+    setTimeout(() => { toast.style.display = 'none'; }, 2500);
+  }
+
+  function renderCircleUI() {
+    const user = getActiveUser();
+    const userSel = document.getElementById('selectTargetUser');
+    if (userSel) {
+      userSel.innerHTML = circle.users.map(u => `<option value="${u.id}" ${u.id === user.id ? 'selected' : ''}>${escapeHtml(u.name)}</option>`).join('');
+    }
+    const proSel = document.getElementById('selectTargetPro');
+    if (proSel) {
+      const prev = proSel.value;
+      proSel.innerHTML = circle.pros.map(p => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)} (${escapeHtml(p.role)})</option>`).join('');
+      if (prev && circle.pros.some(p => p.name === prev)) proSel.value = prev;
     }
 
-    function saveState() {
-      localStorage.setItem("mba_3piliers_v1", JSON.stringify(state));
-    }
+    const activeLabel = document.getElementById('activeUserLabel');
+    if (activeLabel) activeLabel.textContent = user.name;
 
-    function getActiveUser() {
-      return state.users.find((u) => u.id === state.activeUserId) || state.users[0];
-    }
+    const proAidant = document.getElementById('proAidantText');
+    if (proAidant) proAidant.textContent = user.aidant;
 
-    function goView(viewName) {
-      state.view = viewName;
-      saveState();
-      render();
-    }
+    const usagerAidant = document.getElementById('usagerAidantText');
+    if (usagerAidant) usagerAidant.textContent = user.aidant;
 
-    function changeActiveUser(userId) {
-      state.activeUserId = userId;
-      saveState();
-      render();
-    }
-
-    function startLongPress() {
-      cancelLongPress();
-      lpStart = Date.now();
-      const fill = document.getElementById("longpress-fill");
-      const label = document.getElementById("longpress-label");
-      lpTimer = setInterval(() => {
-        const pct = Math.min(100, Math.round(((Date.now() - lpStart) / 3000) * 100));
-        fill.style.width = pct + "%";
-        label.textContent = `Maintenir 3 secondes pour déclencher l'Alerte Secours (${pct}%)`;
-        if (pct >= 100) {
-          cancelLongPress();
-          const u = getActiveUser();
-          document.getElementById("secours-panel").classList.remove("hidden");
-          document.getElementById("secours-msg").textContent = `Alerte Secours simulée pour ${u.repere} (${u.id}) — cercle de coordination notifié (15 / 18 / 112).`;
-          u.signals.unshift({ motif: "Alerte Secours (appui long 3s)", auteur: "Appel urgence", detail: "Déclenchement 3 secondes" });
-          saveState();
-        }
-      }, 50);
-    }
-
-    function cancelLongPress() {
-      if (lpTimer) {
-        clearInterval(lpTimer);
-        lpTimer = null;
-      }
-    }
-
-    function handleProxAlert(e) {
-      e.preventDefault();
-      const motif = document.getElementById("prox-motif").value;
-      const auteur = document.getElementById("prox-auteur").value.trim();
-      const detail = document.getElementById("prox-detail").value.trim();
-      if (!auteur || !detail) return;
-
-      const u = getActiveUser();
-      u.signals.unshift({ motif, auteur, detail });
-      saveState();
-      e.target.reset();
-
-      const conf = document.getElementById("prox-confirmation");
-      conf.classList.remove("hidden");
-      conf.textContent = `Signalement "${motif}" enregistré pour ${u.repere} (${u.id}) : cercle de coordination prévenu.`;
-    }
-
-    function generateId() {
-      const existing = new Set(state.users.map((u) => u.id));
-      let code = "";
-      do {
-        let part = "";
-        for (let i = 0; i < 6; i++) part += CHARS[Math.floor(Math.random() * CHARS.length)];
-        code = "MBA-" + part;
-      } while (existing.has(code));
-      return code;
-    }
-
-    function handleCreateUser(e) {
-      e.preventDefault();
-      const repere = document.getElementById("new-u-repere").value.trim();
-      const aidant = document.getElementById("new-u-aidant").value.trim() || "Aidant non précisé";
-      const lieu = document.getElementById("new-u-lieu").value.trim() || "Gers";
-      const profil = document.getElementById("new-u-profil").value;
-      if (!repere) return;
-
-      const created = {
-        id: generateId(),
-        repere,
-        aidant,
-        lieu,
-        profil,
-        network: [],
-        signals: []
-      };
-      state.users.unshift(created);
-      state.activeUserId = created.id;
-      saveState();
-      e.target.reset();
-      render();
-    }
-
-    function handleCreatePro(e) {
-      e.preventDefault();
-      const nom = document.getElementById("pro-input-nom").value.trim();
-      const type = document.getElementById("pro-input-type").value;
-      const tel = document.getElementById("pro-input-tel").value.trim() || "Contact territoire";
-      if (!nom) return;
-
-      const newPro = {
-        id: "PRO-" + Math.floor(100 + Math.random() * 900),
-        nom,
-        type,
-        tel
-      };
-      state.prosCatalog.push(newPro);
-      saveState();
-      e.target.reset();
-      render();
-      document.getElementById("attach-pro-select").value = newPro.id;
-    }
-
-    function handleAttachPro(e) {
-      e.preventDefault();
-      const userId = document.getElementById("attach-user-select").value;
-      const proId = document.getElementById("attach-pro-select").value;
-      const statut = document.getElementById("attach-statut").value;
-      const coord = document.getElementById("attach-role-coord").value.trim() || "Coordination de proximité";
-
-      const targetUser = state.users.find((u) => u.id === userId);
-      const targetPro = state.prosCatalog.find((p) => p.id === proId);
-      if (!targetUser || !targetPro) return;
-
-      const existingIdx = targetUser.network.findIndex((n) => n.proId === targetPro.id);
-      const entry = {
-        proId: targetPro.id,
-        nom: targetPro.nom,
-        type: targetPro.type,
-        tel: targetPro.tel,
-        statut,
-        coord
-      };
-
-      if (existingIdx >= 0) targetUser.network[existingIdx] = entry;
-      else targetUser.network.unshift(entry);
-
-      state.activeUserId = targetUser.id;
-      saveState();
-      document.getElementById("attach-role-coord").value = "";
-
-      const fb = document.getElementById("attach-feedback");
-      fb.classList.remove("hidden");
-      fb.textContent = `${targetPro.nom} (${targetPro.type}) est bien rattaché à ${targetUser.repere} [${statut}].`;
-      render();
-    }
-
-    function render() {
-      ["accueil", "usager", "pro", "memo"].forEach((v) => {
-        document.getElementById("view-" + v).classList.toggle("hidden", state.view !== v);
-        document.getElementById("nav-" + v).classList.toggle("active", state.view === v);
-      });
-
-      const u = getActiveUser();
-
-      // Sélecteurs usagers & pros
-      const homeSel = document.getElementById("select-active-user-home");
-      const attachUserSel = document.getElementById("attach-user-select");
-      const optionsHtml = state.users.map((item) => `<option value="${item.id}" ${item.id === u.id ? "selected" : ""}>${item.repere} (${item.id})</option>`).join("");
-      homeSel.innerHTML = optionsHtml;
-      attachUserSel.innerHTML = optionsHtml;
-
-      const attachProSel = document.getElementById("attach-pro-select");
-      const prevProVal = attachProSel.value;
-      attachProSel.innerHTML = state.prosCatalog.map((p) => `<option value="${p.id}">${p.nom} — ${p.type}</option>`).join("");
-      if (prevProVal && state.prosCatalog.some((p) => p.id === prevProVal)) {
-        attachProSel.value = prevProVal;
-      }
-
-      // Visuel Aidant
-      document.getElementById("aidant-visual-title").textContent = `Binôme & Aidant — ${u.repere} (${u.id})`;
-      document.getElementById("aidant-visual-desc").textContent = `${u.aidant} • ${u.lieu}`;
-
-      // Pilier 1 : Qui est autour de moi ?
-      const aroundEl = document.getElementById("around-me-list");
-      aroundEl.innerHTML = "";
-      if (!u.network.length) {
-        aroundEl.innerHTML = `<p class="muted">Aucun intervenant rattaché pour le moment. Allez dans l'onglet <strong>Pro & Rattachement</strong> pour en associer un.</p>`;
+    const aroundEl = document.getElementById('aroundMeContainer');
+    if (aroundEl) {
+      if (!user.actors.length) {
+        aroundEl.innerHTML = '<p style="font-size:0.82rem; color:var(--muted); margin:0;">Aucun intervenant rattaché pour cet usager.</p>';
       } else {
-        u.network.forEach((n) => {
-          const pillCls = n.statut === "Actif" ? "pill-ok" : n.statut === "En pause" ? "pill-warn" : "pill-danger";
-          const div = document.createElement("div");
-          div.style.cssText = "display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 12px;border:1px solid #E2E8F0;border-radius:10px;margin-bottom:8px;background:#F8FAFC;";
-          div.innerHTML = `
-            <div>
-              <strong>${n.nom}</strong> <span class="pill pill-info">${n.type}</span>
-              <div class="muted">${n.coord} • Contact : ${n.tel}</div>
-            </div>
-            <span class="pill ${pillCls}">${n.statut}</span>
-          `;
-          aroundEl.appendChild(div);
-        });
-      }
-
-      // Aperçu QR code usager
-      const url = `${BASE_URL}?usager=${encodeURIComponent(u.id)}`;
-      document.getElementById("qr-preview-id").textContent = `${u.id} — ${u.repere}`;
-      document.getElementById("qr-preview-url").textContent = url;
-      const qrBox = document.getElementById("qrcode-canvas");
-      qrBox.innerHTML = "";
-      if (typeof QRCode !== "undefined") {
-        new QRCode(qrBox, {
-          text: url,
-          width: 112,
-          height: 112,
-          colorDark: "#0F2C59",
-          colorLight: "#FFFFFF",
-          correctLevel: QRCode.CorrectLevel.M
-        });
+        aroundEl.innerHTML = user.actors.map(a => `
+          <div class="actor-row">
+            <div><strong>${escapeHtml(a.name)}</strong><br><span style="color:var(--muted);font-size:0.78rem;">${escapeHtml(a.role)}</span></div>
+            <span class="badge-status">${escapeHtml(a.status)}</span>
+          </div>
+        `).join('');
       }
     }
+  }
 
-    render();
-  </script>
+  function updateNetworkIndicator() {
+    const bar = document.getElementById('netBar');
+    const text = document.getElementById('netStatusText');
+    if (navigator.onLine) {
+      bar.className = 'net-bar net-online';
+      text.textContent = '● Réseau détecté';
+    } else {
+      bar.className = 'net-bar net-offline';
+      text.textContent = '⚠ Hors ligne / Zone blanche (mode local)';
+    }
+  }
+
+  window.addEventListener('online', updateNetworkIndicator);
+  window.addEventListener('offline', updateNetworkIndicator);
+  updateNetworkIndicator();
+
+  const sosBtn = document.getElementById('sosButton');
+  const sosProgress = document.getElementById('sosProgress');
+  const sosTimer = document.getElementById('sosTimer');
+  const sosLabel = document.getElementById('sosLabel');
+
+  function startHold(e) {
+    e.preventDefault();
+    holdStart = Date.now();
+    sosLabel.textContent = "Maintenez appuyé...";
+    progressInterval = setInterval(() => {
+      const elapsed = Date.now() - holdStart;
+      const pct = Math.min(100, (elapsed / HOLD_DURATION) * 100);
+      const remaining = Math.max(0, Math.ceil((HOLD_DURATION - elapsed) / 1000));
+      sosProgress.style.width = pct + '%';
+      sosTimer.textContent = remaining + 's';
+
+      if (elapsed >= HOLD_DURATION) {
+        cancelHold();
+        document.getElementById('alertToast').style.display = 'none';
+        showScreen('screen-sos');
+      }
+    }, 40);
+  }
+
+  function cancelHold() {
+    clearInterval(progressInterval);
+    sosProgress.style.width = '0%';
+    sosTimer.textContent = '3s';
+    sosLabel.textContent = "Maintenir appuyé 3 secondes → Alerte Secours 1 clic";
+  }
+
+  sosBtn.addEventListener('mousedown', startHold);
+  sosBtn.addEventListener('touchstart', startHold, { passive: false });
+  sosBtn.addEventListener('mouseup', cancelHold);
+  sosBtn.addEventListener('mouseleave', cancelHold);
+  sosBtn.addEventListener('touchend', cancelHold);
+  sosBtn.addEventListener('touchcancel', cancelHold);
+
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    renderCircleUI();
+    if (id === 'screen-pro') {
+      renderSavedNotes();
+    }
+  }
+
+  function goHome() {
+    document.getElementById('pinInput').value = '';
+    document.getElementById('pinError').style.display = 'none';
+    showScreen('screen-home');
+  }
+
+  function openPin(target) {
+    currentTarget = target;
+    document.getElementById('pinInput').value = '';
+    document.getElementById('pinError').style.display = 'none';
+    if (target === 'pro') {
+      document.getElementById('pinTitle').textContent = '🪪 Espace Acteur Pro & Secours';
+      document.getElementById('pinHint').textContent = 'Code démo : 1234';
+    } else {
+      document.getElementById('pinTitle').textContent = '🏡 Espace Usager & Aidant';
+      document.getElementById('pinHint').textContent = 'Code démo foyer : 0000';
+    }
+    showScreen('screen-pin');
+    setTimeout(() => document.getElementById('pinInput').focus(), 100);
+  }
+
+  function validatePin() {
+    const val = document.getElementById('pinInput').value.trim();
+    if (currentTarget === 'pro' && val === '1234') {
+      showScreen('screen-pro');
+    } else if (currentTarget === 'usager' && val === '0000') {
+      showScreen('screen-usager');
+    } else {
+      document.getElementById('pinError').style.display = 'block';
+    }
+  }
+
+  function getNotes() {
+    try {
+      return JSON.parse(localStorage.getItem(NOTES_KEY) || '[]');
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function appendEntry(entry) {
+    const notes = getNotes();
+    notes.unshift(entry);
+    localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
+  }
+
+  function triggerAlertSignal() {
+    const kind = document.getElementById('incidentKind').value;
+    appendEntry({
+      isAlert: true,
+      type: '🚨 Signalement d\'incident / Secours',
+      text: kind,
+      date: new Date().toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }),
+      mode: navigator.onLine ? 'Réseau dispo' : 'Enregistré hors ligne'
+    });
+
+    const toast = document.getElementById('alertToast');
+    toast.textContent = navigator.onLine
+      ? '✅ Signalement ajouté au journal de l\'espace Acteur Pro (sans donnée médicale).'
+      : '⚠ Hors ligne : signalement mémorisé pour l\'espace Acteur Pro.';
+    toast.style.display = 'block';
+    renderSavedNotes();
+  }
+
+  function submitTiersSignal() {
+    const role = document.getElementById('tiersRole').value;
+    const motif = document.getElementById('tiersMotif').value;
+    const detail = document.getElementById('tiersDetail').value.trim();
+    appendEntry({
+      isAlert: true,
+      type: `🏘️ Tiers (${role}) — ${motif}`,
+      text: detail || 'Signalement de proximité transmis au cercle de coordination.',
+      date: new Date().toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }),
+      mode: navigator.onLine ? 'Réseau dispo' : 'Enregistré hors ligne'
+    });
+    document.getElementById('tiersDetail').value = '';
+    const toast = document.getElementById('tiersToast');
+    toast.style.display = 'block';
+    setTimeout(() => { toast.style.display = 'none'; }, 3000);
+  }
+
+  function saveDiffNote() {
+    const type = document.getElementById('memoType').value;
+    const txt = document.getElementById('memoText').value.trim();
+    if (!txt) return;
+
+    appendEntry({
+      isAlert: false,
+      type,
+      text: txt,
+      date: new Date().toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }),
+      mode: navigator.onLine ? 'Réseau dispo' : 'Saisie différée hors ligne'
+    });
+    document.getElementById('memoText').value = '';
+
+    const toast = document.getElementById('noteToast');
+    toast.style.display = 'block';
+    setTimeout(() => { toast.style.display = 'none'; }, 3000);
+    renderSavedNotes();
+  }
+
+  function clearNotes() {
+    localStorage.removeItem(NOTES_KEY);
+    renderSavedNotes();
+  }
+
+  function escapeHtml(str) {
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderSavedNotes() {
+    const container = document.getElementById('savedNotesList');
+    const notes = getNotes();
+    if (!notes.length) {
+      container.innerHTML = '<p style="font-size:0.78rem; color:var(--muted); margin:6px 0 0;">Aucun signalement ou note enregistré pour l\'instant.</p>';
+      return;
+    }
+    container.innerHTML = notes.map(n => `
+      <div class="saved-note ${n.isAlert ? 'alert-item' : ''}">
+        <div class="saved-note-meta">${escapeHtml(n.date)} • <strong>${escapeHtml(n.type)}</strong> (${escapeHtml(n.mode)})</div>
+        <div>${escapeHtml(n.text)}</div>
+      </div>
+    `).join('');
+  }
+
+  renderCircleUI();
+</script>
+
 </body>
 </html>
