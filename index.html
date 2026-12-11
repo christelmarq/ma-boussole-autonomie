@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ma Boussole Autonomie — Espace Usager & Coordination</title>
+  <title>Ma Boussole Autonomie — Coordination de proximité</title>
   <style>
     :root {
       --navy: #0F2C59;
@@ -30,58 +30,50 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.45;
+      line-height: 1.48;
     }
 
-    .topbar {
+    header {
       background: var(--navy);
       color: #FFFFFF;
-      padding: 10px 16px;
+      padding: 12px 18px;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       position: sticky;
       top: 0;
       z-index: 40;
-      box-shadow: 0 2px 8px rgba(15, 44, 89, 0.15);
     }
 
-    .brand-title {
+    .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-weight: 700;
-      font-size: 1rem;
+      font-weight: 800;
+      font-size: 1.02rem;
+      cursor: pointer;
     }
 
-    .brand-badge {
-      background: rgba(255, 255, 255, 0.14);
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-    }
-
-    .topbar-actions {
+    .top-nav {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      align-items: center;
     }
 
     .btn {
       border: 1px solid transparent;
       border-radius: 9px;
-      padding: 8px 13px;
-      font-size: 0.85rem;
-      font-weight: 600;
+      padding: 8px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s ease;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .btn-primary { background: var(--navy); color: #FFFFFF; }
@@ -91,32 +83,40 @@
     .btn-outline { background: var(--card); color: var(--navy); border-color: var(--border); }
     .btn-outline:hover { border-color: var(--navy); background: #F8FAFC; }
 
-    .btn-light {
+    .btn-top {
       background: rgba(255, 255, 255, 0.14);
       color: #FFFFFF;
       border-color: rgba(255, 255, 255, 0.35);
       padding: 6px 11px;
       font-size: 0.8rem;
     }
+    .btn-top.active {
+      background: #FFFFFF;
+      color: var(--navy);
+    }
 
     .container {
-      max-width: 1020px;
+      max-width: 1040px;
       margin: 0 auto;
       padding: 20px 16px 48px;
     }
 
-    .emergency-strip {
+    /* Bloc Urgence + Appui long 3 secondes */
+    .emergency-box {
       background: var(--danger-bg);
       border: 1px solid #FECACA;
       border-left: 6px solid var(--danger);
       border-radius: 14px;
-      padding: 14px 16px;
+      padding: 15px 16px;
+      margin-bottom: 18px;
+    }
+
+    .emergency-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 18px;
     }
 
     .emergency-left { display: flex; align-items: center; gap: 12px; }
@@ -133,10 +133,59 @@
       color: #FFFFFF;
       font-weight: 900;
       font-size: 1.12rem;
-      box-shadow: 0 2px 6px rgba(185, 28, 28, 0.25);
     }
 
-    .emergency-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .longpress-wrap {
+      margin-top: 12px;
+      background: #FFFFFF;
+      border: 1px solid #FCA5A5;
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .longpress-btn {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 2px solid var(--danger);
+      background: #FFF5F5;
+      color: var(--danger);
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      text-align: center;
+    }
+
+    .longpress-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background: rgba(185, 28, 28, 0.22);
+      transition: none;
+      pointer-events: none;
+    }
+
+    .longpress-label {
+      position: relative;
+      z-index: 2;
+    }
+
+    .secours-panel {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      border: 2px solid var(--danger);
+    }
+
+    .emergency-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 
     .tel-pill {
       background: var(--danger);
@@ -144,59 +193,52 @@
       text-decoration: none;
       font-weight: 800;
       font-size: 0.9rem;
-      padding: 10px 15px;
+      padding: 9px 14px;
       border-radius: 10px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
     }
 
     .tel-pill.secondary { background: var(--danger-dark); }
-
-    .nav-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .tab-btn {
-      background: var(--card);
-      color: var(--navy);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: var(--teal);
-      color: #FFFFFF;
-      border-color: var(--teal);
-    }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 18px;
+      padding: 20px;
       margin-bottom: 18px;
       box-shadow: 0 1px 3px rgba(15, 44, 89, 0.05);
     }
 
-    .card-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
+    .hero {
+      background: linear-gradient(135deg, #0F2C59 0%, #0D7377 100%);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 18px;
     }
 
-    .card-title { margin: 0; font-size: 1.1rem; color: var(--navy); }
-    .muted { color: var(--muted); font-size: 0.88rem; }
+    .hero h1 { margin: 0 0 8px; font-size: 1.45rem; }
+    .hero p { margin: 0 0 16px; color: rgba(255, 255, 255, 0.92); max-width: 780px; }
+
+    .split-entry {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .entry-box {
+      background: #F8FAFC;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .entry-box.user-box { border-color: var(--navy); }
+    .entry-box.pro-box { border-color: var(--teal); }
+    .entry-box.tiers-box { border-color: var(--warn); }
 
     .grid-2 {
       display: grid;
@@ -223,7 +265,9 @@
       margin-bottom: 11px;
     }
 
-    textarea { min-height: 68px; resize: vertical; }
+    textarea { min-height: 66px; resize: vertical; }
+
+    .muted { color: var(--muted); font-size: 0.88rem; }
 
     .picto-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 
@@ -242,9 +286,8 @@
 
     .picto-selector {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
       gap: 8px;
-      margin-top: 8px;
       margin-bottom: 12px;
     }
 
@@ -278,6 +321,7 @@
     .pill-info { background: var(--teal-light); color: var(--teal); }
     .pill-ok { background: var(--ok-bg); color: var(--ok); }
     .pill-warn { background: var(--warn-bg); color: var(--warn); }
+    .pill-danger { background: var(--danger-bg); color: var(--danger); }
 
     .hidden { display: none !important; }
 
@@ -285,165 +329,303 @@
       text-align: center;
       color: var(--muted);
       font-size: 0.82rem;
-      padding: 18px 12px 30px;
+      padding: 18px 12px 32px;
     }
   </style>
 </head>
 <body>
 
-  <header class="topbar">
-    <div class="brand-title">
+  <header>
+    <div class="brand" onclick="goView('accueil')">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <circle cx="12" cy="12" r="10" stroke="#FFFFFF" stroke-width="2"/>
         <polygon points="12,5 15,12 12,19 9,12" fill="#5EEAD4"/>
       </svg>
       <span>Ma Boussole Autonomie</span>
-      <span class="brand-badge" id="topbar-role-badge">Espace Usager / Aidant</span>
     </div>
 
-    <div class="topbar-actions">
-      <button type="button" class="btn btn-light" id="btn-pro-mode" onclick="toggleProSpace()">
-        Accès Professionnel
-      </button>
-    </div>
+    <nav class="top-nav" aria-label="Espaces principaux">
+      <button type="button" class="btn btn-top active" id="nav-accueil" onclick="goView('accueil')">Accueil Territoire</button>
+      <button type="button" class="btn btn-top" id="nav-tiers" onclick="goView('tiers')">Alerte Proximité / Tiers</button>
+      <button type="button" class="btn btn-top" id="nav-usager" onclick="goView('usager')">Espace Usager</button>
+      <button type="button" class="btn btn-top" id="nav-pro" onclick="goView('pro')">Espace Pro</button>
+    </nav>
   </header>
 
   <main class="container">
-    <!-- Bandeau Urgences 3's -->
-    <div class="emergency-strip">
-      <div class="emergency-left">
-        <span class="badge-3s" aria-label="3 secondes">3's</span>
-        <div>
-          <strong style="color:#991B1B;font-size:1rem;display:block;">Accès direct aux urgences (en 3 secondes)</strong>
-          <span style="color:#7F1D1D;font-size:0.85rem;">Situation critique ou danger immédiat : appelez directement les secours.</span>
+    <!-- Bandeau Urgence + Appui long 3 secondes -->
+    <div class="emergency-box">
+      <div class="emergency-top">
+        <div class="emergency-left">
+          <span class="badge-3s">3's</span>
+          <div>
+            <strong style="color:#991B1B;font-size:1rem;display:block;">Appel d'urgence avec appui long de 3 secondes</strong>
+            <span style="color:#7F1D1D;font-size:0.84rem;">Maintenez le bouton ci-dessous 3 secondes au toucher ou à la souris pour déclencher l'Alerte Secours.</span>
+          </div>
         </div>
       </div>
-      <div class="emergency-links">
-        <a class="tel-pill" href="tel:15"><span>15</span><span>SAMU</span></a>
-        <a class="tel-pill" href="tel:18"><span>18</span><span>Pompiers</span></a>
-        <a class="tel-pill secondary" href="tel:112"><span>112</span><span>Urgences</span></a>
+
+      <div class="longpress-wrap">
+        <button
+          type="button"
+          class="longpress-btn"
+          id="btn-longpress-3s"
+          onpointerdown="startLongPress()"
+          onpointerup="cancelLongPress()"
+          onpointerleave="cancelLongPress()"
+          onpointercancel="cancelLongPress()"
+        >
+          <span class="longpress-fill" id="longpress-fill"></span>
+          <span class="longpress-label" id="longpress-label">Maintenir 3 secondes pour déclencher l'Alerte Secours (0%)</span>
+        </button>
+
+        <div class="secours-panel hidden" id="secours-triggered-panel">
+          <strong style="color:var(--danger);font-size:0.95rem;">Alerte Secours déclenchée — Numéros d'urgence & cercle de coordination</strong>
+          <p id="secours-coord-status" style="margin:6px 0 8px;font-size:0.86rem;color:var(--text);"></p>
+          <div class="emergency-links">
+            <a class="tel-pill" href="tel:15">15 SAMU</a>
+            <a class="tel-pill" href="tel:18">18 Pompiers</a>
+            <a class="tel-pill secondary" href="tel:112">112 Urgences</a>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- Navigation Usager / Aidant -->
-    <nav class="nav-tabs" id="user-nav" aria-label="Navigation Usager et Aidant">
-      <button type="button" class="tab-btn active" data-tab="inscription-usager" onclick="switchUserTab('inscription-usager')">
-        1. Inscription & Critères (QR Code)
-      </button>
-      <button type="button" class="tab-btn" data-tab="ma-fiche" onclick="switchUserTab('ma-fiche')">
-        2. Ma Fiche & Mon QR Code
-      </button>
-    </nav>
-
-    <!-- ONGLET 1 : INSCRIPTION USAGER / AIDANT + CHOIX CRITÈRES + ATTRIBUTION QR CODE -->
-    <section id="tab-inscription-usager" class="card">
-      <div class="card-header">
-        <div>
-          <h2 class="card-title">Inscription Usager / Aidant & Attribution du QR Code</h2>
-          <p class="muted" style="margin:3px 0 0;">Zéro donnée médicale. Choisissez vos critères : un identifiant et un QR code unique vous sont attribués.</p>
+    <!-- 1. PAGE WEB TERRITOIRE (PORTAIL FLYERS / BROCHURES / AFFICHES) -->
+    <section id="view-accueil">
+      <div class="hero">
+        <h1>Ma Boussole Autonomie — Coordination de proximité</h1>
+        <p>
+          Dispositif territorial au service de l'autonomie au domicile, en déplacement et en milieu scolaire/périscolaire.
+          <strong>Zéro donnée médicale</strong>, aucun pointage ni flicage : un système de bienveillance reliant l'usager, ses proches, les professionnels et les acteurs de proximité.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button type="button" class="btn btn-outline" onclick="goView('tiers')">Signaler un fait de proximité (Tiers)</button>
+          <button type="button" class="btn btn-outline" onclick="goView('usager')">Espace Usager / Aidant</button>
+          <button type="button" class="btn btn-teal" style="border-color:#5EEAD4;" onclick="goView('pro')">Espace Professionnel</button>
         </div>
-        <span class="pill pill-info">1 QR code = Vos critères</span>
       </div>
 
-      <form id="form-user-signup" onsubmit="handleUserSignup(event)">
-        <div class="grid-2">
+      <div class="split-entry">
+        <div class="entry-box tiers-box">
           <div>
-            <label for="u-profil">Profil de départ *</label>
-            <select id="u-profil">
-              <option value="adulte">Adulte / Aidant (Domicile / Autonomie)</option>
-              <option value="ecole">Enfant, Étudiant / Aidant (École / Périscolaire)</option>
-            </select>
-
-            <label for="u-repere">Repère d'appel neutre (prénom, initiale ou repère foyer) *</label>
-            <input id="u-repere" type="text" required placeholder="Ex. Jeanne D. ou Léo B." />
-
-            <label for="u-lieu">Lieu / Contexte principal</label>
-            <input id="u-lieu" type="text" placeholder="Ex. Domicile — Aubiet ou École élémentaire" />
-
-            <label for="u-repere-confort">Repère utile au quotidien (optionnel, sans donnée médicale)</label>
-            <textarea id="u-repere-confort" placeholder="Ex. Préfère qu'on frappe avant d'entrer / Besoin d'un temps calme."></textarea>
+            <span class="pill pill-warn">Voisin • Maire • Pompier • Tiers</span>
+            <h2 style="margin:8px 0 6px;font-size:1.08rem;color:var(--navy);">Alerte de proximité (non-proche / non-pro)</h2>
+            <p class="muted" style="margin:0;">
+              Vous avez scanné un QR code sur le terrain : signalez simplement un constat (chute sans hospitalisation, porte fermée, inquiétude...) ou déclenchez l'appel d'urgence en 3 secondes.
+            </p>
           </div>
+          <button type="button" class="btn btn-primary" onclick="goView('tiers')">Faire un signalement de proximité</button>
+        </div>
 
+        <div class="entry-box user-box">
           <div>
-            <label>Critères & repères visuels à associer à votre QR code :</label>
-            <div class="picto-selector" id="signup-picto-grid"></div>
+            <span class="pill pill-info">Usager / Aidant</span>
+            <h2 style="margin:8px 0 6px;font-size:1.08rem;color:var(--navy);">Espace Usager / Aidant</h2>
+            <p class="muted" style="margin:0;">
+              Inscrivez-vous, choisissez votre profil (<strong>Adulte / Aidant</strong> ou <strong>Enfant, Étudiant / Aidant</strong>), sélectionnez vos repères visuels et obtenez votre QR code.
+            </p>
           </div>
+          <button type="button" class="btn btn-primary" onclick="goView('usager')">Ouvrir l'Espace Usager</button>
         </div>
 
-        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:6px;">
-          Valider mon inscription & générer mon QR code unique
-        </button>
-      </form>
-    </section>
-
-    <!-- ONGLET 2 : FICHE UNIQUE DE L'USAGER (SANS AUTRES USAGERS NI RÉSEAU GLOBAL) -->
-    <section id="tab-ma-fiche" class="card hidden">
-      <div class="card-header">
-        <div>
-          <h2 class="card-title">Ma Fiche Personnelle & Mon QR Code</h2>
-          <p class="muted" style="margin:3px 0 0;">Vue strictement limitée à votre profil et à vos critères choisis (aucune autre fiche usager affichée).</p>
-        </div>
-        <span class="pill pill-ok" id="my-code-pill">MBA-7K9M2P</span>
-      </div>
-
-      <div class="grid-2">
-        <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:12px;padding:14px;">
-          <div class="muted">Profil choisi</div>
-          <div style="font-size:1.05rem;font-weight:800;color:var(--navy);margin-bottom:8px;" id="my-profile-label">
-            Adulte / Aidant
+        <div class="entry-box pro-box">
+          <div>
+            <span class="pill pill-ok">Professionnel du territoire</span>
+            <h2 style="margin:8px 0 6px;font-size:1.08rem;color:var(--navy);">Espace Professionnel</h2>
+            <p class="muted" style="margin:0;">
+              Créez votre compte Pro, retrouvez vos usagers rattachés, déclarez votre mission et suivez les alertes de proximité (esprit ICOPE).
+            </p>
           </div>
-
-          <div class="muted">Repère & contexte</div>
-          <div style="font-weight:700;color:var(--text);margin-bottom:10px;">
-            <span id="my-repere-label">Jeanne D.</span> — <span id="my-lieu-label">Gers — Aubiet</span>
-          </div>
-
-          <div class="muted">Repère quotidien</div>
-          <p style="margin:4px 0 12px;font-size:0.88rem;" id="my-confort-label">
-            Préfère qu'on frappe avant d'entrer.
-          </p>
-
-          <div class="muted">Critères & icônes associés à ce QR code :</div>
-          <div class="picto-row" id="my-pictos-badges"></div>
-        </div>
-
-        <div style="border:1px dashed var(--teal);border-radius:12px;padding:16px;background:#F8FAFC;text-align:center;">
-          <div class="muted">Votre QR code unique :</div>
-          <div id="my-qr-id" style="font-size:1.15rem;font-weight:800;color:var(--teal);margin:4px 0 10px;">MBA-7K9M2P</div>
-          <div id="my-qrcode-box" style="display:flex;justify-content:center;min-height:164px;align-items:center;margin-bottom:10px;"></div>
-          <div id="my-qr-url" style="font-size:0.74rem;color:var(--muted);background:#FFFFFF;padding:6px 8px;border-radius:8px;border:1px solid #E2E8F0;word-break:break-all;"></div>
+          <button type="button" class="btn btn-teal" onclick="goView('pro')">Ouvrir l'Espace Pro</button>
         </div>
       </div>
     </section>
 
-    <!-- ESPACE PROFESSIONNEL SÉPARÉ (ACTIVABLE UNIQUEMENT VIA LE BOUTON EN HAUT) -->
-    <section id="pro-space" class="card hidden">
-      <div class="card-header">
-        <div>
-          <h2 class="card-title">Espace Professionnel — Mes usagers rattachés</h2>
-          <p class="muted" style="margin:3px 0 0;">Réservé aux professionnels : affiche uniquement les usagers rattachés à votre compte pro.</p>
+    <!-- 2. PARCOURS TIERS DE PROXIMITÉ (POMPIER, MAIRE, VOISIN, ETC.) -->
+    <section id="view-tiers" class="hidden">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <h2 style="margin:0;font-size:1.15rem;color:var(--navy);">Signalement de proximité — Usager <span id="t-user-code">MBA-7K9M2P</span></h2>
+            <p class="muted" style="margin:3px 0 0;">Vous n'êtes ni proche ni professionnel : signalez un fait observable (zéro donnée médicale) pour alerter le cercle de coordination.</p>
+          </div>
+          <button type="button" class="btn btn-outline" onclick="goView('accueil')">Accueil Territoire</button>
         </div>
-        <button type="button" class="btn btn-outline" onclick="toggleProSpace()">Retour Espace Usager</button>
-      </div>
 
-      <div class="grid-2">
-        <form id="form-pro-login" onsubmit="handleProLogin(event)">
-          <label for="pro-acc-nom">Nom / Identité professionnelle *</label>
-          <input id="pro-acc-nom" type="text" required placeholder="Ex. Camille R." />
+        <form id="form-tiers-alert" onsubmit="handleTiersSubmit(event)">
+          <div class="grid-2">
+            <div>
+              <label for="t-role">Votre qualité sur le terrain *</label>
+              <select id="t-role">
+                <option value="Voisin / Riverain">Voisin / Riverain</option>
+                <option value="Maire / Élu local">Maire / Élu local</option>
+                <option value="Sapeur-pompier">Sapeur-pompier</option>
+                <option value="Autre tiers de proximité">Autre tiers de proximité</option>
+              </select>
 
-          <label for="pro-acc-role">Métier / Structure *</label>
-          <input id="pro-acc-role" type="text" required placeholder="Ex. IDEL / AESH / ALAE" />
+              <label for="t-motif">Situation constatée *</label>
+              <select id="t-motif">
+                <option value="Chute sans hospitalisation">Chute sans hospitalisation</option>
+                <option value="Porte fermée / impossible d'entrer">Porte fermée / impossible d'entrer</option>
+                <option value="Inquiétude / absence de réponse">Inquiétude / absence de réponse</option>
+                <option value="Autre repère de proximité">Autre repère de proximité</option>
+              </select>
+            </div>
 
-          <button type="submit" class="btn btn-teal" style="width:100%;justify-content:center;">
-            Activer mon compte Pro
-          </button>
+            <div>
+              <label for="t-detail">Précision utile et bienveillante (zéro donnée médicale) *</label>
+              <textarea id="t-detail" required placeholder="Ex. Personne assise au sol mais consciente, pas de blessure apparente, aide demandée pour se relever."></textarea>
+
+              <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+                Envoyer l'alerte au cercle de coordination
+              </button>
+            </div>
+          </div>
         </form>
 
-        <div>
-          <h3 class="card-title" style="font-size:0.98rem;margin-bottom:8px;">
-            Usagers rattachés à mon compte Pro (<span id="pro-attached-count">0</span>)
-          </h3>
-          <div id="pro-attached-list"></div>
+        <div id="tiers-feedback" class="hidden" style="margin-top:14px;padding:12px;border-radius:10px;background:var(--ok-bg);border:1px solid #A7F3D0;color:var(--ok);font-weight:700;"></div>
+      </div>
+    </section>
+
+    <!-- 3. ESPACE USAGER / AIDANT -->
+    <section id="view-usager" class="hidden">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <h2 style="margin:0;font-size:1.15rem;color:var(--navy);">Espace Usager / Aidant — Inscription & QR Code</h2>
+            <p class="muted" style="margin:3px 0 0;">Vue centrée sur votre profil et vos critères choisis (zéro donnée médicale).</p>
+          </div>
+          <button type="button" class="btn btn-outline" onclick="goView('accueil')">Accueil Territoire</button>
+        </div>
+
+        <form id="form-usager" onsubmit="handleUsagerSignup(event)">
+          <div class="grid-2">
+            <div>
+              <label for="us-profil">Profil *</label>
+              <select id="us-profil">
+                <option value="adulte">Adulte / Aidant (Domicile / Autonomie)</option>
+                <option value="ecole">Enfant, Étudiant / Aidant (École / Périscolaire)</option>
+              </select>
+
+              <label for="us-repere">Repère d'appel neutre *</label>
+              <input id="us-repere" type="text" required placeholder="Ex. Jeanne D. ou Léo B." />
+
+              <label for="us-lieu">Lieu / Contexte</label>
+              <input id="us-lieu" type="text" placeholder="Ex. Gers — Aubiet ou École élémentaire" />
+
+              <label for="us-repere-confort">Repère utile au quotidien</label>
+              <textarea id="us-repere-confort" placeholder="Ex. Frapper et se présenter calmement."></textarea>
+            </div>
+
+            <div>
+              <label>Critères & repères visuels associés à votre QR code :</label>
+              <div class="picto-selector" id="usager-picto-grid"></div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+            Valider mon inscription & générer mon QR code
+          </button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <h3 style="margin:0;font-size:1.05rem;color:var(--navy);">Ma Fiche Usager & Mon QR Code</h3>
+          <span class="pill pill-ok" id="u-card-id">MBA-7K9M2P</span>
+        </div>
+
+        <div class="grid-2">
+          <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:12px;padding:14px;">
+            <div class="muted">Profil</div>
+            <div style="font-weight:800;color:var(--navy);margin-bottom:8px;" id="u-card-profil">Adulte / Aidant</div>
+
+            <div class="muted">Repère & contexte</div>
+            <div style="font-weight:700;margin-bottom:8px;"><span id="u-card-repere">Jeanne D.</span> — <span id="u-card-lieu">Gers — Aubiet</span></div>
+
+            <div class="muted">Repère quotidien</div>
+            <p style="margin:4px 0 10px;font-size:0.88rem;" id="u-card-confort">Frapper et se présenter calmement.</p>
+
+            <div class="muted">Critères sélectionnés :</div>
+            <div class="picto-row" id="u-card-pictos"></div>
+          </div>
+
+          <div style="border:1px dashed var(--teal);border-radius:12px;padding:14px;background:#F8FAFC;text-align:center;">
+            <div class="muted">QR code lié à vos critères :</div>
+            <div id="u-qr-box" style="display:flex;justify-content:center;min-height:156px;align-items:center;margin:8px 0;"></div>
+            <div id="u-qr-url" style="font-size:0.74rem;color:var(--muted);background:#FFFFFF;padding:6px 8px;border-radius:8px;border:1px solid #E2E8F0;word-break:break-all;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ESPACE PROFESSIONNEL -->
+    <section id="view-pro" class="hidden">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <h2 style="margin:0;font-size:1.15rem;color:var(--navy);">Espace Professionnel — Usagers rattachés & Alertes</h2>
+            <p class="muted" style="margin:3px 0 0;">Retrouvez vos usagers rattachés, déclarez votre mission et suivez les alertes (y compris celles émises par un tiers).</p>
+          </div>
+          <button type="button" class="btn btn-outline" onclick="goView('accueil')">Accueil Territoire</button>
+        </div>
+
+        <div class="grid-2">
+          <form id="form-pro-register" onsubmit="handleProRegister(event)" style="background:#F8FAFC;border:1px solid var(--border);border-radius:12px;padding:14px;">
+            <h3 style="margin:0 0 10px;font-size:0.98rem;color:var(--navy);">1. Inscription / Compte Professionnel</h3>
+            <label for="p-nom">Nom / Repère professionnel *</label>
+            <input id="p-nom" type="text" required placeholder="Ex. Camille R." />
+
+            <label for="p-metier">Métier / Rôle territorial *</label>
+            <input id="p-metier" type="text" required placeholder="Ex. IDEL, Aide à domicile, AESH, ALAE..." />
+
+            <button type="submit" class="btn btn-teal" style="width:100%;justify-content:center;">
+              Enregistrer mon compte Pro
+            </button>
+            <div id="pro-active-banner" class="muted" style="margin-top:8px;">Aucun compte Pro actif.</div>
+          </form>
+
+          <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:12px;padding:14px;">
+            <h3 style="margin:0 0 8px;font-size:0.98rem;color:var(--navy);">
+              2. Mes usagers rattachés (<span id="pro-my-users-count">0</span>)
+            </h3>
+            <div id="pro-my-users-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <h3 style="margin:0;font-size:1.08rem;color:var(--navy);">
+              Usager actif : <span id="pw-repere">Jeanne D.</span> <span class="pill pill-info" id="pw-code">MBA-7K9M2P</span>
+            </h3>
+            <div class="muted" id="pw-context">Adulte / Aidant • Gers — Secteur Aubiet</div>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="attachCurrentToPro()">Rattacher à mon compte Pro</button>
+        </div>
+
+        <div class="picto-row" id="pw-pictos" style="margin-bottom:14px;"></div>
+
+        <div class="grid-2">
+          <form id="form-pw-mission" onsubmit="handleMissionSubmit(event)">
+            <h4 style="margin:0 0 8px;font-size:0.95rem;color:var(--navy);">Déclarer sa mission</h4>
+            <label for="m-mission">Mission auprès de l'usager *</label>
+            <input id="m-mission" type="text" required placeholder="Ex. Suivi quotidien, cantine..." />
+
+            <label for="m-note">Repère utile</label>
+            <textarea id="m-note" placeholder="Ex. Repère d'entrée ou d'accompagnement."></textarea>
+
+            <button type="submit" class="btn btn-teal" style="width:100%;justify-content:center;">
+              Enregistrer ma mission
+            </button>
+          </form>
+
+          <div>
+            <h4 style="margin:0 0 8px;font-size:0.95rem;color:var(--navy);">Alertes reçues (Proximité / ICOPE)</h4>
+            <div id="pw-alerts-list"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -475,7 +657,8 @@
       { id: "repere_visuel", label: "Repères visuels", icon: "🧩" }
     ];
 
-    const DEFAULT_DATA = {
+    const DEFAULT_STATE = {
+      view: "accueil",
       activeUserId: "MBA-7K9M2P",
       proAccount: null,
       users: [
@@ -484,84 +667,156 @@
           profil: "adulte",
           repere: "Jeanne D.",
           lieu: "Gers — Secteur Aubiet",
-          confort: "Préfère qu'on frappe avant d'entrer.",
+          confort: "Frapper et se présenter calmement.",
           pictos: ["deambulateur", "pv_montre", "lunettes", "dentaire_haut"],
-          attachedProIds: []
+          pros: [
+            { proId: "PRO-INIT", nom: "Claire M.", role: "IDEL", mission: "Suivi quotidien matin", note: "Sonnette à gauche." }
+          ],
+          alerts: [
+            { id: "AL-1", domaine: "Porte fermée / impossible d'entrer", niveau: "Prioritaire", motif: "Exemple : porte close sans réponse au passage.", statut: "Ouverte", date: "11/12/2026" }
+          ]
         }
       ]
     };
 
-    let data = loadData();
-    let selectedSignupPictos = ["lunettes"];
-    let proOpen = false;
+    let state = loadState();
+    let draftPictos = ["lunettes"];
+    let longPressTimer = null;
+    let longPressStart = 0;
 
-    function loadData() {
+    function loadState() {
       try {
-        const raw = localStorage.getItem("mba_user_centered_v1");
-        if (!raw) return structuredClone(DEFAULT_DATA);
+        const raw = localStorage.getItem("mba_tiers_v1");
+        if (!raw) return structuredClone(DEFAULT_STATE);
         const parsed = JSON.parse(raw);
-        if (!parsed.users || !parsed.users.length) return structuredClone(DEFAULT_DATA);
+        if (!parsed.users || !parsed.users.length) return structuredClone(DEFAULT_STATE);
         return parsed;
       } catch (e) {
-        return structuredClone(DEFAULT_DATA);
+        return structuredClone(DEFAULT_STATE);
       }
     }
 
-    function saveData() {
-      localStorage.setItem("mba_user_centered_v1", JSON.stringify(data));
+    function saveState() {
+      localStorage.setItem("mba_tiers_v1", JSON.stringify(state));
     }
 
     function getActiveUser() {
-      return data.users.find((u) => u.id === data.activeUserId) || data.users[0];
+      return state.users.find((u) => u.id === state.activeUserId) || state.users[0];
     }
 
-    function switchUserTab(tabId) {
-      proOpen = false;
-      document.getElementById("pro-space").classList.add("hidden");
-      document.getElementById("user-nav").classList.remove("hidden");
-      document.querySelectorAll(".tab-btn").forEach((b) => {
-        b.classList.toggle("active", b.getAttribute("data-tab") === tabId);
+    function goView(viewName) {
+      state.view = viewName;
+      saveState();
+      render();
+    }
+
+    /* Bouton Appel d'urgence avec appui long de 3 secondes */
+    function startLongPress() {
+      cancelLongPress();
+      longPressStart = Date.now();
+      const fill = document.getElementById("longpress-fill");
+      const label = document.getElementById("longpress-label");
+
+      longPressTimer = setInterval(() => {
+        const elapsed = Date.now() - longPressStart;
+        const pct = Math.min(100, Math.round((elapsed / 3000) * 100));
+        fill.style.width = pct + "%";
+        label.textContent = `Maintenir 3 secondes pour déclencher l'Alerte Secours (${pct}%)`;
+
+        if (pct >= 100) {
+          cancelLongPress();
+          triggerSecoursAlert();
+        }
+      }, 50);
+    }
+
+    function cancelLongPress() {
+      if (longPressTimer) {
+        clearInterval(longPressTimer);
+        longPressTimer = null;
+      }
+      const fill = document.getElementById("longpress-fill");
+      const label = document.getElementById("longpress-label");
+      if (fill && !document.getElementById("secours-triggered-panel").classList.contains("hidden") === false) {
+        fill.style.width = "0%";
+        label.textContent = "Maintenir 3 secondes pour déclencher l'Alerte Secours (0%)";
+      }
+    }
+
+    function triggerSecoursAlert() {
+      const u = getActiveUser();
+      const panel = document.getElementById("secours-triggered-panel");
+      const status = document.getElementById("secours-coord-status");
+      const label = document.getElementById("longpress-label");
+      const fill = document.getElementById("longpress-fill");
+
+      panel.classList.remove("hidden");
+      fill.style.width = "100%";
+      label.textContent = "Alerte Secours déclenchée — Numéros d'urgence disponibles ci-dessous";
+      status.textContent = `Simulation d'envoi d'alerte au cercle de coordination pour l'usager ${u.id} (${u.lieu}) — Zéro donnée médicale.`;
+
+      u.alerts.unshift({
+        id: "SEC-" + Math.floor(100 + Math.random() * 900),
+        domaine: "Alerte Secours (appui long 3s)",
+        niveau: "Prioritaire",
+        motif: "Alerte secours déclenchée via appui long de 3 secondes (simulation cercle de coordination).",
+        statut: "Ouverte",
+        date: new Date().toLocaleDateString("fr-FR")
       });
-      document.getElementById("tab-inscription-usager").classList.toggle("hidden", tabId !== "inscription-usager");
-      document.getElementById("tab-ma-fiche").classList.toggle("hidden", tabId !== "ma-fiche");
-      document.getElementById("topbar-role-badge").textContent = "Espace Usager / Aidant";
+      saveState();
+      render();
     }
 
-    function toggleProSpace() {
-      proOpen = !proOpen;
-      document.getElementById("pro-space").classList.toggle("hidden", !proOpen);
-      document.getElementById("user-nav").classList.toggle("hidden", proOpen);
-      document.getElementById("tab-inscription-usager").classList.toggle("hidden", proOpen);
-      document.getElementById("tab-ma-fiche").classList.toggle("hidden", proOpen);
-      document.getElementById("topbar-role-badge").textContent = proOpen
-        ? "Espace Professionnel"
-        : "Espace Usager / Aidant";
-      renderProSpace();
+    /* Signalement Tiers (voisin, maire, pompier...) */
+    function handleTiersSubmit(e) {
+      e.preventDefault();
+      const role = document.getElementById("t-role").value;
+      const motif = document.getElementById("t-motif").value;
+      const detail = document.getElementById("t-detail").value.trim();
+      if (!detail) return;
+
+      const u = getActiveUser();
+      u.alerts.unshift({
+        id: "TIERS-" + Math.floor(100 + Math.random() * 900),
+        domaine: motif,
+        niveau: motif.includes("Porte fermée") || motif.includes("Chute") ? "Prioritaire" : "À surveiller",
+        motif: `[${role}] ${detail}`,
+        statut: "Ouverte",
+        date: new Date().toLocaleDateString("fr-FR")
+      });
+      saveState();
+      e.target.reset();
+
+      const fb = document.getElementById("tiers-feedback");
+      fb.classList.remove("hidden");
+      fb.textContent = `Signalement transmis au cercle de coordination pour ${u.id} (${motif}).`;
+      render();
     }
 
-    function toggleSignupPicto(id) {
-      const idx = selectedSignupPictos.indexOf(id);
-      if (idx >= 0) selectedSignupPictos.splice(idx, 1);
-      else selectedSignupPictos.push(id);
-      renderSignupPictos();
+    /* Usager */
+    function toggleDraftPicto(id) {
+      const idx = draftPictos.indexOf(id);
+      if (idx >= 0) draftPictos.splice(idx, 1);
+      else draftPictos.push(id);
+      renderDraftPictos();
     }
 
-    function renderSignupPictos() {
-      const grid = document.getElementById("signup-picto-grid");
+    function renderDraftPictos() {
+      const grid = document.getElementById("usager-picto-grid");
       grid.innerHTML = "";
       PICTO_CATALOG.forEach((p) => {
-        const active = selectedSignupPictos.includes(p.id);
+        const active = draftPictos.includes(p.id);
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "picto-toggle" + (active ? " active" : "");
         btn.innerHTML = `<span>${p.icon}</span><span>${p.label}</span>`;
-        btn.onclick = () => toggleSignupPicto(p.id);
+        btn.onclick = () => toggleDraftPicto(p.id);
         grid.appendChild(btn);
       });
     }
 
-    function generateUniqueId() {
-      const existing = new Set(data.users.map((u) => u.id));
+    function generateId() {
+      const existing = new Set(state.users.map((u) => u.id));
       let code = "";
       do {
         let part = "";
@@ -571,185 +826,213 @@
       return code;
     }
 
-    function buildCriteriaUrl(user) {
-      const crit = user.pictos.length ? user.pictos.join(",") : "aucun";
-      return `${BASE_URL}?usager=${encodeURIComponent(user.id)}&profil=${encodeURIComponent(user.profil)}&criteres=${encodeURIComponent(crit)}`;
-    }
-
-    function handleUserSignup(e) {
+    function handleUsagerSignup(e) {
       e.preventDefault();
-      const profil = document.getElementById("u-profil").value;
-      const repere = document.getElementById("u-repere").value.trim();
-      const lieu = document.getElementById("u-lieu").value.trim() || "Gers";
-      const confort = document.getElementById("u-repere-confort").value.trim() || "Aucun repère particulier indiqué.";
+      const profil = document.getElementById("us-profil").value;
+      const repere = document.getElementById("us-repere").value.trim();
+      const lieu = document.getElementById("us-lieu").value.trim() || "Gers";
+      const confort = document.getElementById("us-repere-confort").value.trim() || "Aucun repère particulier indiqué.";
       if (!repere) return;
 
-      const newUser = {
-        id: generateUniqueId(),
+      const created = {
+        id: generateId(),
         profil,
         repere,
         lieu,
         confort,
-        pictos: [...selectedSignupPictos],
-        attachedProIds: []
+        pictos: [...draftPictos],
+        pros: [],
+        alerts: []
       };
-
-      data.users.push(newUser);
-      data.activeUserId = newUser.id;
-      saveData();
+      state.users.unshift(created);
+      state.activeUserId = created.id;
+      saveState();
       e.target.reset();
-      selectedSignupPictos = [];
-      renderSignupPictos();
-      renderMyCard();
-      switchUserTab("ma-fiche");
+      draftPictos = [];
+      renderDraftPictos();
+      render();
     }
 
-    function renderMyCard() {
-      const u = getActiveUser();
-      document.getElementById("my-code-pill").textContent = u.id;
-      document.getElementById("my-qr-id").textContent = u.id;
-      document.getElementById("my-profile-label").textContent = u.profil === "ecole"
-        ? "Enfant, Étudiant / Aidant"
-        : "Adulte / Aidant";
-      document.getElementById("my-repere-label").textContent = u.repere;
-      document.getElementById("my-lieu-label").textContent = u.lieu;
-      document.getElementById("my-confort-label").textContent = u.confort;
+    /* Pro */
+    function handleProRegister(e) {
+      e.preventDefault();
+      const nom = document.getElementById("p-nom").value.trim();
+      const metier = document.getElementById("p-metier").value.trim();
+      if (!nom || !metier) return;
 
-      const badgesEl = document.getElementById("my-pictos-badges");
-      badgesEl.innerHTML = "";
-      if (!u.pictos.length) {
-        badgesEl.innerHTML = `<span class="muted">Aucun critère visuel sélectionné.</span>`;
-      } else {
-        u.pictos.forEach((pid) => {
-          const item = PICTO_CATALOG.find((p) => p.id === pid);
-          if (!item) return;
-          const span = document.createElement("span");
-          span.className = "picto-chip";
-          span.innerHTML = `<span>${item.icon}</span><span>${item.label}</span>`;
-          badgesEl.appendChild(span);
-        });
+      state.proAccount = {
+        id: state.proAccount ? state.proAccount.id : "PRO-" + Math.floor(1000 + Math.random() * 9000),
+        nom,
+        metier
+      };
+      saveState();
+      render();
+    }
+
+    function attachCurrentToPro() {
+      if (!state.proAccount) {
+        alert("Enregistrez d'abord votre compte Professionnel.");
+        return;
       }
+      const u = getActiveUser();
+      if (!u.pros.some((p) => p.proId === state.proAccount.id)) {
+        u.pros.unshift({
+          proId: state.proAccount.id,
+          nom: state.proAccount.nom,
+          role: state.proAccount.metier,
+          mission: "Rattachement territorial",
+          note: ""
+        });
+        saveState();
+        render();
+      }
+    }
 
-      const url = buildCriteriaUrl(u);
-      document.getElementById("my-qr-url").textContent = url;
-      const qrBox = document.getElementById("my-qrcode-box");
+    function handleMissionSubmit(e) {
+      e.preventDefault();
+      if (!state.proAccount) {
+        alert("Enregistrez d'abord votre compte Professionnel.");
+        return;
+      }
+      const mission = document.getElementById("m-mission").value.trim();
+      const note = document.getElementById("m-note").value.trim();
+      if (!mission) return;
+
+      const u = getActiveUser();
+      u.pros.unshift({
+        proId: state.proAccount.id,
+        nom: state.proAccount.nom,
+        role: state.proAccount.metier,
+        mission,
+        note
+      });
+      saveState();
+      e.target.reset();
+      render();
+    }
+
+    function toggleAlert(alertId) {
+      const u = getActiveUser();
+      const item = u.alerts.find((a) => a.id === alertId);
+      if (item) {
+        item.statut = item.statut === "Ouverte" ? "Clôturée" : "Ouverte";
+        saveState();
+        render();
+      }
+    }
+
+    function renderPictos(containerId, pictos) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = "";
+      if (!pictos.length) {
+        el.innerHTML = `<span class="muted">Aucun repère visuel sélectionné.</span>`;
+        return;
+      }
+      pictos.forEach((pid) => {
+        const item = PICTO_CATALOG.find((p) => p.id === pid);
+        if (!item) return;
+        const chip = document.createElement("span");
+        chip.className = "picto-chip";
+        chip.innerHTML = `<span>${item.icon}</span><span>${item.label}</span>`;
+        el.appendChild(chip);
+      });
+    }
+
+    function render() {
+      ["accueil", "tiers", "usager", "pro"].forEach((v) => {
+        document.getElementById("view-" + v).classList.toggle("hidden", state.view !== v);
+        document.getElementById("nav-" + v).classList.toggle("active", state.view === v);
+      });
+
+      const u = getActiveUser();
+      const isEcole = u.profil === "ecole";
+
+      document.getElementById("t-user-code").textContent = u.id;
+
+      document.getElementById("u-card-id").textContent = u.id;
+      document.getElementById("u-card-profil").textContent = isEcole ? "Enfant, Étudiant / Aidant" : "Adulte / Aidant";
+      document.getElementById("u-card-repere").textContent = u.repere;
+      document.getElementById("u-card-lieu").textContent = u.lieu;
+      document.getElementById("u-card-confort").textContent = u.confort;
+      renderPictos("u-card-pictos", u.pictos);
+
+      const url = `${BASE_URL}?usager=${encodeURIComponent(u.id)}&tiers=1`;
+      document.getElementById("u-qr-url").textContent = url;
+      const qrBox = document.getElementById("u-qr-box");
       qrBox.innerHTML = "";
       if (typeof QRCode !== "undefined") {
         new QRCode(qrBox, {
           text: url,
-          width: 158,
-          height: 158,
-          colorDark: u.profil === "ecole" ? "#0D7377" : "#0F2C59",
+          width: 150,
+          height: 150,
+          colorDark: isEcole ? "#0D7377" : "#0F2C59",
           colorLight: "#FFFFFF",
           correctLevel: QRCode.CorrectLevel.M
         });
       }
-    }
 
-    function handleProLogin(e) {
-      e.preventDefault();
-      const nom = document.getElementById("pro-acc-nom").value.trim();
-      const role = document.getElementById("pro-acc-role").value.trim();
-      if (!nom || !role) return;
+      const bannerEl = document.getElementById("pro-active-banner");
+      const myListEl = document.getElementById("pro-my-users-list");
+      const myCountEl = document.getElementById("pro-my-users-count");
+      myListEl.innerHTML = "";
 
-      data.proAccount = {
-        id: data.proAccount ? data.proAccount.id : "PRO-" + Math.floor(1000 + Math.random() * 9000),
-        nom,
-        role
-      };
-      saveData();
-      renderProSpace();
-    }
+      if (!state.proAccount) {
+        bannerEl.textContent = "Aucun compte Pro actif.";
+        myCountEl.textContent = "0";
+        myListEl.innerHTML = `<p class="muted">Inscrivez votre compte Pro pour voir vos usagers rattachés.</p>`;
+      } else {
+        bannerEl.textContent = `Compte actif : ${state.proAccount.nom} (${state.proAccount.metier})`;
+        const mine = state.users.filter((item) => item.pros.some((p) => p.proId === state.proAccount.id));
+        myCountEl.textContent = String(mine.length);
+        mine.forEach((item) => {
+          const div = document.createElement("div");
+          div.style.cssText = "background:#FFFFFF;border:1px solid #E2E8F0;border-radius:10px;padding:8px 10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;";
+          div.innerHTML = `<div><strong>${item.repere}</strong> <span class="pill pill-info">${item.id}</span></div><button type="button" class="btn btn-outline" style="padding:4px 8px;font-size:0.78rem;" onclick="state.activeUserId='${item.id}';saveState();render();">Ouvrir</button>`;
+          myListEl.appendChild(div);
+        });
+      }
 
-    function attachActiveUserToPro() {
-      if (!data.proAccount) return;
-      const u = getActiveUser();
-      if (!u.attachedProIds.includes(data.proAccount.id)) {
-        u.attachedProIds.push(data.proAccount.id);
-        saveData();
-        renderProSpace();
+      document.getElementById("pw-repere").textContent = u.repere;
+      document.getElementById("pw-code").textContent = u.id;
+      document.getElementById("pw-context").textContent = `${isEcole ? "Enfant, Étudiant / Aidant" : "Adulte / Aidant"} • ${u.lieu}`;
+      renderPictos("pw-pictos", u.pictos);
+
+      const alertsEl = document.getElementById("pw-alerts-list");
+      alertsEl.innerHTML = "";
+      if (!u.alerts.length) {
+        alertsEl.innerHTML = `<p class="muted">Aucune alerte pour cet usager.</p>`;
+      } else {
+        u.alerts.forEach((a) => {
+          const pillCls = a.niveau === "Prioritaire" ? "pill-danger" : "pill-warn";
+          const div = document.createElement("div");
+          div.style.cssText = "background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:9px 12px;margin-bottom:8px;";
+          div.innerHTML = `
+            <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <strong>${a.domaine}</strong>
+              <div><span class="pill ${pillCls}">${a.niveau}</span> <span class="pill pill-ok">${a.statut}</span></div>
+            </div>
+            <p style="margin:5px 0 6px;font-size:0.85rem;">${a.motif}</p>
+            <button type="button" class="btn btn-outline" style="padding:3px 8px;font-size:0.75rem;" onclick="toggleAlert('${a.id}')">${a.statut === "Ouverte" ? "Clôturer" : "Réouvrir"}</button>
+          `;
+          alertsEl.appendChild(div);
+        });
       }
     }
 
-    function renderProSpace() {
-      const listEl = document.getElementById("pro-attached-list");
-      const countEl = document.getElementById("pro-attached-count");
-      listEl.innerHTML = "";
-
-      if (!data.proAccount) {
-        countEl.textContent = "0";
-        listEl.innerHTML = `<p class="muted">Activez votre compte Pro à gauche pour consulter uniquement vos usagers rattachés.</p>`;
-        return;
-      }
-
-      const mine = data.users.filter((u) => u.attachedProIds.includes(data.proAccount.id));
-      countEl.textContent = String(mine.length);
-
-      const u = getActiveUser();
-      const alreadyMine = u.attachedProIds.includes(data.proAccount.id);
-
-      const quickBox = document.createElement("div");
-      quickBox.style.cssText = "padding:10px;border:1px dashed var(--teal);border-radius:10px;background:#F8FAFC;margin-bottom:10px;";
-      quickBox.innerHTML = `
-        <div style="font-size:0.84rem;margin-bottom:6px;">
-          Usager scanné / actif : <strong>${u.repere}</strong> (${u.id})
-        </div>
-        <button type="button" class="btn btn-teal" style="padding:5px 10px;font-size:0.78rem;" ${alreadyMine ? "disabled" : ""} onclick="attachActiveUserToPro()">
-          ${alreadyMine ? "Déjà rattaché à mon compte" : "Rattacher cet usager à mon compte Pro"}
-        </button>
-      `;
-      listEl.appendChild(quickBox);
-
-      if (!mine.length) {
-        const p = document.createElement("p");
-        p.className = "muted";
-        p.textContent = "Aucun usager rattaché à votre compte pour le moment.";
-        listEl.appendChild(p);
-        return;
-      }
-
-      mine.forEach((item) => {
-        const div = document.createElement("div");
-        div.style.cssText = "border:1px solid #E2E8F0;border-radius:10px;padding:10px;margin-bottom:8px;background:#F8FAFC;";
-        div.innerHTML = `
-          <strong>${item.repere}</strong> <span class="pill pill-info">${item.id}</span>
-          <div class="muted">${item.lieu} • ${item.profil === "ecole" ? "École / Périscolaire" : "Adulte / Aidant"}</div>
-        `;
-        listEl.appendChild(div);
-      });
-    }
-
-    function initFromUrl() {
+    function initFromQuery() {
       const params = new URLSearchParams(window.location.search);
       const qUsager = params.get("usager");
-      const qProfil = params.get("profil");
-      const qCriteres = params.get("criteres");
-
+      const qTiers = params.get("tiers");
       if (qUsager) {
-        const found = data.users.find((u) => u.id === qUsager);
-        if (found) {
-          data.activeUserId = found.id;
-        } else if (qUsager.startsWith("MBA-")) {
-          const created = {
-            id: qUsager,
-            profil: qProfil === "ecole" ? "ecole" : "adulte",
-            repere: "Usager " + qUsager,
-            lieu: "Gers",
-            confort: "Fiche ouverte via QR code.",
-            pictos: qCriteres && qCriteres !== "aucun" ? qCriteres.split(",") : [],
-            attachedProIds: []
-          };
-          data.users.push(created);
-          data.activeUserId = created.id;
-        }
-        switchUserTab("ma-fiche");
+        const found = state.users.find((u) => u.id === qUsager);
+        if (found) state.activeUserId = found.id;
+        if (qTiers === "1") state.view = "tiers";
       }
     }
 
-    initFromUrl();
-    renderSignupPictos();
-    renderMyCard();
-    renderProSpace();
+    initFromQuery();
+    renderDraftPictos();
+    render();
   </script>
 </body>
 </html>
