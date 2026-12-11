@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ma Boussole Autonomie — Coordination de proximité</title>
+  <title>Ma Boussole Autonomie — 3 Piliers & Coordination</title>
   <style>
     :root {
       --navy: #0F2C59;
@@ -56,24 +56,19 @@
       cursor: pointer;
     }
 
-    .top-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .top-nav { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .btn {
       border: 1px solid transparent;
       border-radius: 9px;
-      padding: 8px 14px;
-      font-size: 0.86rem;
+      padding: 8px 13px;
+      font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
       user-select: none;
-      -webkit-user-select: none;
     }
 
     .btn-primary { background: var(--navy); color: #FFFFFF; }
@@ -90,24 +85,38 @@
       padding: 6px 11px;
       font-size: 0.8rem;
     }
-    .btn-top.active {
-      background: #FFFFFF;
-      color: var(--navy);
-    }
+    .btn-top.active { background: #FFFFFF; color: var(--navy); }
 
     .container {
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 0 auto;
       padding: 20px 16px 48px;
     }
 
-    /* Bloc Urgence + Appui long 3 secondes */
+    .pillars-banner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .pillar-tag {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--teal);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+    }
+
+    .pillar-tag strong { color: var(--navy); display: block; margin-bottom: 2px; }
+
     .emergency-box {
       background: var(--danger-bg);
       border: 1px solid #FECACA;
       border-left: 6px solid var(--danger);
       border-radius: 14px;
-      padding: 15px 16px;
+      padding: 14px 16px;
       margin-bottom: 18px;
     }
 
@@ -153,11 +162,9 @@
       background: #FFF5F5;
       color: var(--danger);
       font-weight: 800;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       cursor: pointer;
       touch-action: none;
-      user-select: none;
-      -webkit-user-select: none;
       text-align: center;
     }
 
@@ -168,17 +175,13 @@
       bottom: 0;
       width: 0%;
       background: rgba(185, 28, 28, 0.22);
-      transition: none;
       pointer-events: none;
     }
 
-    .longpress-label {
-      position: relative;
-      z-index: 2;
-    }
+    .longpress-label { position: relative; z-index: 2; }
 
     .secours-panel {
-      margin-top: 12px;
+      margin-top: 10px;
       padding: 12px;
       border-radius: 10px;
       background: #FFFFFF;
@@ -192,8 +195,8 @@
       color: #FFFFFF;
       text-decoration: none;
       font-weight: 800;
-      font-size: 0.9rem;
-      padding: 9px 14px;
+      font-size: 0.88rem;
+      padding: 8px 13px;
       border-radius: 10px;
     }
 
@@ -203,47 +206,33 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 20px;
+      padding: 18px;
       margin-bottom: 18px;
       box-shadow: 0 1px 3px rgba(15, 44, 89, 0.05);
     }
 
-    .hero {
-      background: linear-gradient(135deg, #0F2C59 0%, #0D7377 100%);
-      color: #FFFFFF;
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 18px;
-    }
-
-    .hero h1 { margin: 0 0 8px; font-size: 1.45rem; }
-    .hero p { margin: 0 0 16px; color: rgba(255, 255, 255, 0.92); max-width: 780px; }
-
-    .split-entry {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
-    .entry-box {
-      background: #F8FAFC;
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
+    .card-header {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
       justify-content: space-between;
-      gap: 12px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
-    .entry-box.user-box { border-color: var(--navy); }
-    .entry-box.pro-box { border-color: var(--teal); }
-    .entry-box.tiers-box { border-color: var(--warn); }
+    .card-title { margin: 0; font-size: 1.08rem; color: var(--navy); }
+    .muted { color: var(--muted); font-size: 0.86rem; }
 
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
     }
 
     label {
@@ -265,48 +254,46 @@
       margin-bottom: 11px;
     }
 
-    textarea { min-height: 66px; resize: vertical; }
+    textarea { min-height: 64px; resize: vertical; }
 
-    .muted { color: var(--muted); font-size: 0.88rem; }
-
-    .picto-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-
-    .picto-chip {
-      display: inline-flex;
+    .aidant-card {
+      display: flex;
+      gap: 14px;
       align-items: center;
-      gap: 6px;
-      background: var(--teal-light);
-      border: 1px solid var(--teal);
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 0.8rem;
-      font-weight: 600;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .memo-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .memo-box h4 {
+      margin: 0 0 8px;
+      font-size: 0.95rem;
       color: var(--navy);
     }
 
-    .picto-selector {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      gap: 8px;
-      margin-bottom: 12px;
+    .memo-box ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.86rem;
     }
 
-    .picto-toggle {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 10px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      background: #F8FAFC;
-      font-size: 0.82rem;
-      cursor: pointer;
-      text-align: left;
-    }
-
-    .picto-toggle.active {
-      border-color: var(--teal);
+    .reflex-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
       background: var(--teal-light);
+      border-left: 4px solid var(--teal);
+      color: var(--navy);
+      font-size: 0.88rem;
       font-weight: 600;
     }
 
@@ -344,23 +331,39 @@
       <span>Ma Boussole Autonomie</span>
     </div>
 
-    <nav class="top-nav" aria-label="Espaces principaux">
-      <button type="button" class="btn btn-top active" id="nav-accueil" onclick="goView('accueil')">Accueil Territoire</button>
-      <button type="button" class="btn btn-top" id="nav-tiers" onclick="goView('tiers')">Alerte Proximité / Tiers</button>
-      <button type="button" class="btn btn-top" id="nav-usager" onclick="goView('usager')">Espace Usager</button>
-      <button type="button" class="btn btn-top" id="nav-pro" onclick="goView('pro')">Espace Pro</button>
+    <nav class="top-nav">
+      <button type="button" class="btn btn-top active" id="nav-accueil" onclick="goView('accueil')">Accueil & 3 Piliers</button>
+      <button type="button" class="btn btn-top" id="nav-usager" onclick="goView('usager')">Usager & Aidant</button>
+      <button type="button" class="btn btn-top" id="nav-pro" onclick="goView('pro')">Pro & Rattachement</button>
+      <button type="button" class="btn btn-top" id="nav-memo" onclick="goView('memo')">Mémo Signaux</button>
     </nav>
   </header>
 
   <main class="container">
-    <!-- Bandeau Urgence + Appui long 3 secondes -->
+    <!-- Les 3 piliers éthiques -->
+    <div class="pillars-banner">
+      <div class="pillar-tag">
+        <strong>Pilier 1 — Éthique</strong>
+        <span>Bienveillance, respect du choix et de l'accord de la personne, zéro flicage.</span>
+      </div>
+      <div class="pillar-tag">
+        <strong>Pilier 2 — Non-médicale</strong>
+        <span>Aucun diagnostic, aucun traitement, aucun acte médical ni donnée de santé sensible.</span>
+      </div>
+      <div class="pillar-tag">
+        <strong>Pilier 3 — Non-intrusive</strong>
+        <span>Aucun horodatage de pointage des passages : uniquement la coordination utile.</span>
+      </div>
+    </div>
+
+    <!-- Pilier 2 : Alerte Secours & Proximité (Passerelle Urgence) -->
     <div class="emergency-box">
       <div class="emergency-top">
         <div class="emergency-left">
           <span class="badge-3s">3's</span>
           <div>
-            <strong style="color:#991B1B;font-size:1rem;display:block;">Appel d'urgence avec appui long de 3 secondes</strong>
-            <span style="color:#7F1D1D;font-size:0.84rem;">Maintenez le bouton ci-dessous 3 secondes au toucher ou à la souris pour déclencher l'Alerte Secours.</span>
+            <strong style="color:#991B1B;font-size:1rem;display:block;">2. Alerte Secours & Proximité (Passerelle Urgence)</strong>
+            <span style="color:#7F1D1D;font-size:0.84rem;">Appui long de 3 secondes pour l'Alerte Secours ou signalement simple (chute sans transport, téléalarme non portée, porte close).</span>
           </div>
         </div>
       </div>
@@ -379,9 +382,9 @@
           <span class="longpress-label" id="longpress-label">Maintenir 3 secondes pour déclencher l'Alerte Secours (0%)</span>
         </button>
 
-        <div class="secours-panel hidden" id="secours-triggered-panel">
-          <strong style="color:var(--danger);font-size:0.95rem;">Alerte Secours déclenchée — Numéros d'urgence & cercle de coordination</strong>
-          <p id="secours-coord-status" style="margin:6px 0 8px;font-size:0.86rem;color:var(--text);"></p>
+        <div class="secours-panel hidden" id="secours-panel">
+          <strong style="color:var(--danger);">Alerte Secours déclenchée — Cercle de coordination prévenu</strong>
+          <p id="secours-msg" style="margin:6px 0 8px;font-size:0.85rem;"></p>
           <div class="emergency-links">
             <a class="tel-pill" href="tel:15">15 SAMU</a>
             <a class="tel-pill" href="tel:18">18 Pompiers</a>
@@ -391,248 +394,246 @@
       </div>
     </div>
 
-    <!-- 1. PAGE WEB TERRITOIRE (PORTAIL FLYERS / BROCHURES / AFFICHES) -->
+    <!-- VUE 1 : ACCUEIL + PILIER 1 ("QUI EST AUTOUR DE MOI ?") -->
     <section id="view-accueil">
-      <div class="hero">
-        <h1>Ma Boussole Autonomie — Coordination de proximité</h1>
-        <p>
-          Dispositif territorial au service de l'autonomie au domicile, en déplacement et en milieu scolaire/périscolaire.
-          <strong>Zéro donnée médicale</strong>, aucun pointage ni flicage : un système de bienveillance reliant l'usager, ses proches, les professionnels et les acteurs de proximité.
-        </p>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;">
-          <button type="button" class="btn btn-outline" onclick="goView('tiers')">Signaler un fait de proximité (Tiers)</button>
-          <button type="button" class="btn btn-outline" onclick="goView('usager')">Espace Usager / Aidant</button>
-          <button type="button" class="btn btn-teal" style="border-color:#5EEAD4;" onclick="goView('pro')">Espace Professionnel</button>
-        </div>
-      </div>
-
-      <div class="split-entry">
-        <div class="entry-box tiers-box">
-          <div>
-            <span class="pill pill-warn">Voisin • Maire • Pompier • Tiers</span>
-            <h2 style="margin:8px 0 6px;font-size:1.08rem;color:var(--navy);">Alerte de proximité (non-proche / non-pro)</h2>
-            <p class="muted" style="margin:0;">
-              Vous avez scanné un QR code sur le terrain : signalez simplement un constat (chute sans hospitalisation, porte fermée, inquiétude...) ou déclenchez l'appel d'urgence en 3 secondes.
-            </p>
-          </div>
-          <button type="button" class="btn btn-primary" onclick="goView('tiers')">Faire un signalement de proximité</button>
-        </div>
-
-        <div class="entry-box user-box">
-          <div>
-            <span class="pill pill-info">Usager / Aidant</span>
-            <h2 style="margin:8px 0 6px;font-size:1.08rem;color:var(--navy);">Espace Usager / Aidant</h2>
-            <p class="muted" style="margin:0;">
-              Inscrivez-vous, choisissez votre profil (<strong>Adulte / Aidant</strong> ou <strong>Enfant, Étudiant / Aidant</strong>), sélectionnez vos repères visuels et obtenez votre QR code.
-            </p>
-          </div>
-          <button type="button" class="btn btn-primary" onclick="goView('usager')">Ouvrir l'Espace Usager</button>
-        </div>
-
-        <div class="entry-box pro-box">
-          <div>
-            <span class="pill pill-ok">Professionnel du territoire</span>
-            <h2 style="margin:8px 0 6px;font-size:1.08rem;color:var(--navy);">Espace Professionnel</h2>
-            <p class="muted" style="margin:0;">
-              Créez votre compte Pro, retrouvez vos usagers rattachés, déclarez votre mission et suivez les alertes de proximité (esprit ICOPE).
-            </p>
-          </div>
-          <button type="button" class="btn btn-teal" onclick="goView('pro')">Ouvrir l'Espace Pro</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. PARCOURS TIERS DE PROXIMITÉ (POMPIER, MAIRE, VOISIN, ETC.) -->
-    <section id="view-tiers" class="hidden">
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <div class="card-header">
           <div>
-            <h2 style="margin:0;font-size:1.15rem;color:var(--navy);">Signalement de proximité — Usager <span id="t-user-code">MBA-7K9M2P</span></h2>
-            <p class="muted" style="margin:3px 0 0;">Vous n'êtes ni proche ni professionnel : signalez un fait observable (zéro donnée médicale) pour alerter le cercle de coordination.</p>
+            <h2 class="card-title">1. « Qui est autour de moi ? » — Coordination pure</h2>
+            <p class="muted" style="margin:3px 0 0;">Uniquement qui appeler pour se coordonner et le statut (Actif, En pause, Arrêté). Aucun diagnostic, aucun traitement, aucun horodatage de pointage.</p>
           </div>
-          <button type="button" class="btn btn-outline" onclick="goView('accueil')">Accueil Territoire</button>
+          <div>
+            <label for="select-active-user-home" style="display:inline;margin-right:6px;">Usager :</label>
+            <select id="select-active-user-home" style="width:auto;display:inline-block;margin:0;" onchange="changeActiveUser(this.value)"></select>
+          </div>
         </div>
 
-        <form id="form-tiers-alert" onsubmit="handleTiersSubmit(event)">
+        <!-- Visuel de l'aidant & du binôme -->
+        <div class="aidant-card">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true" style="flex-shrink:0;">
+            <circle cx="32" cy="32" r="30" fill="#E6F4F1" stroke="#0D7377" stroke-width="2"/>
+            <circle cx="24" cy="24" r="7" fill="#0F2C59"/>
+            <path d="M12 46c0-6.5 5.4-11 12-11s12 4.5 12 11" fill="#0F2C59"/>
+            <circle cx="42" cy="26" r="6" fill="#0D7377"/>
+            <path d="M33 46c0-5.5 4.2-9.5 9-9.5s9 4 9 9.5" fill="#0D7377"/>
+          </svg>
+          <div>
+            <strong style="color:var(--navy);font-size:0.95rem;" id="aidant-visual-title">Repère Aidant & Cercle de proximité</strong>
+            <div class="muted" id="aidant-visual-desc">Soutien du conjoint, de l'enfant aidant ou du proche référent — sans pointage ni intrusion.</div>
+          </div>
+        </div>
+
+        <div id="around-me-list"></div>
+      </div>
+
+      <!-- Signalement de proximité (pompier, maire, voisin...) -->
+      <div class="card">
+        <h2 class="card-title" style="margin-bottom:8px;">Signalement de proximité (chute sans transport, téléalarme non portée, porte close)</h2>
+        <p class="muted" style="margin:0 0 12px;">Pour un intervenant exceptionnel (pompiers, gendarmerie, mairie, voisin) afin de prévenir le cercle de coordination.</p>
+        <form id="form-prox-alert" onsubmit="handleProxAlert(event)">
           <div class="grid-2">
             <div>
-              <label for="t-role">Votre qualité sur le terrain *</label>
-              <select id="t-role">
-                <option value="Voisin / Riverain">Voisin / Riverain</option>
-                <option value="Maire / Élu local">Maire / Élu local</option>
-                <option value="Sapeur-pompier">Sapeur-pompier</option>
-                <option value="Autre tiers de proximité">Autre tiers de proximité</option>
+              <label for="prox-motif">Motif exceptionnel *</label>
+              <select id="prox-motif">
+                <option value="Chute sans transport">Chute sans transport</option>
+                <option value="Téléalarme non portée">Téléalarme non portée</option>
+                <option value="Porte close">Porte close</option>
+                <option value="Autre signal de proximité">Autre signal de proximité</option>
               </select>
 
-              <label for="t-motif">Situation constatée *</label>
-              <select id="t-motif">
-                <option value="Chute sans hospitalisation">Chute sans hospitalisation</option>
-                <option value="Porte fermée / impossible d'entrer">Porte fermée / impossible d'entrer</option>
-                <option value="Inquiétude / absence de réponse">Inquiétude / absence de réponse</option>
-                <option value="Autre repère de proximité">Autre repère de proximité</option>
-              </select>
+              <label for="prox-auteur">Qui signale (ex. Voisin, Maire, Pompier) *</label>
+              <input id="prox-auteur" type="text" required placeholder="Ex. Maire / Élu de permanence ou Voisin" />
             </div>
-
             <div>
-              <label for="t-detail">Précision utile et bienveillante (zéro donnée médicale) *</label>
-              <textarea id="t-detail" required placeholder="Ex. Personne assise au sol mais consciente, pas de blessure apparente, aide demandée pour se relever."></textarea>
-
+              <label for="prox-detail">Précision factuelle (zéro donnée médicale) *</label>
+              <textarea id="prox-detail" required placeholder="Ex. Porte close ce matin, pas de réponse à l'appel, cercle de coordination à prévenir."></textarea>
               <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
-                Envoyer l'alerte au cercle de coordination
+                Prévenir le cercle de coordination
               </button>
             </div>
           </div>
         </form>
-
-        <div id="tiers-feedback" class="hidden" style="margin-top:14px;padding:12px;border-radius:10px;background:var(--ok-bg);border:1px solid #A7F3D0;color:var(--ok);font-weight:700;"></div>
+        <div id="prox-confirmation" class="hidden" style="margin-top:10px;padding:10px;border-radius:8px;background:var(--ok-bg);color:var(--ok);font-weight:700;"></div>
       </div>
     </section>
 
-    <!-- 3. ESPACE USAGER / AIDANT -->
+    <!-- VUE 2 : INSCRIPTION USAGER & AIDANT + QR CODE -->
     <section id="view-usager" class="hidden">
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <div class="card-header">
           <div>
-            <h2 style="margin:0;font-size:1.15rem;color:var(--navy);">Espace Usager / Aidant — Inscription & QR Code</h2>
-            <p class="muted" style="margin:3px 0 0;">Vue centrée sur votre profil et vos critères choisis (zéro donnée médicale).</p>
+            <h2 class="card-title">Inscription Usager & Aidant</h2>
+            <p class="muted" style="margin:3px 0 0;">Crée un identifiant neutre (<code>MBA-...</code>), renseigne l'aidant/personne de confiance et génère le QR code.</p>
           </div>
-          <button type="button" class="btn btn-outline" onclick="goView('accueil')">Accueil Territoire</button>
         </div>
 
-        <form id="form-usager" onsubmit="handleUsagerSignup(event)">
+        <form id="form-create-user" onsubmit="handleCreateUser(event)">
           <div class="grid-2">
             <div>
-              <label for="us-profil">Profil *</label>
-              <select id="us-profil">
+              <label for="new-u-repere">Repère de l'usager *</label>
+              <input id="new-u-repere" type="text" required placeholder="Ex. Marcel P." />
+
+              <label for="new-u-aidant">Aidant / Personne de confiance & contact</label>
+              <input id="new-u-aidant" type="text" placeholder="Ex. Claire P. (fille aidante) — 06..." />
+
+              <label for="new-u-lieu">Territoire / Commune</label>
+              <input id="new-u-lieu" type="text" placeholder="Ex. Gers — Aubiet" />
+            </div>
+            <div>
+              <label for="new-u-profil">Profil</label>
+              <select id="new-u-profil">
                 <option value="adulte">Adulte / Aidant (Domicile / Autonomie)</option>
                 <option value="ecole">Enfant, Étudiant / Aidant (École / Périscolaire)</option>
               </select>
 
-              <label for="us-repere">Repère d'appel neutre *</label>
-              <input id="us-repere" type="text" required placeholder="Ex. Jeanne D. ou Léo B." />
+              <label for="new-u-qr-box">QR code de l'usager sélectionné</label>
+              <div id="user-qr-preview" style="display:flex;align-items:center;gap:14px;padding:10px;border:1px dashed var(--teal);border-radius:10px;background:#F8FAFC;margin-bottom:11px;">
+                <div id="qrcode-canvas"></div>
+                <div>
+                  <strong id="qr-preview-id" style="color:var(--teal);">MBA-7K9M2P</strong>
+                  <div class="muted" id="qr-preview-url" style="font-size:0.75rem;word-break:break-all;"></div>
+                </div>
+              </div>
 
-              <label for="us-lieu">Lieu / Contexte</label>
-              <input id="us-lieu" type="text" placeholder="Ex. Gers — Aubiet ou École élémentaire" />
-
-              <label for="us-repere-confort">Repère utile au quotidien</label>
-              <textarea id="us-repere-confort" placeholder="Ex. Frapper et se présenter calmement."></textarea>
-            </div>
-
-            <div>
-              <label>Critères & repères visuels associés à votre QR code :</label>
-              <div class="picto-selector" id="usager-picto-grid"></div>
+              <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+                Créer l'usager & générer son QR code
+              </button>
             </div>
           </div>
-
-          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
-            Valider mon inscription & générer mon QR code
-          </button>
         </form>
       </div>
+    </section>
 
+    <!-- VUE 3 : CRÉATION PRO + RATTACHEMENT FONCTIONNEL À L'USAGER -->
+    <section id="view-pro" class="hidden">
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-          <h3 style="margin:0;font-size:1.05rem;color:var(--navy);">Ma Fiche Usager & Mon QR Code</h3>
-          <span class="pill pill-ok" id="u-card-id">MBA-7K9M2P</span>
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Professionnel & Rattachement à l'usager</h2>
+            <p class="muted" style="margin:3px 0 0;">Créez un professionnel ou choisissez-en un, sélectionnez l'usager, puis rattachez-le avec sa mission et son statut.</p>
+          </div>
         </div>
 
         <div class="grid-2">
-          <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:12px;padding:14px;">
-            <div class="muted">Profil</div>
-            <div style="font-weight:800;color:var(--navy);margin-bottom:8px;" id="u-card-profil">Adulte / Aidant</div>
+          <!-- Créer un professionnel -->
+          <form id="form-create-pro" onsubmit="handleCreatePro(event)" style="background:#F8FAFC;border:1px solid var(--border);border-radius:12px;padding:14px;">
+            <h3 class="card-title" style="font-size:0.96rem;margin-bottom:8px;">1. Créer / Ajouter un professionnel</h3>
+            <label for="pro-input-nom">Nom / Repère *</label>
+            <input id="pro-input-nom" type="text" required placeholder="Ex. Julie D." />
 
-            <div class="muted">Repère & contexte</div>
-            <div style="font-weight:700;margin-bottom:8px;"><span id="u-card-repere">Jeanne D.</span> — <span id="u-card-lieu">Gers — Aubiet</span></div>
+            <label for="pro-input-type">Intervenant / Dispositif *</label>
+            <select id="pro-input-type">
+              <option value="IDEL">IDEL (Infirmier(ère))</option>
+              <option value="Aide à domicile">Aide à domicile (SAAD)</option>
+              <option value="Portage de repas">Portage de repas</option>
+              <option value="CCAS">CCAS</option>
+              <option value="DAC 32">DAC 32</option>
+              <option value="Personne de confiance">Personne de confiance / Aidant</option>
+              <option value="Autre intervenant">Autre intervenant</option>
+            </select>
 
-            <div class="muted">Repère quotidien</div>
-            <p style="margin:4px 0 10px;font-size:0.88rem;" id="u-card-confort">Frapper et se présenter calmement.</p>
+            <label for="pro-input-tel">Téléphone / Contact coordination</label>
+            <input id="pro-input-tel" type="text" placeholder="Ex. 05 62 XX XX XX" />
 
-            <div class="muted">Critères sélectionnés :</div>
-            <div class="picto-row" id="u-card-pictos"></div>
-          </div>
+            <button type="submit" class="btn btn-teal" style="width:100%;justify-content:center;">
+              Ajouter ce professionnel
+            </button>
+          </form>
 
-          <div style="border:1px dashed var(--teal);border-radius:12px;padding:14px;background:#F8FAFC;text-align:center;">
-            <div class="muted">QR code lié à vos critères :</div>
-            <div id="u-qr-box" style="display:flex;justify-content:center;min-height:156px;align-items:center;margin:8px 0;"></div>
-            <div id="u-qr-url" style="font-size:0.74rem;color:var(--muted);background:#FFFFFF;padding:6px 8px;border-radius:8px;border:1px solid #E2E8F0;word-break:break-all;"></div>
-          </div>
+          <!-- Rattacher le professionnel à l'usager -->
+          <form id="form-attach-pro" onsubmit="handleAttachPro(event)" style="background:#F8FAFC;border:1px solid var(--border);border-radius:12px;padding:14px;">
+            <h3 class="card-title" style="font-size:0.96rem;margin-bottom:8px;">2. Rattacher un professionnel à un usager</h3>
+
+            <label for="attach-user-select">Usager cible *</label>
+            <select id="attach-user-select"></select>
+
+            <label for="attach-pro-select">Professionnel à rattacher *</label>
+            <select id="attach-pro-select"></select>
+
+            <label for="attach-statut">Statut de coordination *</label>
+            <select id="attach-statut">
+              <option value="Actif">Actif</option>
+              <option value="En pause">En pause</option>
+              <option value="Arrêté">Arrêté</option>
+            </select>
+
+            <label for="attach-role-coord">Repère de coordination (qui appeler / rôle)</label>
+            <input id="attach-role-coord" type="text" placeholder="Ex. Coordination passages matin & relais" />
+
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+              Rattacher ce professionnel à cet usager
+            </button>
+            <div id="attach-feedback" class="hidden" style="margin-top:8px;color:var(--ok);font-weight:700;font-size:0.85rem;"></div>
+          </form>
         </div>
       </div>
     </section>
 
-    <!-- 4. ESPACE PROFESSIONNEL -->
-    <section id="view-pro" class="hidden">
+    <!-- VUE 4 : PILIER 3 — LISTE MÉMO : "LES SIGNAUX QUI DOIVENT M'INTERPELLER" -->
+    <section id="view-memo" class="hidden">
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <div class="card-header">
           <div>
-            <h2 style="margin:0;font-size:1.15rem;color:var(--navy);">Espace Professionnel — Usagers rattachés & Alertes</h2>
-            <p class="muted" style="margin:3px 0 0;">Retrouvez vos usagers rattachés, déclarez votre mission et suivez les alertes (y compris celles émises par un tiers).</p>
+            <h2 class="card-title">3. Liste Mémo : « Les signaux qui doivent m'interpeller » (Aide à la vigilance)</h2>
+            <p class="muted" style="margin:3px 0 0;">Repère visuel intégré pour chaque intervenant de proximité afin de repérer une bascule et agir avec bienveillance.</p>
           </div>
-          <button type="button" class="btn btn-outline" onclick="goView('accueil')">Accueil Territoire</button>
         </div>
 
-        <div class="grid-2">
-          <form id="form-pro-register" onsubmit="handleProRegister(event)" style="background:#F8FAFC;border:1px solid var(--border);border-radius:12px;padding:14px;">
-            <h3 style="margin:0 0 10px;font-size:0.98rem;color:var(--navy);">1. Inscription / Compte Professionnel</h3>
-            <label for="p-nom">Nom / Repère professionnel *</label>
-            <input id="p-nom" type="text" required placeholder="Ex. Camille R." />
-
-            <label for="p-metier">Métier / Rôle territorial *</label>
-            <input id="p-metier" type="text" required placeholder="Ex. IDEL, Aide à domicile, AESH, ALAE..." />
-
-            <button type="submit" class="btn btn-teal" style="width:100%;justify-content:center;">
-              Enregistrer mon compte Pro
-            </button>
-            <div id="pro-active-banner" class="muted" style="margin-top:8px;">Aucun compte Pro actif.</div>
-          </form>
-
-          <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:12px;padding:14px;">
-            <h3 style="margin:0 0 8px;font-size:0.98rem;color:var(--navy);">
-              2. Mes usagers rattachés (<span id="pro-my-users-count">0</span>)
-            </h3>
-            <div id="pro-my-users-list"></div>
+        <!-- Visuel de l'aidant dans le mémo -->
+        <div class="aidant-card">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true" style="flex-shrink:0;">
+            <circle cx="32" cy="32" r="30" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+            <circle cx="24" cy="25" r="7" fill="#0F2C59"/>
+            <path d="M12 47c0-6.5 5.4-11 12-11s12 4.5 12 11" fill="#0F2C59"/>
+            <circle cx="42" cy="25" r="7" fill="#B45309"/>
+            <path d="M32 47c0-6 4.5-10.5 10-10.5s10 4.5 10 10.5" fill="#B45309"/>
+          </svg>
+          <div>
+            <strong style="color:var(--navy);font-size:0.95rem;">Attention portée aussi à l'aidant</strong>
+            <div class="muted">L'aidant (conjoint, enfant, proche) peut lui aussi montrer des signes d'épuisement ou de découragement.</div>
           </div>
         </div>
-      </div>
 
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-          <div>
-            <h3 style="margin:0;font-size:1.08rem;color:var(--navy);">
-              Usager actif : <span id="pw-repere">Jeanne D.</span> <span class="pill pill-info" id="pw-code">MBA-7K9M2P</span>
-            </h3>
-            <div class="muted" id="pw-context">Adulte / Aidant • Gers — Secteur Aubiet</div>
+        <div class="grid-3">
+          <div class="memo-box">
+            <h4>Signaux de vie quotidienne</h4>
+            <ul>
+              <li>Volets fermés tard</li>
+              <li>Courrier qui s'accumule</li>
+              <li>Frigo vide ou aliments périmés</li>
+              <li>Négligence inhabituelle du logement ou de l'hygiène</li>
+            </ul>
           </div>
-          <button type="button" class="btn btn-primary" onclick="attachCurrentToPro()">Rattacher à mon compte Pro</button>
+
+          <div class="memo-box">
+            <h4>Signaux physiques et comportementaux</h4>
+            <ul>
+              <li>Fatigue inhabituelle</li>
+              <li>Difficultés à se lever d'un fauteuil</li>
+              <li>Pertes d'équilibre</li>
+              <li>Confusion récente</li>
+              <li>Repli sur soi / tristesse</li>
+            </ul>
+          </div>
+
+          <div class="memo-box">
+            <h4>Signaux autour de l'aidant</h4>
+            <ul>
+              <li>Épuisement visible du conjoint ou de l'enfant aidant</li>
+              <li>Discours de découragement</li>
+            </ul>
+          </div>
         </div>
 
-        <div class="picto-row" id="pw-pictos" style="margin-bottom:14px;"></div>
-
-        <div class="grid-2">
-          <form id="form-pw-mission" onsubmit="handleMissionSubmit(event)">
-            <h4 style="margin:0 0 8px;font-size:0.95rem;color:var(--navy);">Déclarer sa mission</h4>
-            <label for="m-mission">Mission auprès de l'usager *</label>
-            <input id="m-mission" type="text" required placeholder="Ex. Suivi quotidien, cantine..." />
-
-            <label for="m-note">Repère utile</label>
-            <textarea id="m-note" placeholder="Ex. Repère d'entrée ou d'accompagnement."></textarea>
-
-            <button type="submit" class="btn btn-teal" style="width:100%;justify-content:center;">
-              Enregistrer ma mission
-            </button>
-          </form>
-
-          <div>
-            <h4 style="margin:0 0 8px;font-size:0.95rem;color:var(--navy);">Alertes reçues (Proximité / ICOPE)</h4>
-            <div id="pw-alerts-list"></div>
-          </div>
+        <div class="reflex-box">
+          Action réflexe : « Une situation vous interpelle ? Ne restez pas seul : contactez le médecin traitant, l'infirmier(ère) référent(e) ou le DAC 32 (avec l'accord de la personne). »
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    Ma Boussole Autonomie — Zéro donnée médicale, système de bienveillance — Coordination de proximité.
+    Ma Boussole Autonomie — Éthique, Non-médicale & Non-intrusive • Zéro diagnostic, zéro traitement, zéro horodatage de pointage.
   </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -640,53 +641,40 @@
     const BASE_URL = "https://christelmarq.github.io/ma-boussole-autonomie/";
     const CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
-    const PICTO_CATALOG = [
-      { id: "deambulateur", label: "Déambulateur", icon: "🦯" },
-      { id: "canne", label: "Canne de marche", icon: "🥢" },
-      { id: "fauteuil", label: "Fauteuil roulant", icon: "♿" },
-      { id: "pv_collier", label: "Présence Verte (Collier)", icon: "📿" },
-      { id: "pv_montre", label: "Présence Verte (Montre)", icon: "⌚" },
-      { id: "lunettes", label: "Lunettes de vue", icon: "👓" },
-      { id: "malvoyant", label: "Malvoyant / Basse vision", icon: "👁️" },
-      { id: "auditif", label: "Appareil auditif", icon: "🦻" },
-      { id: "sourd", label: "Sourd / Malentendant", icon: "🤟" },
-      { id: "dentaire_haut", label: "Appareil dentaire Haut", icon: "🦷" },
-      { id: "dentaire_bas", label: "Appareil dentaire Bas", icon: "🦷" },
-      { id: "dentaire_complet", label: "Appareil dentaire Complet", icon: "😁" },
-      { id: "casque_bruit", label: "Casque antibruit", icon: "🎧" },
-      { id: "repere_visuel", label: "Repères visuels", icon: "🧩" }
-    ];
-
     const DEFAULT_STATE = {
       view: "accueil",
       activeUserId: "MBA-7K9M2P",
-      proAccount: null,
+      prosCatalog: [
+        { id: "PRO-1", nom: "Claire M.", type: "IDEL", tel: "05 62 00 01 01" },
+        { id: "PRO-2", nom: "SAAD Gers", type: "Aide à domicile", tel: "05 62 00 02 02" },
+        { id: "PRO-3", nom: "Portage Repas Secteur", type: "Portage de repas", tel: "05 62 00 03 03" },
+        { id: "PRO-4", nom: "CCAS Local", type: "CCAS", tel: "05 62 00 04 04" },
+        { id: "PRO-5", nom: "DAC 32", type: "DAC 32", tel: "05 62 00 05 05" }
+      ],
       users: [
         {
           id: "MBA-7K9M2P",
-          profil: "adulte",
           repere: "Jeanne D.",
-          lieu: "Gers — Secteur Aubiet",
-          confort: "Frapper et se présenter calmement.",
-          pictos: ["deambulateur", "pv_montre", "lunettes", "dentaire_haut"],
-          pros: [
-            { proId: "PRO-INIT", nom: "Claire M.", role: "IDEL", mission: "Suivi quotidien matin", note: "Sonnette à gauche." }
+          aidant: "Paul D. (conjoint aidant) — 06 00 00 00 01",
+          lieu: "Gers — Aubiet",
+          profil: "adulte",
+          network: [
+            { proId: "PRO-1", nom: "Claire M.", type: "IDEL", tel: "05 62 00 01 01", statut: "Actif", coord: "Infirmière référente" },
+            { proId: "PRO-2", nom: "SAAD Gers", type: "Aide à domicile", tel: "05 62 00 02 02", statut: "Actif", coord: "Accompagnement quotidien" },
+            { proId: "PRO-5", nom: "DAC 32", type: "DAC 32", tel: "05 62 00 05 05", statut: "En pause", coord: "Appui coordination territoire" }
           ],
-          alerts: [
-            { id: "AL-1", domaine: "Porte fermée / impossible d'entrer", niveau: "Prioritaire", motif: "Exemple : porte close sans réponse au passage.", statut: "Ouverte", date: "11/12/2026" }
-          ]
+          signals: []
         }
       ]
     };
 
     let state = loadState();
-    let draftPictos = ["lunettes"];
-    let longPressTimer = null;
-    let longPressStart = 0;
+    let lpTimer = null;
+    let lpStart = 0;
 
     function loadState() {
       try {
-        const raw = localStorage.getItem("mba_tiers_v1");
+        const raw = localStorage.getItem("mba_3piliers_v1");
         if (!raw) return structuredClone(DEFAULT_STATE);
         const parsed = JSON.parse(raw);
         if (!parsed.users || !parsed.users.length) return structuredClone(DEFAULT_STATE);
@@ -697,7 +685,7 @@
     }
 
     function saveState() {
-      localStorage.setItem("mba_tiers_v1", JSON.stringify(state));
+      localStorage.setItem("mba_3piliers_v1", JSON.stringify(state));
     }
 
     function getActiveUser() {
@@ -710,109 +698,54 @@
       render();
     }
 
-    /* Bouton Appel d'urgence avec appui long de 3 secondes */
+    function changeActiveUser(userId) {
+      state.activeUserId = userId;
+      saveState();
+      render();
+    }
+
     function startLongPress() {
       cancelLongPress();
-      longPressStart = Date.now();
+      lpStart = Date.now();
       const fill = document.getElementById("longpress-fill");
       const label = document.getElementById("longpress-label");
-
-      longPressTimer = setInterval(() => {
-        const elapsed = Date.now() - longPressStart;
-        const pct = Math.min(100, Math.round((elapsed / 3000) * 100));
+      lpTimer = setInterval(() => {
+        const pct = Math.min(100, Math.round(((Date.now() - lpStart) / 3000) * 100));
         fill.style.width = pct + "%";
         label.textContent = `Maintenir 3 secondes pour déclencher l'Alerte Secours (${pct}%)`;
-
         if (pct >= 100) {
           cancelLongPress();
-          triggerSecoursAlert();
+          const u = getActiveUser();
+          document.getElementById("secours-panel").classList.remove("hidden");
+          document.getElementById("secours-msg").textContent = `Alerte Secours simulée pour ${u.repere} (${u.id}) — cercle de coordination notifié (15 / 18 / 112).`;
+          u.signals.unshift({ motif: "Alerte Secours (appui long 3s)", auteur: "Appel urgence", detail: "Déclenchement 3 secondes" });
+          saveState();
         }
       }, 50);
     }
 
     function cancelLongPress() {
-      if (longPressTimer) {
-        clearInterval(longPressTimer);
-        longPressTimer = null;
-      }
-      const fill = document.getElementById("longpress-fill");
-      const label = document.getElementById("longpress-label");
-      if (fill && !document.getElementById("secours-triggered-panel").classList.contains("hidden") === false) {
-        fill.style.width = "0%";
-        label.textContent = "Maintenir 3 secondes pour déclencher l'Alerte Secours (0%)";
+      if (lpTimer) {
+        clearInterval(lpTimer);
+        lpTimer = null;
       }
     }
 
-    function triggerSecoursAlert() {
-      const u = getActiveUser();
-      const panel = document.getElementById("secours-triggered-panel");
-      const status = document.getElementById("secours-coord-status");
-      const label = document.getElementById("longpress-label");
-      const fill = document.getElementById("longpress-fill");
-
-      panel.classList.remove("hidden");
-      fill.style.width = "100%";
-      label.textContent = "Alerte Secours déclenchée — Numéros d'urgence disponibles ci-dessous";
-      status.textContent = `Simulation d'envoi d'alerte au cercle de coordination pour l'usager ${u.id} (${u.lieu}) — Zéro donnée médicale.`;
-
-      u.alerts.unshift({
-        id: "SEC-" + Math.floor(100 + Math.random() * 900),
-        domaine: "Alerte Secours (appui long 3s)",
-        niveau: "Prioritaire",
-        motif: "Alerte secours déclenchée via appui long de 3 secondes (simulation cercle de coordination).",
-        statut: "Ouverte",
-        date: new Date().toLocaleDateString("fr-FR")
-      });
-      saveState();
-      render();
-    }
-
-    /* Signalement Tiers (voisin, maire, pompier...) */
-    function handleTiersSubmit(e) {
+    function handleProxAlert(e) {
       e.preventDefault();
-      const role = document.getElementById("t-role").value;
-      const motif = document.getElementById("t-motif").value;
-      const detail = document.getElementById("t-detail").value.trim();
-      if (!detail) return;
+      const motif = document.getElementById("prox-motif").value;
+      const auteur = document.getElementById("prox-auteur").value.trim();
+      const detail = document.getElementById("prox-detail").value.trim();
+      if (!auteur || !detail) return;
 
       const u = getActiveUser();
-      u.alerts.unshift({
-        id: "TIERS-" + Math.floor(100 + Math.random() * 900),
-        domaine: motif,
-        niveau: motif.includes("Porte fermée") || motif.includes("Chute") ? "Prioritaire" : "À surveiller",
-        motif: `[${role}] ${detail}`,
-        statut: "Ouverte",
-        date: new Date().toLocaleDateString("fr-FR")
-      });
+      u.signals.unshift({ motif, auteur, detail });
       saveState();
       e.target.reset();
 
-      const fb = document.getElementById("tiers-feedback");
-      fb.classList.remove("hidden");
-      fb.textContent = `Signalement transmis au cercle de coordination pour ${u.id} (${motif}).`;
-      render();
-    }
-
-    /* Usager */
-    function toggleDraftPicto(id) {
-      const idx = draftPictos.indexOf(id);
-      if (idx >= 0) draftPictos.splice(idx, 1);
-      else draftPictos.push(id);
-      renderDraftPictos();
-    }
-
-    function renderDraftPictos() {
-      const grid = document.getElementById("usager-picto-grid");
-      grid.innerHTML = "";
-      PICTO_CATALOG.forEach((p) => {
-        const active = draftPictos.includes(p.id);
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "picto-toggle" + (active ? " active" : "");
-        btn.innerHTML = `<span>${p.icon}</span><span>${p.label}</span>`;
-        btn.onclick = () => toggleDraftPicto(p.id);
-        grid.appendChild(btn);
-      });
+      const conf = document.getElementById("prox-confirmation");
+      conf.classList.remove("hidden");
+      conf.textContent = `Signalement "${motif}" enregistré pour ${u.repere} (${u.id}) : cercle de coordination prévenu.`;
     }
 
     function generateId() {
@@ -826,212 +759,149 @@
       return code;
     }
 
-    function handleUsagerSignup(e) {
+    function handleCreateUser(e) {
       e.preventDefault();
-      const profil = document.getElementById("us-profil").value;
-      const repere = document.getElementById("us-repere").value.trim();
-      const lieu = document.getElementById("us-lieu").value.trim() || "Gers";
-      const confort = document.getElementById("us-repere-confort").value.trim() || "Aucun repère particulier indiqué.";
+      const repere = document.getElementById("new-u-repere").value.trim();
+      const aidant = document.getElementById("new-u-aidant").value.trim() || "Aidant non précisé";
+      const lieu = document.getElementById("new-u-lieu").value.trim() || "Gers";
+      const profil = document.getElementById("new-u-profil").value;
       if (!repere) return;
 
       const created = {
         id: generateId(),
-        profil,
         repere,
+        aidant,
         lieu,
-        confort,
-        pictos: [...draftPictos],
-        pros: [],
-        alerts: []
+        profil,
+        network: [],
+        signals: []
       };
       state.users.unshift(created);
       state.activeUserId = created.id;
       saveState();
       e.target.reset();
-      draftPictos = [];
-      renderDraftPictos();
       render();
     }
 
-    /* Pro */
-    function handleProRegister(e) {
+    function handleCreatePro(e) {
       e.preventDefault();
-      const nom = document.getElementById("p-nom").value.trim();
-      const metier = document.getElementById("p-metier").value.trim();
-      if (!nom || !metier) return;
+      const nom = document.getElementById("pro-input-nom").value.trim();
+      const type = document.getElementById("pro-input-type").value;
+      const tel = document.getElementById("pro-input-tel").value.trim() || "Contact territoire";
+      if (!nom) return;
 
-      state.proAccount = {
-        id: state.proAccount ? state.proAccount.id : "PRO-" + Math.floor(1000 + Math.random() * 9000),
+      const newPro = {
+        id: "PRO-" + Math.floor(100 + Math.random() * 900),
         nom,
-        metier
+        type,
+        tel
       };
-      saveState();
-      render();
-    }
-
-    function attachCurrentToPro() {
-      if (!state.proAccount) {
-        alert("Enregistrez d'abord votre compte Professionnel.");
-        return;
-      }
-      const u = getActiveUser();
-      if (!u.pros.some((p) => p.proId === state.proAccount.id)) {
-        u.pros.unshift({
-          proId: state.proAccount.id,
-          nom: state.proAccount.nom,
-          role: state.proAccount.metier,
-          mission: "Rattachement territorial",
-          note: ""
-        });
-        saveState();
-        render();
-      }
-    }
-
-    function handleMissionSubmit(e) {
-      e.preventDefault();
-      if (!state.proAccount) {
-        alert("Enregistrez d'abord votre compte Professionnel.");
-        return;
-      }
-      const mission = document.getElementById("m-mission").value.trim();
-      const note = document.getElementById("m-note").value.trim();
-      if (!mission) return;
-
-      const u = getActiveUser();
-      u.pros.unshift({
-        proId: state.proAccount.id,
-        nom: state.proAccount.nom,
-        role: state.proAccount.metier,
-        mission,
-        note
-      });
+      state.prosCatalog.push(newPro);
       saveState();
       e.target.reset();
       render();
+      document.getElementById("attach-pro-select").value = newPro.id;
     }
 
-    function toggleAlert(alertId) {
-      const u = getActiveUser();
-      const item = u.alerts.find((a) => a.id === alertId);
-      if (item) {
-        item.statut = item.statut === "Ouverte" ? "Clôturée" : "Ouverte";
-        saveState();
-        render();
-      }
-    }
+    function handleAttachPro(e) {
+      e.preventDefault();
+      const userId = document.getElementById("attach-user-select").value;
+      const proId = document.getElementById("attach-pro-select").value;
+      const statut = document.getElementById("attach-statut").value;
+      const coord = document.getElementById("attach-role-coord").value.trim() || "Coordination de proximité";
 
-    function renderPictos(containerId, pictos) {
-      const el = document.getElementById(containerId);
-      el.innerHTML = "";
-      if (!pictos.length) {
-        el.innerHTML = `<span class="muted">Aucun repère visuel sélectionné.</span>`;
-        return;
-      }
-      pictos.forEach((pid) => {
-        const item = PICTO_CATALOG.find((p) => p.id === pid);
-        if (!item) return;
-        const chip = document.createElement("span");
-        chip.className = "picto-chip";
-        chip.innerHTML = `<span>${item.icon}</span><span>${item.label}</span>`;
-        el.appendChild(chip);
-      });
+      const targetUser = state.users.find((u) => u.id === userId);
+      const targetPro = state.prosCatalog.find((p) => p.id === proId);
+      if (!targetUser || !targetPro) return;
+
+      const existingIdx = targetUser.network.findIndex((n) => n.proId === targetPro.id);
+      const entry = {
+        proId: targetPro.id,
+        nom: targetPro.nom,
+        type: targetPro.type,
+        tel: targetPro.tel,
+        statut,
+        coord
+      };
+
+      if (existingIdx >= 0) targetUser.network[existingIdx] = entry;
+      else targetUser.network.unshift(entry);
+
+      state.activeUserId = targetUser.id;
+      saveState();
+      document.getElementById("attach-role-coord").value = "";
+
+      const fb = document.getElementById("attach-feedback");
+      fb.classList.remove("hidden");
+      fb.textContent = `${targetPro.nom} (${targetPro.type}) est bien rattaché à ${targetUser.repere} [${statut}].`;
+      render();
     }
 
     function render() {
-      ["accueil", "tiers", "usager", "pro"].forEach((v) => {
+      ["accueil", "usager", "pro", "memo"].forEach((v) => {
         document.getElementById("view-" + v).classList.toggle("hidden", state.view !== v);
         document.getElementById("nav-" + v).classList.toggle("active", state.view === v);
       });
 
       const u = getActiveUser();
-      const isEcole = u.profil === "ecole";
 
-      document.getElementById("t-user-code").textContent = u.id;
+      // Sélecteurs usagers & pros
+      const homeSel = document.getElementById("select-active-user-home");
+      const attachUserSel = document.getElementById("attach-user-select");
+      const optionsHtml = state.users.map((item) => `<option value="${item.id}" ${item.id === u.id ? "selected" : ""}>${item.repere} (${item.id})</option>`).join("");
+      homeSel.innerHTML = optionsHtml;
+      attachUserSel.innerHTML = optionsHtml;
 
-      document.getElementById("u-card-id").textContent = u.id;
-      document.getElementById("u-card-profil").textContent = isEcole ? "Enfant, Étudiant / Aidant" : "Adulte / Aidant";
-      document.getElementById("u-card-repere").textContent = u.repere;
-      document.getElementById("u-card-lieu").textContent = u.lieu;
-      document.getElementById("u-card-confort").textContent = u.confort;
-      renderPictos("u-card-pictos", u.pictos);
+      const attachProSel = document.getElementById("attach-pro-select");
+      const prevProVal = attachProSel.value;
+      attachProSel.innerHTML = state.prosCatalog.map((p) => `<option value="${p.id}">${p.nom} — ${p.type}</option>`).join("");
+      if (prevProVal && state.prosCatalog.some((p) => p.id === prevProVal)) {
+        attachProSel.value = prevProVal;
+      }
 
-      const url = `${BASE_URL}?usager=${encodeURIComponent(u.id)}&tiers=1`;
-      document.getElementById("u-qr-url").textContent = url;
-      const qrBox = document.getElementById("u-qr-box");
+      // Visuel Aidant
+      document.getElementById("aidant-visual-title").textContent = `Binôme & Aidant — ${u.repere} (${u.id})`;
+      document.getElementById("aidant-visual-desc").textContent = `${u.aidant} • ${u.lieu}`;
+
+      // Pilier 1 : Qui est autour de moi ?
+      const aroundEl = document.getElementById("around-me-list");
+      aroundEl.innerHTML = "";
+      if (!u.network.length) {
+        aroundEl.innerHTML = `<p class="muted">Aucun intervenant rattaché pour le moment. Allez dans l'onglet <strong>Pro & Rattachement</strong> pour en associer un.</p>`;
+      } else {
+        u.network.forEach((n) => {
+          const pillCls = n.statut === "Actif" ? "pill-ok" : n.statut === "En pause" ? "pill-warn" : "pill-danger";
+          const div = document.createElement("div");
+          div.style.cssText = "display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 12px;border:1px solid #E2E8F0;border-radius:10px;margin-bottom:8px;background:#F8FAFC;";
+          div.innerHTML = `
+            <div>
+              <strong>${n.nom}</strong> <span class="pill pill-info">${n.type}</span>
+              <div class="muted">${n.coord} • Contact : ${n.tel}</div>
+            </div>
+            <span class="pill ${pillCls}">${n.statut}</span>
+          `;
+          aroundEl.appendChild(div);
+        });
+      }
+
+      // Aperçu QR code usager
+      const url = `${BASE_URL}?usager=${encodeURIComponent(u.id)}`;
+      document.getElementById("qr-preview-id").textContent = `${u.id} — ${u.repere}`;
+      document.getElementById("qr-preview-url").textContent = url;
+      const qrBox = document.getElementById("qrcode-canvas");
       qrBox.innerHTML = "";
       if (typeof QRCode !== "undefined") {
         new QRCode(qrBox, {
           text: url,
-          width: 150,
-          height: 150,
-          colorDark: isEcole ? "#0D7377" : "#0F2C59",
+          width: 112,
+          height: 112,
+          colorDark: "#0F2C59",
           colorLight: "#FFFFFF",
           correctLevel: QRCode.CorrectLevel.M
         });
       }
-
-      const bannerEl = document.getElementById("pro-active-banner");
-      const myListEl = document.getElementById("pro-my-users-list");
-      const myCountEl = document.getElementById("pro-my-users-count");
-      myListEl.innerHTML = "";
-
-      if (!state.proAccount) {
-        bannerEl.textContent = "Aucun compte Pro actif.";
-        myCountEl.textContent = "0";
-        myListEl.innerHTML = `<p class="muted">Inscrivez votre compte Pro pour voir vos usagers rattachés.</p>`;
-      } else {
-        bannerEl.textContent = `Compte actif : ${state.proAccount.nom} (${state.proAccount.metier})`;
-        const mine = state.users.filter((item) => item.pros.some((p) => p.proId === state.proAccount.id));
-        myCountEl.textContent = String(mine.length);
-        mine.forEach((item) => {
-          const div = document.createElement("div");
-          div.style.cssText = "background:#FFFFFF;border:1px solid #E2E8F0;border-radius:10px;padding:8px 10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;";
-          div.innerHTML = `<div><strong>${item.repere}</strong> <span class="pill pill-info">${item.id}</span></div><button type="button" class="btn btn-outline" style="padding:4px 8px;font-size:0.78rem;" onclick="state.activeUserId='${item.id}';saveState();render();">Ouvrir</button>`;
-          myListEl.appendChild(div);
-        });
-      }
-
-      document.getElementById("pw-repere").textContent = u.repere;
-      document.getElementById("pw-code").textContent = u.id;
-      document.getElementById("pw-context").textContent = `${isEcole ? "Enfant, Étudiant / Aidant" : "Adulte / Aidant"} • ${u.lieu}`;
-      renderPictos("pw-pictos", u.pictos);
-
-      const alertsEl = document.getElementById("pw-alerts-list");
-      alertsEl.innerHTML = "";
-      if (!u.alerts.length) {
-        alertsEl.innerHTML = `<p class="muted">Aucune alerte pour cet usager.</p>`;
-      } else {
-        u.alerts.forEach((a) => {
-          const pillCls = a.niveau === "Prioritaire" ? "pill-danger" : "pill-warn";
-          const div = document.createElement("div");
-          div.style.cssText = "background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:9px 12px;margin-bottom:8px;";
-          div.innerHTML = `
-            <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-              <strong>${a.domaine}</strong>
-              <div><span class="pill ${pillCls}">${a.niveau}</span> <span class="pill pill-ok">${a.statut}</span></div>
-            </div>
-            <p style="margin:5px 0 6px;font-size:0.85rem;">${a.motif}</p>
-            <button type="button" class="btn btn-outline" style="padding:3px 8px;font-size:0.75rem;" onclick="toggleAlert('${a.id}')">${a.statut === "Ouverte" ? "Clôturer" : "Réouvrir"}</button>
-          `;
-          alertsEl.appendChild(div);
-        });
-      }
     }
 
-    function initFromQuery() {
-      const params = new URLSearchParams(window.location.search);
-      const qUsager = params.get("usager");
-      const qTiers = params.get("tiers");
-      if (qUsager) {
-        const found = state.users.find((u) => u.id === qUsager);
-        if (found) state.activeUserId = found.id;
-        if (qTiers === "1") state.view = "tiers";
-      }
-    }
-
-    initFromQuery();
-    renderDraftPictos();
     render();
   </script>
 </body>
